@@ -1,0 +1,1470 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THC Online · ขอเป็นผู้จัดการแข่งขัน Dressage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Sarabun:wght@400;500;700&display=swap">
+<style>
+:root{
+  --bg:#E6EBF2; --surface:#E6EBF2; --surface-2:#DCE2EA; --ink:#2A3443; --ink-2:#4A5566; --ink-3:#5D687A; --line:#CDD5E0;
+  --accent:#0A7383; --accent-2:#13B5C6; --accent-soft:rgba(31,240,214,.18); --on-accent:#04343C;
+  --grad:linear-gradient(135deg,#1FF0D6,#2BC2E3); --glow:0 8px 18px -8px rgba(32,200,214,.75);
+  --field:#E6EBF2; --field-hi:#EEF2F7; --line-strong:#B3BDCB; --edge:rgba(255,255,255,.6);
+  --sh-dark:rgba(163,177,198,.78); --sh-light:rgba(255,255,255,.95);
+  --raise:7px 7px 16px var(--sh-dark),-7px -7px 16px var(--sh-light); --raise-sm:3px 3px 8px var(--sh-dark),-3px -3px 8px var(--sh-light);
+  --press:inset 3px 3px 7px var(--sh-dark),inset -3px -3px 7px var(--sh-light);
+  --lock:#B42318; --lock-soft:#FCE9E7; --fill:#8A6A00; --fill-strong:#F2C200; --fill-soft:#FFF5C4;
+  --value:#0D6A70; --value-soft:#DCF0EF; --prop:#6236C9; --prop-soft:#EEE8FC;
+  --ok:#1D7445; --ok-soft:#E0F2E7; --warn:#A44C06; --warn-soft:#FDEFDF;
+  --dr:#0E8E9C; --jp:#2E7D4A; --ev:#A35F14;
+  --paper:#FFFFFF; --paper-ink:#151515; --paper-muted:#6B6F76; --paper-line:#C9CDD3; --paper-red:#C8102E;
+  --paper-lock:#FCE4E1; --paper-lock-rule:#D92D20; --paper-fill:#FFE53B; --paper-fill-soft:#FFF6B8; --paper-fill-rule:#D9B200;
+  --paper-prop:#7B4DFF; --paper-prop-soft:#F1ECFF; --paper-ok:#1D7445; --paper-chg:#E8590C; --paper-shadow:rgba(20,30,48,.13); --paper-sel:#12A7B8;
+  --font-ui:"FEI","Sukhumvit Set","IBM Plex Sans Thai","Noto Sans Thai",system-ui,-apple-system,sans-serif; /* English = FEI, Thai = Sukhumvit Set */
+  --font-doc:"FEI","Sukhumvit Set","Sarabun","Noto Sans Thai",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1F252D; --surface:#1F252D; --surface-2:#262D37; --ink:#E4E9F0; --ink-2:#AEB8C6; --ink-3:#8E99A9; --line:#303843;
+  --accent:#3FE0D0; --accent-2:#2BC2E3; --accent-soft:rgba(31,240,214,.13); --on-accent:#04343C;
+  --grad:linear-gradient(135deg,#1FF0D6,#2BC2E3); --glow:0 8px 18px -8px rgba(31,240,214,.45);
+  --field:#1F252D; --field-hi:#262E38; --line-strong:#3C4652; --edge:rgba(255,255,255,.03);
+  --sh-dark:rgba(8,10,14,.72); --sh-light:rgba(54,64,77,.5);
+  --lock:#F28B80; --lock-soft:#3A1E1C; --fill:#F0CE5A; --fill-strong:#F2C200; --fill-soft:#383014;
+  --value:#62C9CC; --value-soft:#133639; --prop:#B7A0FF; --prop-soft:#2A2148;
+  --ok:#62C690; --ok-soft:#163626; --warn:#F2A65A; --warn-soft:#3A2814;
+  --dr:#3FD0D6; --jp:#7FC792; --ev:#E3A35F; --paper-shadow:rgba(0,0,0,.55); color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#1F252D; --surface:#1F252D; --surface-2:#262D37; --ink:#E4E9F0; --ink-2:#AEB8C6; --ink-3:#8E99A9; --line:#303843;
+  --accent:#3FE0D0; --accent-2:#2BC2E3; --accent-soft:rgba(31,240,214,.13); --on-accent:#04343C;
+  --grad:linear-gradient(135deg,#1FF0D6,#2BC2E3); --glow:0 8px 18px -8px rgba(31,240,214,.45);
+  --field:#1F252D; --field-hi:#262E38; --line-strong:#3C4652; --edge:rgba(255,255,255,.03);
+  --sh-dark:rgba(8,10,14,.72); --sh-light:rgba(54,64,77,.5);
+  --lock:#F28B80; --lock-soft:#3A1E1C; --fill:#F0CE5A; --fill-strong:#F2C200; --fill-soft:#383014;
+  --value:#62C9CC; --value-soft:#133639; --prop:#B7A0FF; --prop-soft:#2A2148;
+  --ok:#62C690; --ok-soft:#163626; --warn:#F2A65A; --warn-soft:#3A2814;
+  --dr:#3FD0D6; --jp:#7FC792; --ev:#E3A35F; --paper-shadow:rgba(0,0,0,.55); color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-ui);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1,h2,h3{text-wrap:balance;line-height:1.3;margin:0}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.shell{max-width:1480px;margin:0 auto}
+
+/* top bar */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--surface);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;padding-block:10px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand .seal{flex:none;width:34px;height:34px;border-radius:8px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font:600 11px/1 var(--font-mono);letter-spacing:.06em}
+.brand b{display:block;font-size:15px}
+.brand small{display:block;color:var(--ink-3);font-size:12px}
+.tag{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:999px;padding:1px 8px;font-size:11.5px;color:var(--ink-2);background:var(--surface-2);white-space:nowrap}
+.tabs{display:flex;gap:2px;margin-left:auto;overflow-x:auto;max-width:100%}
+.tabs a{padding:7px 12px;border-radius:8px;color:var(--ink-2);text-decoration:none;font-weight:500;white-space:nowrap;font-size:14px}
+.tabs a:hover{background:var(--surface-2);color:var(--ink)}
+.tabs a[aria-current="page"]{background:var(--accent-soft);color:var(--accent)}
+main{padding-block:18px 56px}
+.sw{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;color:var(--ink-2);cursor:pointer;user-select:none}
+.sw input{accent-color:var(--accent);width:16px;height:16px}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:6px 12px;cursor:pointer;font-weight:500;font-size:13.5px;color:var(--ink)}
+.btn:hover{border-color:var(--ink-3)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.primary:hover{background:var(--accent-2)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.banner{padding:10px 12px;border-radius:10px;font-size:13.5px;border:1px solid var(--line);background:var(--surface)}
+.banner.warn{background:var(--warn-soft);border-color:transparent}
+.banner.ok{background:var(--ok-soft);border-color:transparent}
+.banner.info{background:var(--accent-soft);border-color:transparent}
+.banner b{display:block;margin-bottom:2px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+.inp{width:100%;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:7px 10px;font-size:14.5px;min-width:0}
+.inp:focus{border-color:var(--accent);outline:2px solid var(--accent-soft);outline-offset:0}
+.inp.need{box-shadow:inset 3px 0 var(--fill-strong)}
+textarea.inp{resize:vertical;min-height:64px;line-height:1.5}
+.hint{font-size:12px;color:var(--ink-3)}
+.rm{flex:none;border:1px solid var(--line);background:var(--surface);width:30px;height:32px;border-radius:7px;cursor:pointer;color:var(--ink-3)}
+.rm:hover{color:var(--lock);border-color:var(--lock)}
+.add{align-self:flex-start;border:1px dashed var(--line);background:transparent;border-radius:7px;padding:3px 10px;font-size:12.5px;cursor:pointer;color:var(--accent)}
+fieldset:disabled .add,fieldset:disabled .rm{display:none}
+fieldset:disabled .inp{background:var(--surface-2);color:var(--ink-2)}
+.read{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+.lead{max-width:72ch;color:var(--ink-2);font-size:16px;margin:.4em 0 0}
+.eyebrow{font:500 12px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.read h1{font-size:28px;margin-top:4px}
+.read h2{font-size:20px;margin-bottom:10px}
+.read p{max-width:75ch}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--ink-2);background:var(--surface-2);font-size:13px;white-space:nowrap}
+.who{display:flex;align-items:center;gap:8px}
+.who .av{flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:600;font-size:14px}
+.who-t{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.who-t b{font-size:13px} .who-t small{font-size:11.5px;color:var(--ink-3)}
+.login-mock{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.login-mock .seal{width:52px;height:52px;border-radius:12px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font:600 15px/1 var(--font-mono);letter-spacing:.06em}
+.login-mock h3{font-size:19px;margin-top:4px}
+.login-mock p{margin:0;color:var(--ink-2);font-size:14px}
+.login-mock small{color:var(--ink-3);font-size:12px}
+.gbtn{width:100%;padding:10px 14px;font-size:15px;margin-top:8px}
+.rcard{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--ink-2)}
+.rcard b{color:var(--ink);font-size:15px} .rcard small{color:var(--ink-3);font-size:12.5px}
+.top{background:var(--bg);border-bottom:0;box-shadow:0 8px 18px -12px var(--sh-dark)}
+.brand .seal,.login-mock .seal{background:var(--surface);color:var(--accent);border-radius:50%;box-shadow:var(--raise-sm)}
+.brand .seal{width:40px;height:40px}
+.login-mock .seal{width:60px;height:60px}
+.brand small{letter-spacing:.04em}
+.tabs,.seg{background:var(--surface);border:0;border-radius:999px;padding:5px;box-shadow:var(--press)}
+.tabs a,.seg button{border-radius:999px;padding:6px 14px}
+.tabs a:hover{background:transparent;color:var(--accent)}
+.tabs a[aria-current="page"],.seg button[aria-pressed="true"]{background:var(--surface);color:var(--accent);box-shadow:var(--raise-sm)}
+.seg button[aria-pressed="true"]{color:var(--ink)}
+.card,details.sec,.status,.legend,.panel,.opt,.phase,.rcard,.login-mock,.tbl-wrap,.steps li{background:var(--surface);border:1px solid var(--edge);box-shadow:var(--raise)}
+.ent div,.wcard,.acct{background:var(--surface);border:1px solid var(--edge);box-shadow:var(--raise-sm)}
+.card,details.sec,.status,.opt,.phase,.rcard,.steps li,.tbl-wrap,.legend{border-radius:20px}
+.panel,.login-mock{border-radius:24px}
+.ent div,.wcard,.acct{border-radius:14px}
+.bar,.legend{margin-bottom:18px}
+.work{gap:28px}
+.rail{gap:16px;padding:12px 14px 18px 12px;margin:-12px -14px -18px -12px}
+fieldset{gap:16px}
+.docwrap{gap:20px}
+.sec-body{border-top-color:var(--line)}
+.btn{border:0;border-radius:999px;padding:7px 15px;background:var(--surface);color:var(--ink-2);box-shadow:var(--raise-sm)}
+.btn:hover{color:var(--accent)}
+.btn:active{box-shadow:var(--press)}
+.btn.primary,.btn.primary:hover{background:var(--grad);color:var(--on-accent);font-weight:600;box-shadow:var(--raise-sm),var(--glow)}
+.btn.primary:hover{filter:brightness(1.05)}
+.inp,.sel{background:var(--field);border:1px solid transparent;box-shadow:var(--press)}
+.inp{border-radius:14px}
+.sel{border-radius:999px;padding:6px 12px}
+.inp.need{box-shadow:var(--press),inset 3px 0 var(--fill-strong)}
+.inp:focus{border-color:var(--accent-2);outline:0;box-shadow:var(--press),0 0 0 3px var(--accent-soft)}
+.rm{border:0;border-radius:12px;background:var(--surface);box-shadow:var(--raise-sm)}
+.rm:active,.add:active{box-shadow:var(--press)}
+.add{border:0;border-radius:999px;padding:5px 13px;background:var(--surface);color:var(--accent);box-shadow:var(--raise-sm)}
+.banner{border-radius:16px;border:0}
+.tag{background:var(--surface);border:0;box-shadow:var(--press)}
+.meter{height:10px;background:var(--surface);border:0;box-shadow:var(--press)}
+.meter i{background:var(--grad)}
+.meter.done i{background:var(--ok)}
+.sw input{accent-color:var(--accent-2)}
+.who .av{background:var(--surface);color:var(--accent);box-shadow:var(--raise-sm)}
+.opt.rec,.phase.now,.rcard.on{border-color:var(--accent-2);box-shadow:var(--raise),0 0 0 2px var(--accent-2)}
+.opt .pill,.ph-mvp{background:var(--grad);color:var(--on-accent)}
+.q li::before,.steps li::before{background:var(--surface);color:var(--accent);box-shadow:var(--raise-sm)}
+.track .st.cur i{border-color:var(--accent-2);color:var(--accent)}
+.miss button,.chip,.flow .s{border-radius:999px}
+.eyebrow{font-family:var(--font-ui);letter-spacing:.02em}
+.page{border-radius:6px;box-shadow:8px 8px 22px var(--sh-dark),-6px -6px 18px var(--sh-light)}
+.login-wrap{display:grid;place-items:center;padding:28px 0 56px}
+.login-wrap .login-mock{max-width:430px;width:100%}
+.pill{display:inline-flex;align-items:center;padding:2px 10px;border-radius:999px;font-size:12.5px;font-weight:500;white-space:nowrap;background:var(--surface-2);color:var(--ink-2)}
+.pill.s-returned{background:var(--warn-soft);color:var(--warn)}
+.pill.s-review,.pill.s-approval,.pill.s-ready{background:var(--accent-soft);color:var(--accent)}
+.pill.s-approved{background:var(--ok-soft);color:var(--ok)}
+.pill.s-published{background:var(--ok-soft);color:var(--ok)}
+.pill.s-announced{background:var(--ok);color:var(--surface)}
+.late{color:var(--lock);font-weight:600}
+.soon{color:var(--warn);font-weight:600}
+.okc{color:var(--ok);font-weight:600}
+.warnc{color:var(--warn);font-weight:600}
+.muted{color:var(--ink-3)}
+.badge{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--lock);color:#fff;font-size:11px;font-weight:600;margin-left:4px;line-height:1}
+.empty{text-align:center;color:var(--ink-3);padding:28px 12px}
+.row-acts{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.head-row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end;justify-content:space-between}
+.wflow{display:flex;flex-direction:column;gap:12px}
+.wflow .panel{padding:14px 16px}
+.wflow h3{font-size:15px;margin-bottom:6px}
+.flash{border-radius:16px;padding:10px 14px;font-size:14px;background:var(--warn-soft)}
+.flash.ok{background:var(--ok-soft)}
+.cmts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.cmts li{background:var(--warn-soft);border-radius:12px;padding:8px 11px;font-size:14px}
+.cmts small{display:block;color:var(--ink-3);font-size:12px}
+.hist{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:7px;font-size:13.5px;color:var(--ink-2)}
+.hist time{display:block;color:var(--ink-3);font-size:12px}
+details.more>summary{cursor:pointer;font-weight:600;font-size:14px}
+.mail-list{display:flex;flex-direction:column;gap:10px}
+details.mail{background:var(--surface);border:1px solid var(--edge);box-shadow:var(--raise-sm);border-radius:16px;padding:10px 14px}
+details.mail>summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}
+details.mail>summary::-webkit-details-marker{display:none}
+details.mail>summary b{font-size:14.5px}
+details.mail>summary small{color:var(--ink-3);font-size:12.5px}
+.mail-meta{font-size:13px;color:var(--ink-2);margin:8px 0 6px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px}
+.mail-body{white-space:pre-wrap;font:14px/1.6 var(--font-ui);background:var(--surface-2);border-radius:12px;padding:10px 12px;margin:0}
+.att{display:inline-flex;gap:4px;align-items:center;font-size:12.5px;padding:1px 9px;border-radius:999px;border:1px dashed var(--line-strong);color:var(--ink-2);margin:6px 6px 0 0}
+dialog.dlg{border:0;border-radius:22px;padding:0;background:var(--surface);color:var(--ink);box-shadow:var(--raise);width:min(560px,calc(100vw - 32px))}
+dialog.dlg::backdrop{background:rgba(20,28,40,.38)}
+.dlg form{padding:20px;display:flex;flex-direction:column;gap:12px}
+.dlg h3{font-size:18px}
+.dlg-acts{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+td .inp{min-width:180px}
+.who .btn{padding:4px 11px;font-size:12.5px}
+/* ---- แบบแจ้งความประสงค์ขอเป็นผู้จัดการแข่งขัน ---- */
+.bid-fs{border:0;margin:14px 0 0;padding:16px 18px;background:var(--surface);border-radius:18px;box-shadow:var(--raise-sm)}
+.bid-fs legend{font-weight:700;font-size:15px;padding:0 6px}
+.bid-fs:disabled .inp,.bid-fs:disabled textarea{opacity:.75}
+.bid-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:720px){.bid-grid{grid-template-columns:minmax(0,1fr)}}
+.bid-l{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--ink-2)}
+.bid-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bid-ck{display:inline-flex;gap:7px;align-items:center;font-size:14px;color:var(--ink)}
+.bid-ck input{width:17px;height:17px;accent-color:var(--accent-2)}
+.bid-ck-row{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.bid-fee{margin:14px 0 0;padding:clamp(10px,1.6vw,16px) clamp(12px,1.8vw,18px);border:1px solid var(--lock,#C0392B);border-radius:12px;background:var(--lock-soft,rgba(192,57,43,.08));color:var(--lock,#C0392B);font-size:clamp(13px,1.05vw,15px);line-height:1.8;width:100%;align-self:stretch;box-sizing:border-box}
+.bid-fee p{margin:0}
+.bid-fee .fee-ck{margin-top:10px;padding-top:10px;border-top:1px dashed var(--lock,#C0392B);color:var(--lock,#C0392B);align-items:flex-start;font-size:inherit}
+.bid-fee .fee-at{margin-top:6px;font-size:12.5px;opacity:.85}
+.bid-t{width:100%;font-size:13.5px}
+.bid-t th{font-size:12px;color:var(--ink-3);text-align:left;padding:4px 6px;white-space:nowrap}
+.bid-t td{padding:3px 5px;vertical-align:middle}
+.bid-t td:first-child{white-space:nowrap;color:var(--ink-2)}
+.bid-t .inp{padding:5px 8px;font-size:13px;min-width:80px}
+.bid-signs{display:flex;flex-wrap:wrap;gap:18px}
+.bid-sign{flex:1 1 220px;text-align:center}
+.bid-sign-l{font-size:13px;color:var(--ink-2);margin-top:4px;line-height:1.5}
+.bid-sign-nm{font-size:14px;margin-top:6px}
+.sigbox{height:84px;border-radius:12px;border:1px dashed var(--line-strong);background:var(--field);display:grid;place-items:center;color:var(--ink-3);font-size:12.5px;padding:4px;gap:6px}
+.sigbox.has{border-style:solid;background:var(--surface)}
+.sigbox img{max-height:76px;max-width:100%;object-fit:contain}
+.bid-paper-signs .ln{display:flex;align-items:flex-end;justify-content:center}
+.sig-acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.sig-acts{margin-top:6px}
+.add.warn{color:var(--warn)}
+.sigpad-wrap{border:1px dashed var(--line-strong);border-radius:12px;background:#fff;margin:6px 0 2px;overflow:hidden}
+#sigpad{display:block;width:100%;height:190px;touch-action:none;cursor:crosshair}
+.stamp-prev{display:inline-flex;align-items:center;gap:8px;vertical-align:middle}
+.stamp-prev img{height:54px;max-width:120px;object-fit:contain;border-radius:8px;background:var(--surface);padding:2px}
+.bid-steps{margin:0;padding-left:20px;font-size:14px;color:var(--ink-2)}
+.bid-steps li{margin:3px 0}
+/* ตราสมาคมบนหัวเว็บและกล่องเข้าสู่ระบบ ใช้รูปจริงแทนตัวอักษร */
+.brand img.seal{flex:none;width:38px;height:38px;object-fit:contain;background:none;box-shadow:none;border-radius:0}
+.login-mock img.seal{width:76px;height:76px;object-fit:contain;background:none;box-shadow:none;border-radius:0}
+.toast{position:fixed;right:16px;bottom:16px;z-index:60;background:var(--ink);color:var(--surface);padding:10px 16px;border-radius:12px;
+  font-size:14px;box-shadow:var(--raise);opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .18s,transform .18s;max-width:min(92vw,420px)}
+.toast.on{opacity:1;transform:none}
+.bid-files{list-style:none;margin:8px 0 0;padding:0;font-size:13.5px;display:flex;flex-direction:column;gap:4px}
+.cmt-wrap{position:relative}
+.cmt-wrap.on{cursor:crosshair;outline:2px dashed var(--accent);outline-offset:4px;border-radius:12px}
+.cmt-wrap.on .bid-paper{pointer-events:none}
+.cmt-tip{margin:8px 0;font-size:13px;color:var(--accent)}
+.cmt-pins{position:absolute;inset:0;pointer-events:none}
+.cmt-pin{position:absolute;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;border:2px solid #fff;
+  background:#B42318;color:#fff;font:700 12.5px/1 var(--font-ui);cursor:pointer;pointer-events:auto;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.cmt-pin.done{background:var(--ok)}
+.cmt-list{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px;font-size:13.5px}
+.cmt-list ol{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.cmt-list li{display:flex;gap:8px;align-items:flex-start}
+.cmt-list li.done{opacity:.6}
+.cmt-list li.done p{text-decoration:line-through}
+.cmt-list .no{flex:none;width:24px;height:24px;border-radius:50%;background:#B42318;color:#fff;display:grid;place-items:center;font-weight:700;font-size:12.5px}
+.cmt-list li.done .no{background:var(--ok)}
+.cmt-list p{margin:0}
+.cmt-list small{color:var(--ink-3)}
+.cmt-list li>div{flex:1 1 auto;min-width:0}
+.btn.danger{color:#fff;background:#B42318}
+.bid-due{margin-top:8px;font-size:13.5px;color:var(--warn)}
+.bid-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:720px){.bid-modes{grid-template-columns:minmax(0,1fr)}}
+.bid-modes .rcard{cursor:pointer;text-align:left}
+.bid-track{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;font-size:13.5px;color:var(--ink-3)}
+.bid-track .st{display:flex;align-items:center;gap:5px}
+.bid-track .st.done{color:var(--ok);font-weight:600}
+.bid-track small{color:var(--ink-3);font-weight:400;margin-left:4px}
+.err{background:var(--lock-soft);color:var(--lock);border-radius:14px;padding:9px 13px;font-size:13.5px;margin-top:10px}
+.err ul{margin:4px 0 0;padding-left:18px}
+.bid-paper{background:var(--paper);color:var(--paper-ink);border-radius:10px;padding:1.6cm 2cm;margin-top:10px;font:15px/1.9 var(--font-doc);box-shadow:var(--raise-sm);max-width:21cm;margin-inline:auto;text-align:justify;text-justify:inter-word}
+.bid-paper .tef-seal{display:block!important;position:static!important;margin:0 auto 8px!important;height:3.5cm;max-width:2cm;width:auto;object-fit:contain}
+.bid-paper h2{font-size:18px;text-align:center;margin:0 0 4px;line-height:1.6;font-weight:700}
+.bid-paper h3{font-size:15.5px;margin:18px 0 6px;font-weight:700;border-bottom:1px solid var(--paper-line);padding-bottom:3px}
+.bid-paper .c{text-align:center;margin:0 0 4px}
+.bid-paper .sm{font-size:13px;color:var(--paper-muted);margin:6px 0;text-indent:1.2cm}
+.bid-paper .bl{display:inline-block;min-width:4cm;border-bottom:1px dotted var(--paper-line)}
+.bid-paper .note{border:1px solid #B42318;border-radius:6px;padding:10px 14px;margin:14px 0;color:#B42318;font-size:14px;line-height:1.85;text-align:justify;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.bid-paper .note .ack{margin-top:8px;padding-top:8px;border-top:1px dashed #B42318;font-weight:700}
+/* แถวข้อมูลแบบหนังสือราชการ: หัวข้อซ้าย ค่าขวา มีจุดไข่ปลาคั่น */
+.bid-paper .fld{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 .5em;align-items:baseline;margin:3px 0}
+.bid-paper .fld>b{font-weight:400;white-space:nowrap}
+.bid-paper .fld>span{border-bottom:1px dotted var(--paper-line);min-height:1.5em;padding:0 .3em;overflow-wrap:break-word}
+.bid-paper .fld.mail>span{overflow-wrap:anywhere}
+.bid-paper .two{display:grid;grid-template-columns:1fr 1fr;gap:0 1.4cm}
+.bid-paper ul.pl{list-style:none;margin:4px 0;padding:0 0 0 1.2cm}
+.bid-paper ul.pl li{margin:2px 0}
+.bid-paper .ticks{display:flex;flex-wrap:wrap;gap:4px 1.2cm;padding-left:1.2cm;margin:4px 0}
+.bid-paper-signs{display:flex;gap:1.6cm;flex-wrap:wrap;margin-top:1.1cm;text-align:center;break-inside:avoid}
+.bid-paper-signs>div{flex:1 1 7cm}
+.bid-paper-signs .ln{border-bottom:1px dotted var(--paper-line);min-height:2.6cm;display:flex;align-items:flex-end;justify-content:center;padding-bottom:3px}
+.bid-paper-signs .ln img{max-height:2.4cm;max-width:100%;object-fit:contain}
+.bid-paper-signs .nm{margin-top:5px}
+.bid-paper-signs .ro{font-size:14px;color:var(--paper-muted);line-height:1.6}
+.ap-bar{position:sticky;bottom:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;background:var(--surface);box-shadow:0 -10px 22px -14px var(--sh-dark);border:1px solid var(--edge);border-radius:18px;padding:10px 16px}
+
+/* ---- เฉพาะเว็บคำขอจัด ---- */
+[hidden]{display:none!important}
+#nav:empty,#who:empty{display:none}
+/* จอแคบ: ตารางผู้ใช้เรียงเป็นบล็อก ช่องเลือกบทบาทไม่ตกขอบ */
+@media (max-width:640px){
+#users table,#users tbody,#users tr,#users td{display:block;width:100%}
+#users thead{display:none}
+#users tr{padding:8px 0;border-bottom:1px solid var(--line)}
+#users td{border:0;padding:3px 12px;overflow-wrap:anywhere}
+}
+select.inp{appearance:auto}
+.strip{position:fixed;z-index:70;top:8px;left:8px;right:8px;max-width:720px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:var(--lock-soft);color:var(--lock);border:1px solid var(--lock);border-radius:14px;padding:10px 14px;font-size:14px;box-shadow:var(--raise)}
+.strip span{flex:1 1 220px}
+body.busy [data-do],body.busy .ap-bar .btn{pointer-events:none;opacity:.55}
+.bid-modes .rcard{font:inherit;color:inherit}
+.bid-old{margin-top:10px}
+.file-row{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+#print{display:none}
+@media screen and (max-width:640px){
+  .top{position:static}
+  .who{margin-left:auto}
+  .who-t{display:none}
+  .tabs{margin-left:0}
+  .inp{font-size:16px}
+  .read h1{font-size:23px}
+  .panel{padding:14px}
+  .bid-fs{padding:12px 10px}
+  .bid-2{grid-template-columns:minmax(0,1fr)}
+  .bid-paper{padding:18px 12px;font-size:13px;text-align:left}
+  .bid-paper .two{grid-template-columns:minmax(0,1fr)}
+  .bid-paper .fld>b{white-space:normal}
+  .bid-paper ul.pl,.bid-paper .ticks{padding-left:8px}
+  .strip{top:auto;bottom:8px}
+  details.mail>summary{grid-template-columns:minmax(0,1fr)}
+}
+@media print{
+  body{background:#fff}
+  body.printing>*{display:none!important}
+  body.printing>#print{display:block!important}
+  body.printing .bid-paper{box-shadow:none;border-radius:0;padding:0;margin:0;max-width:none;font-size:15px}
+  .bid-paper h3,.bid-paper-signs{break-inside:avoid}
+  @page{size:A4;margin:1.8cm 2cm}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="strip" id="strip" role="alert" hidden></div>
+<header class="top">
+  <div class="shell gut top-in">
+    <div class="brand"><img class="seal" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAATQAAAIwCAMAAAA/JmcmAAABgFBMVEUAAAAoKGj4+OgoOHj4+Mg4OHhISHhoaIjYGCiIiJh4eIhYWHiYmJjo6LhYWIi4uKjY2Lg4OGioqKjIyKhIOHg4KGjY2NgYGGioqLjIyMiYiJi4uMhYSHhIWIi4qKgoKHhoWIioqJg4SIjo6NiomJh4aIj46LiIiKhoaJhYaJiYmLjo2LjYyLjIuKhoeJh4eJh4eKiIeJgYKHgoGGhISIjIyLj4+Lh4iKg4SHiImKjo6OjoGCg4KHjYKCiIeIiYmKjoKCj46OiYqLiouLj46Ni4uLjoODjoSEjYGBj42Mj4qJjoiHjoaFj4yLj4uKjoeGjIKDjIyNjo2NjoWFiomKhYWJjomIi4yMj4+Ni4KDj4+PjI2NjoaGj4mIjoWEjIKCgYKGjo6MjYyNh4KFj46MjIuMjoiIjoeHjoSDhoKFjoKDioKDhYKGiIKFjoqJjoyMjIuLj42LjYmJjIeHioiJjIqKjoyLioeIhYOGioKEjIWFjIGCjo2MjYqJiIiIjY6NiT6z8LAAAAgHRSTlMA/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////1AKuiAAAD46SURBVHja7X0FgyPJlaaipIjoZBQzs1RM013V3O5BD5q9a3v5luHu1kd//d6LlFSCTEFNt7cqlc/uKcrKUn56TBGLRRRRRBFFFFFEEUUUUUQRRRRRRBFFFFFEEUUUUUQRRRRRRBFFFFFEEUUUUUQRRRRRRBFFFFFEEUUUUUQRRRRRRBFFFFFEEe0DERJhsDtmEWj3AS1C7R6YRajtqMWWMYsA3EYig7+IaEUk/XCKRDUCLQLtQVnMpU8jzLZhtQi0e9jPAEmNaANqEWbbKP9F0Mq+oEWyuhou+XNaFF5tidrdxwgzf9DIOtCCL45QWxJLshqqR5gFytwiKiuYRXj5msRF0CK7uY2Ddu8r9hO2H/HjPYbtfj/bc74KRIZEOE59B/JfeYdHC9o9n/pH/vrjB23n5/4xvxsi1HZ5drK/mC0+fLm8+vy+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" alt="ตราสมาคมกีฬาขี่ม้าแห่งประเทศไทย ในพระบรมราชูปถัมภ์"><div><b>THC Online · ขอเป็นผู้จัดการแข่งขัน</b><small>ศิลปะบังคับม้า (Dressage)</small></div></div>
+    <nav class="tabs" id="nav" aria-label="เมนู"></nav>
+    <div class="who" id="who"></div>
+  </div>
+</header>
+<main class="shell gut">
+<section id="v-login" hidden><div class="login-wrap" id="login"></div></section>
+<section id="v-pending" hidden><div class="login-wrap" id="pending"></div></section>
+<section id="v-bid" hidden><div class="read" id="bid"></div><input type="file" id="bid-file" hidden></section>
+<section id="v-users" hidden><div class="read" id="users"></div></section>
+<section id="v-mail" hidden><div class="read" id="mail"></div></section>
+</main>
+<datalist id="clubs"></datalist>
+<dialog class="dlg" id="dlg"><form method="dialog" id="dlg-form"></form></dialog>
+<div id="print"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
+<script>
+(function(){
+"use strict";
+/* เว็บขอเป็นผู้จัดการแข่งขัน (ขั้นที่ 1) แยกจากระบบคู่มือ · ข้อกำหนดอยู่ที่ oc-site/SPEC.md
+   สิทธิ์และอีเมลทุกอย่างฐานข้อมูลเป็นผู้บังคับ/สร้างเอง หน้านี้แค่แสดงผลและส่งการแก้ไข */
+const SUPA = {url:'https://qwkanupgnrvgnkswoqdn.supabase.co', key:'sb_publishable_NQqRi8wAiUy-iz38OQ6Wpw_uz4IEVkj'};
+const KEY = 'tef-oc-app-v1';          /* จำแค่หน้าที่เปิดค้าง ข้อมูลคำขออยู่ในฐานข้อมูลทั้งหมด */
+const BUCKET = 'bid-files';
+const TEF_LOGO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAATQAAAIwCAMAAAA/JmcmAAABgFBMVEUAAAAoKGj4+OgoOHj4+Mg4OHhISHhoaIjYGCiIiJh4eIhYWHiYmJjo6LhYWIi4uKjY2Lg4OGioqKjIyKhIOHg4KGjY2NgYGGioqLjIyMiYiJi4uMhYSHhIWIi4qKgoKHhoWIioqJg4SIjo6NiomJh4aIj46LiIiKhoaJhYaJiYmLjo2LjYyLjIuKhoeJh4eJh4eKiIeJgYKHgoGGhISIjIyLj4+Lh4iKg4SHiImKjo6OjoGCg4KHjYKCiIeIiYmKjoKCj46OiYqLiouLj46Ni4uLjoODjoSEjYGBj42Mj4qJjoiHjoaFj4yLj4uKjoeGjIKDjIyNjo2NjoWFiomKhYWJjomIi4yMj4+Ni4KDj4+PjI2NjoaGj4mIjoWEjIKCgYKGjo6MjYyNh4KFj46MjIuMjoiIjoeHjoSDhoKFjoKDioKDhYKGiIKFjoqJjoyMjIuLj42LjYmJjIeHioiJjIqKjoyLioeIhYOGioKEjIWFjIGCjo2MjYqJiIiIjY6NiT6z8LAAAAgHRSTlMA/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////1AKuiAAAD46SURBVHja7X0FgyPJlaaipIjoZBQzs1RM013V3O5BD5q9a3v5luHu1kd//d6LlFSCTEFNt7cqlc/uKcrKUn56TBGLRRRRRBFFFFFEEUUUUUQRRRRRRBFFFFFEEUUUUUQRRRRRRBFFFFFEEUUUUUQRRRRRRBFFFFFEEUUUUUQRRRRRRBFFFFFEEe0DERJhsDtmEWj3AS1C7R6YRajtqMWWMYsA3EYig7+IaEUk/XCKRDUCLQLtQVnMpU8jzLZhtQi0e9jPAEmNaANqEWbbKP9F0Mq+oEWyuhou+XNaFF5tidrdxwgzf9DIOtCCL45QWxJLshqqR5gFytwiKiuYRXj5msRF0CK7uY2Ddu8r9hO2H/HjPYbtfj/bc74KRIZEOE59B/JfeYdHC9o9n/pH/vrjB23n5/4xvxsi1HZ5drK/mC0+fLm8+vy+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';
+const sb = window.supabase ? window.supabase.createClient(SUPA.url, SUPA.key,
+  {auth:{persistSession:true, autoRefreshToken:true, detectSessionInUrl:false}}) : null;
+const DAY = 864e5;
+const ROLES = {admin:'TEF Admin', reviewer:'เลขานุการฝ่าย', approver:'ผู้อนุมัติ', approver_pony:'ผู้อนุมัติรุ่นโพนี', organizer:'ผู้จัดการแข่งขัน', pending:'ระงับสิทธิ์'};
+const ACTIVE_ROLES = ['admin', 'reviewer', 'approver', 'approver_pony', 'organizer'];
+/* สมาชิกประเภทชมรม/สโมสรของสมาคม ใช้ช่วยพิมพ์ชื่อชมรมให้ตรง */
+const CLUBS = [["หน่วยม้าทรงประจำพระองค์ฯ","RSU"],["ชมรมขี่ม้า ทหารม้ารักษาพระองค์","HG"],["สมาคมราชกรีฑาสโมสรโปโลคลับ","RBSC"],["ชมรมกีฬาขี่ม้า ค่ายทองฑีฆายุ"],["ชมรมขี่ม้าค่ายอดิศร / ชมรมกีฬาขี่ม้ากองทัพบก","CC"],["ชมรมนักขี่ม้า กองพันสัตว์ต่าง","P.S.R.C."],["สโมสรขี่ม้าและตีคลีในพระบรมราชูปถัมภ์"],["ชมรมขี่ม้า อีเควสเทรี่ยนพาราไดซ์","EP"],["ชมรมขี่ม้า วินดี้ เชียงใหม่","W.E.C"],["สโมสร เดอะฮอร์สชูพอย์ทรีสอร์ท แอนด์ คันทรี่คลับ","HSP"],["สโมสร โจโจ้ ฮอร์ส คลับ","JOJO"],["ศูนย์ฝึกขี่ม้า กรมทหารราบที่ 21 รักษาพระองค์","NQG"],["สโมสร คนรักม้า","HLC"],["ชมรมขี่ม้า ลัดดาแลนด์","LEC"],["สโมสร นิว อีเควสเทรียน โซไซตี้ คลับ","NESC"],["ชมรมขี่ม้า ฟินิกซ์ไรดิ้ง อาคาเดอมี","PRA"],["ชมรมขี่ม้า ค่ายสุรนารี","SRC"],["สโมสรขี่ม้า บ้านริมน้ำ","BRN"],["สโมสร เช็คเมท ฮอร์ส คลับ","CMHC"],["สโมสร เซนต์แอนดรูส์ อีเควสเทรี่ยน เซ็นเตอร์","ST.AEC"],["ชมรม กีฬาขี่ม้าชมวิวระยอง","CV"],["สโมสร ไทย โปโล แอนด์ อีเควียสเตรียน คลับ","Thai Polo"],["สโมสร แม็กซ์วิน","Maxwin"],["ชมรม เค เอ็ม แอล สตัดท์","KML STUD"],["ชมรมขี่ม้า MCC แสนสุข","MCC"],["ชมรม สมานฟาร์ม","SM"],["สโมสร กีฬาขี่ม้าโกลด์เด้นฮอร์ส","GHRC"],["ชมรมขี่ม้า วิว ชาเล่ต์","VCH"],["ชมรมขี่ม้า เดอะฮอร์สเซส","The Horses"],["ชมรมขี่ม้า เปรมปรีดิ์บายใจ"],["สโมสร ปิยะชาติ ฮอร์สไรด์ดิ้ง คลับ","PHRC"],["ชมรมขี่ม้า ไอซ์ธารา พัทยา","ITP"],["สโมสรขี่ม้า เฮ้าส์ ออฟ ฮอร์ส","HOH"],["ชมรมขี่ม้า สกายไวท์ ฮอร์ส ไรดิ้ง คลับ","SWHR"],["ชมรมขี่ม้า เอ็นพี อีเควสเตรียนคลับ บาย มานะ","NPEC"],["ชมรมขี่ม้า อุบล โพนี่ คลับ","UPC"],["ชมรม กีฬาขี่ม้านครศรีธรรมราช","N.SRC"],["สโมสรขี่ม้า เลิศนิมิต บ้านเลี้ยงม้า","LNM"],["ชมรมขี่ม้า FARO FARM 101","FF101"],["ชมรม 22nd Horse Club","22HC"],["สโมสรขี่ม้า กรุงเทพอีเควสเตรียนเซ็นเตอร์","B.E.C."],["ชมรมขี่ม้า ออชาร์ดปาร์ค","OP"],["ชมรมขี่ม้า ภูผาหมอก","PPM"],["ชมรม อนุรักษ์ม้าไทยแสนรู้"],["ชมรมขี่ม้าฮอร์ส คลับ ไทยแลนด์"],["ชมรม มวกเหล็ก ไรดิ้ง คลับ"],["ชมรมขี่ม้า ฮอร์ส โกลด์ คิม"],["สโมสร แจ้งวัฒนะฮอสสปอร์ทคลับ","CWN"],["ชมรม สปิริต ฮอร์ส ไรด์ดิ้ง","SHR"],["ชมรมขี่ม้า โรดิโอ ฮอร์ส ไรด์ดิ้ง","R.H.R"],["สโมสร Cattymax Horse Riding","CMHR"],["โรงเรียนสอนขี่ม้าอัศวิน","KEA"],["สโมสร เดอะฮอร์สแลนด์ไรด์ดิ้งคลับ","THRC"],["ชมรมขี่ม้า สุภาวดี แรนซ์"],["ชมรมขี่ม้า ลาดกระบังอีเควสเทรียน"],["ชมรมขี่ม้า พจนา ฟาร์ม","PN"],["ชมรมขี่ม้า หาดใหญ่ ฮอร์ส สปอร์ต","HHS"],["ชมรมขี่ม้า รักม้ารักษ์ป่า ลลิตาฟาร์ม","LLL"],["สโมสร นอร์ท สตาร์","NS"],["สโมสรขี่ม้า ไอ แอม ฮอร์ส ไรดิ้ง","I AM"],["ชมรม สปินนิ่ง ฮอร์ส ไทยแลนด์","SHTH"],["ชมรมขี่ม้า เขาใหญ่ฮอร์สแมน","KYHM"],["ชมรมขี่ม้า กองพันทหารม้าที่ 19","C.S.C."],["สโมสร บีบี อาราเบียน ฟาร์ม","BBA"],["ชมรม ไร่เหมือนฝัน กาญจนบุรี","RMK"],["ชมรมขี่ม้า อุดรธานี","U.D.E.C"],["ชมรมขี่ม้า ปีโป้ โพนี่ คลับ"],["ชมรมขี่ม้า กองการสัตว์และเกษตรกรรมที่ 1"],["ชมรมขี่ม้า เจทีทีดับเบิ้ลยูฮอร์สฟาร์ม"],["ชมรมขี่ม้า P.O. Ranch","P.O."],["ชมรมขี่ม้า จังหวัดพะเยา","PYRC"],["ชมรมขี่ม้า ฟาร์มสวีท ฮอร์ส","SHFarm"],["ชมรมขี่ม้า จรัญ 92 ฮอร์สไรด์ดิ้ง","C92HR"],["สโมสรขี่ม้า อัศวแพทย์แห่งมหาวิทยาลัยเทคโนโลยีมหานคร"],["สโมสรขี่ม้า ฟ้าใส","FSHRC"],["ชมรมขี่ม้า The Herd","THT"],["ชมรมขี่ม้า สมุยไรดิ้ง คลับ"],["ชมรมขี่ม้า มหาวิทยาลัยเกษตรศาสตร์ กำแพงแสน","KU.KPS.HRC"],["ชมรมขี่ม้า สโล บันนี่","SLO"],["ชมรมขี่ม้า วังเพชรฟาร์ม"],["ชมรมขี่ม้า เลฟอร์ท อีเควสเทรียน คลับ"],["ชมรมขี่ม้า บัวทองแก้วฟาร์ม","BTK"],["ชมรมขี่ม้า มอนทาน่า สุรินทร์"],["ชมรมขี่ม้า โรงเรียน อบจ.สงขลาพิทยานุสรณ์"],["ชมรมขี่ม้า ฮอร์สซ์ ยูไนเต็ด","H.U.C"],["ชมรมขี่ม้า สงขลา บาเรล เรสซิ่ง คลับ (ดี.ดี.ฟาร์ม-สงขลา บาเรล เรสซิ่ง คลับ)"],["ชมรมขี่ม้า บ้านคอกม้า คาวบอยฟาร์ม","B.B.C.F"],["ชมรมขี่ม้า เพ็ชรไทย ฟาร์ม","PT"],["ชมรมขี่ม้า ซี ทู","C2"],["ชมรมขี่ม้า ตำรวจม้า 191","M.P.C."],["ชมรมขี่ม้า ฮอสมาสเตอร์ไทยแลนด์","HMT"],["ชมรมขี่ม้า ฟาร์มม้าอรุณ","ARHF"],["ชมรมขี่ม้า บริษัท อีเควสเตรียน เอ็ดดูเคชั่น เซ็นเตอร์ เชียงใหม่","EEC"],["ชมรมขี่ม้า ชายหาดระยอง","RBHR"],["ชมรมขี่ม้า ธนัชฟาร์มม้าและสวนเกษตรพอเพียง","TFH"],["ชมรมขี่ม้า เพื่อสุขภาพ กิ้กกะก้อ"],["ชมรมขี่ม้า The Wind of Heaven Horse Riding Club"],["ชมรม กีฬาขี่ม้าจังหวัดสตูล","S.H.C"],["ชมรม กีฬาขี่ม้าชมวิวบางกอก","CBC"],["ชมรมขี่ม้า กู๊ดฟิวส์ อีเควสเตรียน คลับ","Good Feel"],["ชมรมขี่ม้า บ้านม้าควนพลา","Ban-Ma"],["ชมรม กีฬาขี่ม้าจังหวัดปัตตานี","P.H.C"],["ชมรม กีฬาขี่ม้าจังหวัดพังงา","P.N.H.C."],["ชมรม กีฬาขี่ม้าจังหวัดสุราษฎร์ธานี (ชมทัศน์ ฟาร์ม)","SRT"],["ชมรมขี่ม้า ลอยเด่น ฮอร์ส มาสเตอร์"],["ชมรมขี่ม้า สุพรรณ ฮอร์ส สปอร์ท คลับ","SP Club"],["ชมรมขี่ม้า สร้างเงินอะคาเดมี่"],["ชมรมขี่ม้า เอลกาบาโญ่ คลับ","Caballo"],["สโมสรขี่ม้า ลิตเติ้ลบิทฮอร์สคลับ"],["ชมรมขี่ม้า สมุทรปราการ ฮอร์ส ไรดิ้ง คลับ","SPHRC"],["ชมรมขี่ม้า เชาวณัฏฟาร์ม","CHF"],["ชมรมขี่ม้า BH Farm Horse Club"],["ชมรมขี่ม้า ไร่คาราวาน"],["ชมรมขี่ม้า MM Rice and Ranch"],["ชมรมขี่ม้า Phatthalung Mountain View Ranch","P.M.V.R."],["ชมรมขี่ม้า บ้านคอกม้าบางพลี","BRPC"],["ชมรมขี่ม้า ภูสายลม","PSLC"],["ชมรมขี่ม้า ภูสิน ฟาร์ม","P.S."],["ชมรมขี่ม้า SK Horse Stable Sakonnakhon","SKHS"],["ชมรมขี่ม้า เอสซี อีเควสเทรียน คลับ","SCEC"],["ชมรมขี่ม้า เดอะ เฮย์-อีเควสเทรี่ยน เซ็นเตอร์","The Hay"],["สโมสรขี่ม้า เอฟ ดี แอล ไรดิ้งคลับ","FDL"],["ชมรมขี่ม้า Pari Passu บ้านสวนตะวัน","PPT"],["ชมรมขี่ม้า ภูดิศ ฮอร์ส คลับ เขาใหญ่"],["ชมรมขี่ม้า สถาบันสอนขี่ม้ามอราเซีย","MHA"],["ชมรมขี่ม้า ฮอส แฟมิลี่"],["สโมสรขี่ม้า ฮอสเฮเว่น","HORSE HAVEN"],["ชมรมขี่ม้า บีเบล ระยอง","B’BELL"],["ชมรมขี่ม้า ฮาร์โมเนีย","HM"],["สโมสร ดรีมเมอร์ สตั๊ด ฟาร์ม","D.S.F."],["ชมรมขี่ม้า บ้านม้าริมคลอง","BAANMA"],["สโมสรขี่ม้า ชาวาลลิโน อีเควสเทรียน เซ็นเตอร์","CHA"],["ชมรมขี่ม้า เคพี อีเควสเตรียนเซ็นเตอร์","KPEC"],["ชมรมขี่ม้า Jumping Academy"],["สโมสรขี่ม้า นิรันดร์","NECP"],["ชมรมขี่ม้า LL Pegasus Club","LL Pegasus"],["ชมรมขี่ม้า คอกม้ากุลชา","KLC"],["ชมรมขี่ม้า แฮปปี้ ฟาร์ม สุราษฏร์ธานี","HFS"],["สโมสรขี่ม้า บ้านมนตรี","BMEC"],["ชมรมขี่ม้า บีบี ฮอร์ส สเตเบิ้ล ไทยแลนด์","BB.HS"],["ชมรมขี่ม้า เบรฟฮอร์สไทยแลนด์","BHT"],["สโมสรขี่ม้า คอกม้ามิตรภาพ","R2HSC"]];
+const ERRS = {
+  google_not_configured:'ยังไม่ได้ตั้งค่า Google Client ID กรุณาติดต่อ TEF Admin',
+  invalid_google_token:'ข้อมูลจาก Google ไม่ถูกต้อง กรุณาลองใหม่',
+  email_not_verified:'บัญชี Google นี้ยังไม่ได้ยืนยันอีเมล',
+  origin_not_allowed:'เว็บนี้ยังไม่ได้รับอนุญาตให้เข้าสู่ระบบ แจ้ง TEF Admin',
+  config_unavailable:'ระบบเข้าสู่ระบบขัดข้อง กรุณาลองใหม่อีกครั้ง',
+  server_error:'ระบบเข้าสู่ระบบขัดข้อง กรุณาลองใหม่อีกครั้ง'
+};
+
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const td = String;
+const TH_S = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+function fmtD(ms){ const d = new Date(ms); return isNaN(d) ? '—' : `${d.getDate()} ${TH_S[d.getMonth()]} ${d.getFullYear() + 543}`; }
+function fmtTs(ms){ const d = new Date(ms); return isNaN(d) ? '—' : `${fmtD(ms)} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')} น.`; }
+const ISO_D = /^\d{4}-\d{2}-\d{2}$/;
+const fmtIso = x => ISO_D.test(x || '') ? fmtD(Date.parse(x + 'T00:00:00')) : '—';
+const now = () => Date.now();
+const rid = p => p + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const clone = o => JSON.parse(JSON.stringify(o));
+
+/* ---------- state ---------- */
+const fresh = () => ({me:null, view:'bid', mineOnly:false, users:[], bids:[], mail:[]});
+let S = fresh();
+try { const p = JSON.parse(localStorage.getItem(KEY)) || {}; if (['bid','users','mail'].includes(p.view)) S.view = p.view; S.mineOnly = !!p.mineOnly; } catch (e) {}
+const remember = () => { try { localStorage.setItem(KEY, JSON.stringify({view:S.view, mineOnly:S.mineOnly})); } catch (e) {} };
+let CLIENT_ID = '', BOOTED = false, LOADED = false, NETMSG = '', BUSY = false, CMT_ON = '', BID_UP = 'file';
+let REV = {}, SNAP = {}, CHAIN = Promise.resolve(), SAVE_T = 0, SAVING = 0;
+const DIRTY = new Set(), OPEN = new Set();
+const me = () => S.users.find(u => u.id === S.me) || null;
+const holders = role => S.users.filter(u => u.role === role);
+const roleName = r => { const h = holders(r)[0]; return h ? h.name : ROLES[r]; };
+
+/* ---------- ข้อความแจ้ง ---------- */
+function warn(msg){ NETMSG = msg || ''; paintStrip(); }
+function paintStrip(){
+  const el = document.getElementById('strip');
+  el.hidden = !NETMSG;
+  el.innerHTML = NETMSG ? `<span>${esc(NETMSG)}</span>${DIRTY.size ? '<button type="button" class="btn" data-sys="retry">ลองบันทึกอีกครั้ง</button>' : ''}<button type="button" class="btn" data-sys="close">ปิด</button>` : '';
+}
+function paintSave(){
+  const el = document.getElementById('save-st');
+  if (el) el.textContent = SAVING ? 'กำลังบันทึก…' : DIRTY.size ? 'ยังไม่ได้บันทึก' : 'บันทึกแล้ว';
+}
+let TOAST_T = 0;
+function flash(msg){
+  let el = document.getElementById('toast');
+  if (!el) { el = document.createElement('div'); el.id = 'toast'; el.className = 'toast'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
+  el.textContent = msg; el.classList.add('on');
+  clearTimeout(TOAST_T);
+  TOAST_T = setTimeout(() => el.classList.remove('on'), 3500);
+}
+
+/* ---------- อ่านและบันทึกข้อมูล ---------- */
+async function pull(){
+  const [prof, bd, ml] = await Promise.all([
+    sb.from('profiles').select('id,name,email,role,requested_at,decided_at').order('requested_at'),
+    sb.from('bids').select('id,rev,status,pony,data').order('created_at', {ascending:false}),
+    sb.from('mail_log').select('id,recipients,data,send_state,send_note,at').order('at', {ascending:false}).limit(300)
+  ]);
+  for (const r of [prof, bd, ml]) if (r.error) throw r.error;
+  S.users = (prof.data || []).map(x => ({id:x.id, name:x.name || x.email, email:x.email, role:x.role, at:Date.parse(x.requested_at)}));
+  const keep = new Map(S.bids.filter(q => DIRTY.has(q.id)).map(q => [q.id, q]));
+  const rows = (bd.data || []).map(r => {
+    if (keep.has(r.id)) { const q = keep.get(r.id); keep.delete(r.id); return q; }   /* ที่ยังพิมพ์ค้างอยู่ ไม่ทับ */
+    const q = r.data || {};
+    q.id = r.id; q.status = r.status; q.pony = r.pony;
+    REV[r.id] = r.rev; SNAP[r.id] = JSON.stringify(q);
+    return q;
+  });
+  keep.forEach((q, id) => { if (REV[id] === undefined) rows.unshift(q); else DIRTY.delete(id); });   /* ถูกลบไปแล้ว */
+  S.bids = rows;
+  setMail(ml.data);
+  LOADED = true;
+}
+function setMail(rows){
+  S.mail = (rows || []).map(r => Object.assign({}, r.data, {id:r.id, ids:r.recipients || [], at:Date.parse(r.at) || (r.data && r.data.at), sst:r.send_state || '', snote:r.send_note || ''}));
+}
+async function reload(){
+  try { await pull(); } catch (e) { console.error(e); warn('โหลดข้อมูลไม่สำเร็จ: ' + (e.message || e) + ' · ตรวจอินเทอร์เน็ต หรือออกจากระบบแล้วเข้าใหม่'); return false; }
+  return true;
+}
+/* แปลงข้อผิดพลาดเป็นข้อความ · reload = ฐานข้อมูลปฏิเสธ ต้องโหลดของจริงกลับมา (ไม่ใช่แค่เน็ตหลุด) */
+function why(e){
+  const m = (e && (e.message || e.error_description)) || String(e), code = (e && e.code) || '';
+  console.error(e);
+  if (code === '23505') return {ok:false, reload:true, msg:'คุณมีคำขอที่ยังไม่จบอยู่แล้ว หน้าจอโหลดข้อมูลล่าสุดให้'};
+  if (code === '42501' || /row-level security/i.test(m)) return {ok:false, reload:true, msg:'ยังไม่ได้บันทึก: ระบบไม่อนุญาตให้ทำรายการนี้ (' + m + ')'};
+  if (code && !/^PGRST3/.test(code)) return {ok:false, reload:true, msg:'ยังไม่ได้บันทึก: ' + m};
+  return {ok:false, reload:false, msg:'บันทึกขึ้นเซิร์ฟเวอร์ไม่สำเร็จ: ' + m + ' · ตรวจอินเทอร์เน็ต ถ้ายังไม่ได้ให้ออกจากระบบแล้วเข้าใหม่'};
+}
+const OWNER_KEYS = ['mode', 'd', 'sign', 'files', 'stamp', 'stampImg', 'stampNone', 'feeAck', 'ponyAsked', 'showErr'];
+const editable = q => q.status === 'draft' || q.status === 'returned';
+function swap(q, src){ Object.keys(q).forEach(k => delete q[k]); Object.assign(q, src); }
+async function writeBid(q, retried){
+  if (!S.bids.includes(q)) return {ok:true};
+  const body = clone(q);
+  if (SNAP[q.id] === JSON.stringify(body)) return {ok:true};
+  const row = {status:body.status, pony:!!body.pony, data:body};
+  const res = REV[q.id] === undefined
+    ? await sb.from('bids').insert(Object.assign({id:body.id, owner:body.owner}, row)).select('rev,pony')
+    : await sb.from('bids').update(row).eq('id', body.id).eq('rev', REV[q.id]).select('rev,pony');
+  if (res.error) return why(res.error);
+  if (res.data && res.data.length) {
+    REV[q.id] = res.data[0].rev;
+    body.pony = q.pony = res.data[0].pony;      /* ฐานข้อมูลคำนวณเอง */
+    SNAP[q.id] = JSON.stringify(body);
+    return {ok:true};
+  }
+  /* มีคนบันทึกก่อน: ถ้าเป็นเจ้าของที่กำลังกรอกอยู่ ให้เก็บสิ่งที่พิมพ์ไว้ แล้วรับคอมเมนต์/ติ๊กของ TEF มารวม */
+  const cur = await sb.from('bids').select('rev,status,pony,data').eq('id', q.id).maybeSingle();
+  if (cur.error) return why(cur.error);
+  if (!cur.data) return {ok:false, reload:true, msg:'คำขอนี้ถูกลบออกจากระบบแล้ว'};
+  if (!retried && q.owner === S.me && editable(q) && editable(cur.data)) {
+    const m = Object.assign({}, cur.data.data, {status:cur.data.status, pony:cur.data.pony});
+    OWNER_KEYS.forEach(k => { if (k in q) m[k] = q[k]; else delete m[k]; });
+    swap(q, m); REV[q.id] = cur.data.rev; delete SNAP[q.id];
+    return writeBid(q, true);
+  }
+  return {ok:false, reload:true, msg:'มีผู้อื่นบันทึกคำขอนี้ก่อน รายการของคุณยังไม่ถูกบันทึก หน้าจอโหลดข้อมูลล่าสุดให้แล้ว กรุณาตรวจแล้วทำอีกครั้ง'};
+}
+/* บันทึกทีละรายการตามลำดับ ไม่ให้ rev ชนกันเอง */
+function saveBid(q){
+  const run = CHAIN.then(async () => {
+    SAVING++; paintSave();
+    let r;
+    try { r = await writeBid(q); } catch (e) { r = why(e); }
+    SAVING--;
+    if (r.ok) { if (SNAP[q.id] === JSON.stringify(q)) DIRTY.delete(q.id); if (!DIRTY.size && NETMSG.startsWith('บันทึกขึ้นเซิร์ฟเวอร์')) warn(''); else paintStrip(); }
+    else if (r.reload) { DIRTY.delete(q.id); await reload(); warn(r.msg); renderAll(); }
+    else { DIRTY.add(q.id); warn(r.msg); }
+    paintSave();
+    return r;
+  });
+  CHAIN = run.catch(() => {});
+  return run;
+}
+/* บันทึกอัตโนมัติระหว่างกรอก */
+function touch(q){
+  DIRTY.add(q.id); paintSave();
+  clearTimeout(SAVE_T); SAVE_T = setTimeout(flushDirty, 800);
+}
+async function flushDirty(){
+  clearTimeout(SAVE_T);
+  for (const id of [...DIRTY]) {
+    const q = S.bids.find(x => x.id === id);
+    if (!q) { DIRTY.delete(id); continue; }
+    await saveBid(q);
+  }
+}
+async function busy(fn){
+  if (BUSY) return;
+  BUSY = true; document.body.classList.add('busy');
+  try { await fn(); }
+  catch (e) { console.error(e); warn('ทำรายการไม่สำเร็จ: ' + (e.message || e)); }
+  finally { BUSY = false; document.body.classList.remove('busy'); renderAll(); }
+}
+/* การเดินเรื่อง: ต้องบันทึกสำเร็จจริงจึงถือว่าเกิดขึ้น ไม่สำเร็จคืนค่าเดิมบนจอและแจ้งผู้ใช้ */
+function commit(q, mutate, done){
+  return busy(async () => {
+    if (!(await saveBid(q)).ok) return;
+    const before = clone(q);
+    mutate(q);
+    const r = await saveBid(q);
+    if (!r.ok) { if (!r.reload) { swap(q, before); DIRTY.delete(q.id); } return; }
+    warn('');
+    if (done) flash(done);
+    if (before.status !== q.status) deliverMail();
+  });
+}
+/* อีเมลฐานข้อมูลสร้างไว้เอง หน้าเว็บแค่สั่งให้ส่งรายการที่รออยู่ */
+async function deliverMail(){
+  try {
+    const {data:{session}} = await sb.auth.getSession();
+    if (!session) throw new Error('no session');
+    const r = await fetch(SUPA.url + '/functions/v1/send-mail', {method:'POST',
+      headers:{'Content-Type':'application/json', apikey:SUPA.key, Authorization:'Bearer ' + session.access_token},
+      body:'{}'});
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const ml = await sb.from('mail_log').select('id,recipients,data,send_state,send_note,at').order('at', {ascending:false}).limit(300);
+    if (!ml.error) { setMail(ml.data); if (S.view === 'mail') renderMail(); }
+  } catch (e) {
+    console.error(e);
+    warn('บันทึกคำขอแล้ว แต่สั่งส่งอีเมลแจ้งไม่สำเร็จ กรุณาแจ้ง TEF Admin');
+  }
+}
+
+/* ---------- เข้าสู่ระบบ ---------- */
+async function afterLogin(){
+  const {data:{session}} = await sb.auth.getSession();
+  S.me = session ? session.user.id : null;
+  if (S.me) await reload();
+  BOOTED = true; renderAll();
+}
+function loginNote(t){ const el = document.getElementById('g-note'); if (el) el.textContent = t || ''; }
+function mountGoogle(){
+  const box = document.getElementById('gbox');
+  if (!box || !CLIENT_ID) return;
+  const go = () => {
+    if (!window.google || !google.accounts || !google.accounts.id) return;
+    google.accounts.id.initialize({client_id:CLIENT_ID, callback:onGoogle, auto_select:false, cancel_on_tap_outside:true});
+    google.accounts.id.renderButton(box, {theme:'outline', size:'large', width:Math.min(320, box.clientWidth || 320), text:'signin_with', locale:'th'});
+  };
+  if (window.google && window.google.accounts) return go();
+  if (document.getElementById('gsi')) { document.getElementById('gsi').addEventListener('load', go); return; }
+  const sc = document.createElement('script');
+  sc.id = 'gsi'; sc.src = 'https://accounts.google.com/gsi/client'; sc.async = true;
+  sc.onload = go;
+  sc.onerror = () => { sc.remove(); loginNote('เปิดหน้าเข้าสู่ระบบของ Google ไม่ได้ ตรวจอินเทอร์เน็ตแล้วโหลดหน้าใหม่'); };
+  document.head.appendChild(sc);
+}
+async function onGoogle(res){
+  loginNote('กำลังตรวจสอบบัญชีกับ Google…');
+  try {
+    const r = await fetch(SUPA.url + '/functions/v1/auth-google', {method:'POST',
+      headers:{'Content-Type':'application/json', apikey:SUPA.key}, body:JSON.stringify({action:'google', credential:res.credential})});
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(ERRS[d.error] || d.error || 'เข้าสู่ระบบไม่สำเร็จ');
+    const {error} = await sb.auth.verifyOtp({type:'magiclink', token_hash:d.token_hash});
+    if (error) throw error;
+    loginNote('');
+    await afterLogin();
+  } catch (e) { loginNote(e.message || String(e)); }
+}
+function signedOut(){ S = fresh(); REV = {}; SNAP = {}; DIRTY.clear(); OPEN.clear(); CMT_ON = ''; LOADED = false; BOOTED = true; warn(''); document.getElementById('print').innerHTML = ''; renderAll(); }
+async function logout(){
+  await flushDirty();
+  if (DIRTY.size && !confirm('ยังมีข้อมูลที่บันทึกไม่สำเร็จ ออกจากระบบแล้วข้อมูลนั้นจะหาย ออกต่อหรือไม่')) return;
+  await sb.auth.signOut();
+  signedOut();
+}
+
+const seal = '<img class="seal" src="' + TEF_LOGO + '" alt="ตราสมาคมกีฬาขี่ม้าแห่งประเทศไทย ในพระบรมราชูปถัมภ์">';
+function renderLogin(){
+  const box = document.getElementById('login');
+  const head = `${seal}<h3>THC Online</h3><p>แบบแจ้งความประสงค์ขอเป็นผู้จัดการแข่งขัน<br>ประเภทศิลปะบังคับม้า (Dressage)</p>`;
+  if (!sb) { box.innerHTML = `<div class="login-mock">${head}<p class="late">เชื่อมต่อระบบไม่ได้ ตรวจอินเทอร์เน็ตแล้วโหลดหน้าใหม่</p></div>`; return; }
+  if (!BOOTED) { box.innerHTML = `<div class="login-mock">${head}<p>กำลังเปิดระบบ…</p></div>`; return; }
+  if (S.me && !me()) {
+    box.innerHTML = `<div class="login-mock">${head}<p class="late">${LOADED ? 'ไม่พบข้อมูลบัญชีนี้ในระบบ' : 'โหลดข้อมูลไม่สำเร็จ'}</p>
+      <button type="button" class="btn primary" data-do="refresh">ลองใหม่</button><button type="button" class="btn" data-do="logout">ออกจากระบบ</button></div>`;
+    return;
+  }
+  box.innerHTML = `<div class="login-mock">${head}
+    <div id="gbox" style="margin:10px 0;min-height:44px;width:100%;display:grid;place-items:center"></div>
+    <small>ใช้บัญชี Google ของคุณ ระบบไม่เห็นรหัสผ่าน · อีเมลแจ้งผลจะส่งไปที่บัญชีนี้</small>
+    <span class="hint" id="g-note" role="status">${CLIENT_ID ? '' : 'ยังเปิดปุ่มเข้าสู่ระบบไม่ได้ โหลดหน้าใหม่ หรือแจ้ง TEF Admin'}</span></div>`;
+  mountGoogle();
+}
+function renderPending(){
+  const u = me();
+  document.getElementById('pending').innerHTML = `<div class="login-mock">${seal}<h3>บัญชีนี้ถูกระงับสิทธิ์</h3><p>${esc(u.name)} · ${esc(u.email)}</p>
+    <small>กรุณาติดต่อ TEF Admin หากต้องการใช้งานต่อ</small>
+    <button type="button" class="btn" data-do="logout" style="margin-top:8px">ออกจากระบบ</button></div>`;
+}
+
+/* ---------- หน้าผู้ใช้ (TEF Admin) ---------- */
+function renderUsers(){
+  const rows = S.users.map(x => `<tr><td>${esc(x.name)}</td><td>${esc(x.email)}</td><td>${fmtTs(x.at)}</td>
+    <td><select class="inp" data-role="${esc(x.id)}" aria-label="บทบาทของ ${esc(x.name)}"${x.id === S.me ? ' disabled' : ''}>${Object.entries(ROLES).map(([k, t]) => `<option value="${k}"${x.role === k ? ' selected' : ''}>${t}</option>`).join('')}</select></td></tr>`).join('');
+  document.getElementById('users').innerHTML = `<div class="head-row"><div><div class="eyebrow">TEF Admin</div><h1>ผู้ใช้และสิทธิ์</h1>
+      <p class="lead">ผู้ใช้ใหม่ยื่นคำขอจัดได้ทันที เปลี่ยนบทบาทเป็น “ระงับสิทธิ์” เพื่อไม่ให้ใช้งาน · เปลี่ยนบทบาทตัวเองไม่ได้</p></div>
+      <button type="button" class="btn" data-do="refresh">โหลดข้อมูลล่าสุด</button></div>
+    <div class="tbl-wrap"><table><thead><tr><th>ชื่อ</th><th>อีเมล</th><th>เข้าใช้ครั้งแรก</th><th>บทบาท</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+function setRole(id, role){
+  const x = S.users.find(y => y.id === id);
+  if (!x || !ROLES[role] || !confirm(`เปลี่ยนบทบาทของ ${x.name} เป็น “${ROLES[role]}” ?`)) { renderAll(); return; }
+  busy(async () => {
+    const {data, error} = await sb.from('profiles').update({role}).eq('id', id).select('id');
+    if (error || !data.length) { warn('เปลี่ยนบทบาทไม่สำเร็จ: ' + (error ? error.message : 'ระบบไม่อนุญาต')); return; }
+    x.role = role; flash('บันทึกบทบาทแล้ว');
+    await reload();
+  });
+}
+
+/* ---------- หน้าอีเมล ---------- */
+const MAIL_ST = {sent:['ส่งจริงแล้ว', 's-approved'], skipped:['ยังไม่ส่งจริง', ''], error:['ส่งไม่สำเร็จ', 's-returned'], '':['รอส่ง', '']};
+function renderMail(){
+  const u = me(), admin = u.role === 'admin';
+  const list = admin && !S.mineOnly ? S.mail : S.mail.filter(m => m.ids.includes(u.id));
+  const join = a => (Array.isArray(a) ? a : []).join(', ');
+  const card = m => {
+    const st = MAIL_ST[m.sst] || [m.sst, ''];
+    return `<details class="mail" data-k="m:${esc(m.id)}"${OPEN.has('m:' + m.id) ? ' open' : ''}><summary><b>${esc(m.subject)}</b><small>${fmtTs(m.at)}</small><small>ถึง ${esc(join(m.to))}</small><span class="pill ${st[1]}">${esc(st[0])}</span></summary>
+      <div class="mail-meta"><span>ถึง</span><span>${esc(join(m.to))}</span>${join(m.cc) ? `<span>สำเนา</span><span>${esc(join(m.cc))}</span>` : ''}<span>จาก</span><span>ระบบ THC Online</span>${admin && m.snote ? `<span>หมายเหตุ</span><span>${esc(m.snote)}</span>` : ''}</div>
+      <pre class="mail-body">${esc(m.body)}</pre></details>`;
+  };
+  document.getElementById('mail').innerHTML = `<div class="head-row"><div><div class="eyebrow">อีเมลจากระบบ</div><h1>${admin && !S.mineOnly ? 'อีเมลที่ระบบส่งทั้งหมด' : 'อีเมลถึงฉัน'}</h1></div>
+      <div class="row-acts">${admin ? `<label class="sw"><input type="checkbox" data-do="mine"${S.mineOnly ? ' checked' : ''}> เฉพาะของฉัน</label>` : ''}<button type="button" class="btn" data-do="refresh">โหลดข้อมูลล่าสุด</button></div></div>
+    ${list.length ? `<div class="mail-list">${list.map(card).join('')}</div>` : '<div class="panel empty">ยังไม่มีอีเมล</div>'}`;
+}
+
+/* ---------- แบบแจ้งความประสงค์ขอเป็นผู้จัดการแข่งขัน ---------- */
+const BID_ST = {draft:'ร่าง', returned:'ส่งกลับแก้ไข', check:'รอเลขานุการฝ่ายตรวจเอกสาร', approve:'รอผู้อนุมัติ',
+  final:'อนุมัติแล้ว รอเลขานุการฝ่ายกด Final', announced:'ให้เป็นผู้จัดแล้ว'};
+const BID_DONE = 'announced';
+const BID_FEE_NOTE = 'รายการนี้เป็นสนามรับรองโดยสมาคมกีฬาขี่ม้าแห่งประเทศไทย ในพระบรมราชูปถัมภ์ ดังนั้นหากทาง OC ได้รับการพิจารณาอนุมัติการจัดการแข่งขันแล้ว โปรดชำระค่าธรรมเนียมลงตารางแข่งขันภายใน 7 วัน ติดต่อเจ้าหน้าที่ประสานงานของสมาคม (ช่องทางตามหนังสือแจ้งอนุมัติ) หลังฝ่ายส่งหนังสือแจ้งอนุมัติ ทางสมาคมฯ ประกาศถึงสมาชิก หากไม่ชำระค่าธรรมเนียมตามที่กำหนด สมาคมขอสงวนสิทธิ์ในการรับรองผลการแข่งขัน';
+const BID_FAC = ['ห้องอำนวยการ', 'ห้องพักกรรมการ', 'สถานที่รับรองนักกีฬาและผู้เข้าชม', 'ห้องน้ำ', 'ร้านอาหาร / เครื่องดื่ม', 'ร้านค้า'];
+const BID_TXT = [['applicant', 'ผู้ขอ', 1], ['club', 'สังกัด ชมรม/สโมสร', 1], ['tel', 'เบอร์โทรติดต่อ', 1],
+  ['line', 'Line', 0], ['email', 'Email address', 1], ['venue', 'สถานที่จัดการแข่งขัน', 1]];
+function bidNew(u){ return {id:rid('q'), owner:u.id, created:now(), status:'draft', mode:'e', pony:false, ponyAsked:false,
+  approvals:{}, hist:[], sign:{}, files:[], d:{applicant:u.name, email:u.email, arenas:[{}, {}, {}, {}, {}], perm:[{}, {}], temp:[{}, {}], fac:{}, owns:'yes'}}; }
+const myBid = () => S.bids.find(q => q.owner === S.me && q.status !== BID_DONE);
+const bidOwner = q => S.users.find(x => x.id === q.owner) || {name:(q.d && q.d.applicant) || '—', email:''};
+const isPony = q => !!(q.pony || q.ponyAsked || q.ponyStaff);
+const needApprovers = q => isPony(q) ? ['approver', 'approver_pony'] : ['approver'];
+function bidMine(q, u){
+  if (u.role === 'organizer') return q.owner === u.id && editable(q);
+  if (u.role === 'reviewer') return ['draft', 'returned', 'check', 'final'].includes(q.status);
+  if (u.role === 'approver') return q.status === 'approve' && !(q.approvals || {}).approver;
+  if (u.role === 'approver_pony') return q.status === 'approve' && isPony(q) && !(q.approvals || {}).approver_pony;
+  return false;
+}
+const canCmt = (q, u) => u.role === 'admin' || (q.status === 'approve' && (u.role === 'approver' || (u.role === 'approver_pony' && isPony(q))));
+const bidPill = st => st === 'announced' ? 'approved' : st === 'returned' ? 'returned' : 'review';
+function bidLog(q, t){ q.hist = Array.isArray(q.hist) ? q.hist : []; q.hist.unshift({t, by:me().name, at:now()}); }
+const getP = (o, path) => path.split('.').reduce((t, k) => (t == null ? undefined : t[k]), o);
+function setP(o, path, v){
+  const ks = path.split('.');
+  let t = o;
+  for (let i = 0; i < ks.length - 1; i++) { const k = ks[i]; if (t[k] == null) t[k] = /^\d+$/.test(ks[i + 1]) ? [] : {}; t = t[k]; }
+  t[ks[ks.length - 1]] = v;
+}
+function bidProblems(q){
+  const d = q.d, out = [];
+  BID_TXT.forEach(([k, l, req]) => { if (req && !String(d[k] || '').trim()) out.push('ยังไม่กรอก ' + l); });
+  if (!d.from || !d.to) out.push('ยังไม่กรอกห้วงวันที่ขอจัดการแข่งขัน');
+  if (!String(d.address || '').trim()) out.push('ยังไม่กรอกที่อยู่สถานที่จัดการแข่งขัน');
+  if (d.owns === 'no' && !d.consent) out.push('ไม่ใช่ผู้ถือกรรมสิทธิ์ ต้องแนบหนังสือยินยอมจากเจ้าของสถานที่');
+  if (!d.arenas.some(a => a && a.w && a.l)) out.push('ต้องกรอกขนาดสนามอย่างน้อย 1 สนาม');
+  if (!q.feeAck) out.push('ยังไม่ติ๊กรับทราบเงื่อนไขค่าธรรมเนียมลงตารางแข่งขัน (กรอบสีแดง)');
+  if (q.mode === 'e') {
+    if (!q.sign.applicant) out.push('ผู้ขอจัดการแข่งขัน (OC) ยังไม่ลงนาม');
+    if (!String(d.applicant || '').trim()) out.push('ยังไม่กรอกชื่อ-นามสกุลผู้ขอ ชื่อนี้จะไปอยู่ใต้ลายเซ็น');
+    if (!q.stampNone && !q.stamp) out.push('ยังไม่แนบตราประทับ ถ้าไม่มีให้ติ๊ก “ไม่มีตราประทับ”');
+  } else if (!q.files.length) out.push('ยังไม่อัปโหลดแบบฟอร์มที่เซ็นแล้ว');
+  return out;
+}
+
+/* ข้อมูลคำขอมาจากคนทั่วไป (ยิงเข้าฐานข้อมูลตรงได้) จึงไม่เชื่อรูปร่าง: หน้าจอวาดจากสำเนาที่ผ่านฟังก์ชันนี้เท่านั้น
+   ส่วนการบันทึกใช้ตัวจริง เพื่อไม่ให้ฝั่ง TEF ไปแก้เนื้อแบบฟอร์มโดยไม่ตั้งใจ */
+const IMG_OK = /^data:image\/(png|jpeg|jpg|gif|webp);base64,[A-Za-z0-9+\/=]+$/;
+const str = (x, n = 2000) => (typeof x === 'string' || typeof x === 'number') ? String(x).slice(0, n) : '';
+const obj = x => (x && typeof x === 'object' && !Array.isArray(x)) ? x : {};
+const arr = x => Array.isArray(x) ? x : [];
+const num = x => { const n = Number(x); return isFinite(n) ? n : 0; };
+const pic = x => (typeof x === 'string' && IMG_OK.test(x)) ? x : '';
+const safeId = x => str(x, 60).replace(/[^A-Za-z0-9_-]/g, '');
+function view(q){
+  const d0 = obj(q.d), d = {};
+  ['applicant','club','tel','line','email','venue','address','from','to','owns','park','parkHorse','facOther','fence','tables','more','permTotal','tempTotal','consent','consentPath'].forEach(k => { d[k] = str(d0[k]); });
+  if (!ISO_D.test(d.from)) d.from = '';
+  if (!ISO_D.test(d.to)) d.to = '';
+  const rows = (x, n, keys) => Array.from({length:n}, (_, i) => { const o = obj(arr(x)[i]), r = {}; keys.forEach(k => { r[k] = str(o[k], 200); }); return r; });
+  d.arenas = rows(d0.arenas, 5, ['w','l','surf','use']);
+  d.perm = rows(d0.perm, 2, ['size','n']);
+  d.temp = rows(d0.temp, 2, ['size','n']);
+  d.fac = obj(d0.fac);
+  const sg = obj(q.sign).applicant, fa = q.feeAck && typeof q.feeAck === 'object' ? q.feeAck : null;
+  const ap = {}; ['approver','approver_pony'].forEach(r => { const n = num(obj(q.approvals)[r]); if (n) ap[r] = n; });
+  return {
+    id:safeId(q.id), owner:str(q.owner, 60), status:BID_ST[q.status] ? q.status : 'draft', mode:q.mode === 'print' ? 'print' : 'e',
+    pony:isPony(q), ponyAsked:!!q.ponyAsked, ponyStaff:!!q.ponyStaff, d, approvals:ap,
+    sign:sg && typeof sg === 'object' ? {applicant:{name:str(sg.name, 200), img:pic(sg.img), at:num(sg.at)}} : {},
+    stamp:str(q.stamp, 255), stampImg:pic(q.stampImg), stampNone:!!q.stampNone,
+    feeAck:fa ? {at:num(fa.at), by:str(fa.by, 200)} : null,
+    files:arr(q.files).map(f => ({name:str(obj(f).name, 255), path:str(obj(f).path, 300), at:num(obj(f).at)})),
+    cmts:arr(q.cmts).map(c => ({x:num(obj(c).x), y:num(obj(c).y), text:str(obj(c).text), by:str(obj(c).by, 200), at:num(obj(c).at), done:!!obj(c).done})),
+    hist:arr(q.hist).map(h => ({t:str(obj(h).t), by:str(obj(h).by, 200), at:num(obj(h).at)})),
+    why:str(q.why), dueAt:num(q.dueAt), submittedAt:num(q.submittedAt), checkedAt:num(q.checkedAt),
+    approvedAt:num(q.approvedAt), finalAt:num(q.finalAt), showErr:!!q.showErr
+  };
+}
+
+/* ---- form pieces ---- */
+const bidIn = (q, path, ph, extra) => `<input class="inp" data-b="${path}" value="${esc(getP(q.d, path) || '')}" placeholder="${esc(ph || '')}"${extra || ''}>`;
+function bidForm(q){
+  const d = q.d, dis = ['draft', 'returned'].includes(q.status) ? '' : ' disabled';
+  const row = (l, inner) => `<label class="bid-l">${l}${inner}</label>`;
+  const arenas = d.arenas.map((a, i) => `<tr><td>สนาม ${td(i + 1)}</td>
+    <td>${bidIn(q, 'arenas.' + i + '.w', 'กว้าง', dis)}</td><td>${bidIn(q, 'arenas.' + i + '.l', 'ยาว', dis)}</td>
+    <td>${bidIn(q, 'arenas.' + i + '.surf', 'พื้นผิว', dis)}</td><td>${bidIn(q, 'arenas.' + i + '.use', 'เช่น แข่งขัน, ซ้อม, 10 min Arena, ตีวง', dis)}</td></tr>`).join('');
+  const boxRows = (key, label) => `<tr><td rowspan="2">${label}</td><td rowspan="2">${bidIn(q, key + 'Total', 'รวมทั้งหมด', dis)}</td>
+      <td>${bidIn(q, key + '.0.size', 'ขนาด ม. x ม.', dis)}</td><td>${bidIn(q, key + '.0.n', 'จำนวน', dis)}</td></tr>
+    <tr><td>${bidIn(q, key + '.1.size', 'ขนาด ม. x ม.', dis)}</td><td>${bidIn(q, key + '.1.n', 'จำนวน', dis)}</td></tr>`;
+  const fac = BID_FAC.map((f, i) => `<label class="bid-ck"><input type="checkbox" data-b="fac.${i}"${d.fac[i] ? ' checked' : ''}${dis}> ${esc(f)}</label>`).join('');
+  return `<fieldset class="bid-fs"${dis}><legend>รายละเอียดผู้ขอจัดการแข่งขัน</legend>
+      <div class="bid-grid">
+        ${row('ผู้ขอ', bidIn(q, 'applicant', 'ชื่อ-นามสกุล', dis))}
+        ${row('สังกัด ชมรม/สโมสร', bidIn(q, 'club', 'พิมพ์ชื่อแล้วเลือกจากรายการ', ' list="clubs"' + dis))}
+        ${row('เบอร์โทรติดต่อ', bidIn(q, 'tel', '08x-xxx-xxxx', dis))}
+        ${row('Line', bidIn(q, 'line', '', dis))}
+        ${row('Email address', bidIn(q, 'email', '', dis))}
+        ${row('ขอจัดการแข่งขันห้วงวันที่', `<span class="bid-2"><input class="inp" type="date" data-b="from" value="${esc(d.from || '')}"${dis}><input class="inp" type="date" data-b="to" value="${esc(d.to || '')}"${dis}></span>`)}
+        ${row('สถานที่จัดการแข่งขัน', bidIn(q, 'venue', '', dis))}
+      </div>
+      <label class="bid-l" style="margin-top:8px">ที่อยู่<textarea class="inp" rows="2" data-b="address"${dis}>${esc(d.address || '')}</textarea></label>
+      <div class="bid-ck-row" style="margin-top:8px">
+        <label class="bid-ck"><input type="radio" name="owns" data-b="owns" value="yes"${d.owns !== 'no' ? ' checked' : ''}${dis}> ผู้ขอเป็นผู้ถือกรรมสิทธิ์ของสถานที่</label>
+        <label class="bid-ck"><input type="radio" name="owns" data-b="owns" value="no"${d.owns === 'no' ? ' checked' : ''}${dis}> ไม่ใช่ผู้ถือกรรมสิทธิ์</label></div>
+      ${d.owns === 'no' ? `<div class="banner warn" style="margin-top:6px"><b>ต้องแนบหนังสือแสดงความยินยอมจากเจ้าของสถานที่</b>
+        ${q.d.consent ? `<span class="okc">แนบแล้ว: ${esc(q.d.consent)}</span>` : '<span class="muted">ยังไม่แนบ</span>'}
+        ${dis ? '' : ' <button type="button" class="add" data-do="bid-up" data-arg="consent">แนบไฟล์</button>'}
+        ${!dis && q.d.consentPath ? ' ' + openBtn(q, 'consent') : ''}</div>` : ''}
+    </fieldset>
+
+    <fieldset class="bid-fs"${dis}><legend>รายละเอียดสถานที่ · จำนวนสนามและขนาด</legend>
+      <p class="hint" style="margin:0 0 6px">กรุณาระบุการใช้แต่ละสนามให้ชัดเจน เช่น แข่งขัน, ซ้อม, 10 min Arena, ตีวง, ปล่อยแปลง</p>
+      <div class="tbl-wrap"><table class="bid-t"><thead><tr><th></th><th>กว้าง (ม.)</th><th>ยาว (ม.)</th><th>พื้นผิว</th><th>ใช้สำหรับ</th></tr></thead><tbody>${arenas}</tbody></table></div>
+      <h4 style="margin:12px 0 4px">จำนวนคอก</h4>
+      <div class="tbl-wrap"><table class="bid-t"><thead><tr><th></th><th>รวมทั้งหมด</th><th>ขนาด</th><th>จำนวน</th></tr></thead><tbody>${boxRows('perm', 'คอกถาวร')}${boxRows('temp', 'คอกชั่วคราว')}</tbody></table></div>
+      <h4 style="margin:12px 0 4px">อาคาร / สิ่งอำนวยความสะดวก</h4>
+      <div class="bid-ck-row">${fac}</div>
+      <div class="bid-grid" style="margin-top:6px">
+        ${row('ที่จอดรถ (คัน)', bidIn(q, 'park', '', dis))}
+        ${row('ที่จอดรถม้า (คัน)', bidIn(q, 'parkHorse', '', dis))}</div>
+      <label class="bid-l" style="margin-top:8px">อื่นๆ<input class="inp" data-b="facOther" value="${esc(d.facOther || '')}"${dis}></label>
+      <h4 style="margin:12px 0 4px">อุปกรณ์ประกอบ</h4>
+      <div class="bid-grid">
+        ${row('รั้วสนามแข่งและตัวอักษร สำหรับสนามขนาด 20x60 (ชุด)', bidIn(q, 'fence', '', dis))}
+        ${row('โต๊ะกรรมการตัดสิน พร้อมแท่นยกสูง 50 ซม. (ชุด)', bidIn(q, 'tables', '', dis))}</div>
+      <p class="hint" style="margin:4px 0 0">อนุโลมให้ดัดแปลงได้ แต่ต้องมีพื้นที่ทำงานและวิสัยทัศน์เสมือนใช้แท่นยกสูง</p>
+      <label class="bid-l" style="margin-top:10px">รายละเอียดเพิ่มเติมอื่นๆ (ถ้ามี)<textarea class="inp" rows="3" data-b="more"${dis}>${esc(d.more || '')}</textarea></label>
+      <div class="bid-fee"><p>${esc(BID_FEE_NOTE)}</p>
+        <label class="bid-ck fee-ck"><input type="checkbox" data-do="bid-feeack"${q.feeAck ? ' checked' : ''}${dis}> <b>ข้าพเจ้าในฐานะผู้ขอจัดการแข่งขัน (OC) รับทราบและยอมรับเงื่อนไขข้างต้น</b></label>
+        ${q.feeAck ? `<p class="fee-at">รับทราบเมื่อ ${fmtTs(q.feeAck.at)} โดย ${esc(q.feeAck.by)}</p>` : ''}</div>
+      <label class="bid-ck" style="margin-top:10px"><input type="checkbox" data-b="ponyAsked"${q.ponyAsked ? ' checked' : ''}${dis}> ขอจัดรุ่นโพนี (Pony) ต้องให้ผู้อนุมัติรุ่นโพนีอนุมัติด้วย</label>
+      ${q.ponyStaff && !q.ponyAsked ? '<p class="hint" style="margin:4px 0 0">เลขานุการฝ่ายระบุว่ารายการนี้มีรุ่นโพนี</p>' : ''}
+    </fieldset>`;
+}
+function bidSignBlock(q){
+  const dis = ['draft', 'returned'].includes(q.status);
+  const sg = q.sign.applicant;
+  /* ชื่อใต้ลายเซ็น ดึงจากช่อง "ผู้ขอ" ที่กรอกไว้ด้านบนของแบบฟอร์ม */
+  const who = String((sg && sg.name) || q.d.applicant || '').trim();
+  const inner = sg
+    ? (sg.img ? `<img src="${sg.img}" alt="ลายเซ็น ${esc(who)}">` : `<b style="font-size:19px">${esc(who)}</b>`)
+    : '<span>ยังไม่ลงนาม</span>';
+  const acts = !dis ? '' : (sg
+    ? `<div class="sig-acts"><button type="button" class="add warn" data-do="bid-sign-clear" data-arg="applicant">ลบลายเซ็น</button></div>`
+    : `<div class="sig-acts"><button type="button" class="add" data-do="bid-sign-draw" data-arg="applicant">เซ็นบนหน้าจอ</button>
+      <button type="button" class="add" data-do="bid-up" data-arg="sig:applicant">แนบไฟล์ลายเซ็น</button></div>`);
+  const signCol = `<div class="bid-sign"><div class="sigbox${sg ? ' has' : ''}">${inner}</div>
+    <div class="bid-sign-nm">( ${who ? esc(who) : '<span class="muted">กรอกชื่อ-นามสกุลในช่อง “ผู้ขอ” ด้านบน</span>'} )</div>
+    <div class="bid-sign-l">ผู้ขอจัดการแข่งขัน (OC)<br>ประธานชมรม/สโมสร หรือผู้จัดการ</div>
+    ${sg ? `<div class="hint">ลงนาม ${fmtTs(sg.at)}</div>` : ''}${acts}</div>`;
+
+  /* ช่องขวาเป็นตราประทับของชมรม ไม่มีลายเซ็นและไม่มีปุ่มเซ็นบนหน้าจอ */
+  const stampInner = q.stampImg ? `<img src="${q.stampImg}" alt="ตราประทับชมรม/สโมสร">`
+    : (q.stamp ? `<b class="okc" style="font-size:15px">${esc(q.stamp)}</b>`
+      : `<span>${q.stampNone ? 'แจ้งว่าไม่มีตราประทับ' : 'ยังไม่แนบตราประทับ'}</span>`);
+  const stampActs = !dis ? '' : (q.stampImg || q.stamp
+    ? `<div class="sig-acts"><button type="button" class="add" data-do="bid-up" data-arg="stamp">เปลี่ยนรูป</button>
+      <button type="button" class="add warn" data-do="bid-stamp-clear">ลบรูป</button></div>`
+    : (q.stampNone ? '' : `<div class="sig-acts"><button type="button" class="add" data-do="bid-up" data-arg="stamp">แนบรูปตราประทับ</button></div>`));
+  const stampCol = `<div class="bid-sign"><div class="sigbox${q.stampImg || q.stamp ? ' has' : ''}">${stampInner}</div>
+    <div class="bid-sign-l">โปรดแนบสแตมป์สัญลักษณ์ประจำชมรม/สโมสร<br>(หากไม่มีโปรดติ๊กด้านล่าง)</div>${stampActs}</div>`;
+
+  return `<fieldset class="bid-fs"><legend>รับรองเอกสาร</legend>
+    <div class="bid-signs">${signCol}${stampCol}</div>
+    <p class="hint" style="margin:8px 0 0">เซ็นบนหน้าจอด้วยเมาส์หรือนิ้ว หรือแนบไฟล์รูปลายเซ็นก็ได้ ระบบบันทึกชื่อผู้ลงนาม เวลา และบัญชีที่ใช้ไว้เป็นหลักฐาน · ผู้ลงนามต้องเป็นประธานชมรม/สโมสร หรือผู้จัดการเท่านั้น</p>
+    <div class="bid-ck-row" style="margin-top:10px">
+      <label class="bid-ck"><input type="checkbox" data-do="bid-nostamp"${q.stampNone ? ' checked' : ''}${dis ? '' : ' disabled'}> ไม่มีตราประทับ</label></div>
+    <p class="hint" style="margin:6px 0 0">รูปตราประทับและลายเซ็นใช้ไฟล์ภาพ PNG, JPG หรือ WEBP ระบบย่อรูปให้เอง ถ้าชมรมไม่มีตรา ให้ติ๊ก “ไม่มีตราประทับ” แล้วส่งตรวจได้เลย</p></fieldset>`;
+}
+const openBtn = (q, k) => `<button type="button" class="add" data-do="file-open" data-arg="${q.id}|${k}">เปิดดู</button>`;
+function bidUpBlock(q){
+  const open = editable(q);
+  return `<fieldset class="bid-fs"><legend>พิมพ์ไปลงนามด้วยปากกา แล้วอัปโหลดกลับ</legend>
+    <ol class="bid-steps"><li>กด <b>พิมพ์แบบฟอร์มที่กรอกแล้ว</b> ระบบพิมพ์หน้าเดียวกับไฟล์ของสมาคม พร้อมข้อมูลที่กรอกไว้</li>
+      <li>ให้ผู้ขอและประธานชมรม/สโมสร (หรือผู้จัดการ) ลงนามด้วยปากกา และประทับตรา ถ้าไม่มีตราให้ติ๊กช่อง “ไม่มี” ในแบบฟอร์ม</li>
+      <li>สแกนหรือถ่ายรูป แล้วอัปโหลดกลับมาที่นี่ (PDF, JPG, PNG, WEBP หรือ HEIC ไม่เกิน 10 MB ต่อไฟล์)</li></ol>
+    <div class="row-acts" style="margin-top:8px"><button type="button" class="btn" data-do="bid-print" data-arg="${q.id}">พิมพ์แบบฟอร์มที่กรอกแล้ว</button>
+      ${open ? '<button type="button" class="btn primary" data-do="bid-up" data-arg="file">อัปโหลดไฟล์ที่เซ็นแล้ว</button>' : ''}</div>
+    ${q.files.length ? `<ul class="bid-files">${q.files.map((f, i) => `<li class="file-row"><span class="okc">${esc(f.name)}</span> <small class="muted">${fmtTs(f.at)}</small>${f.path ? openBtn(q, i) : ''}${open ? ` <button type="button" class="rm" data-do="bid-rmfile" data-arg="${i}" aria-label="ลบไฟล์ ${esc(f.name)}">×</button>` : ''}</li>`).join('')}</ul>` : '<p class="hint" style="margin:8px 0 0">ยังไม่มีไฟล์</p>'}</fieldset>`;
+}
+/* ไฟล์แนบแบบอ่านอย่างเดียว (ฝั่ง TEF และใบที่ส่งแล้ว) */
+function bidAttach(q){
+  const out = q.files.map((f, i) => `<div class="file-row"><span class="att">${esc(f.name)}</span>${f.path ? openBtn(q, i) : ''}</div>`);
+  if (q.d.consent) out.push(`<div class="file-row"><span>หนังสือยินยอมจากเจ้าของสถานที่:</span><span class="att">${esc(q.d.consent)}</span>${q.d.consentPath ? openBtn(q, 'consent') : ''}</div>`);
+  return out.length ? `<div style="margin-top:10px"><b style="font-size:14px">ไฟล์แนบ</b>${out.join('')}</div>` : '';
+}
+/* ลายเซ็นบนกระดาษพิมพ์ ใช้รูปถ้ามี ไม่มีก็พิมพ์ชื่อ */
+const sgp = sg => !sg ? '' : (sg.img ? `<img src="${sg.img}" alt="ลายเซ็น">` : esc(sg.name));
+/* กระดาษสำหรับพิมพ์ หน้าตาเหมือนไฟล์ Word ของสมาคม */
+function bidPaper(q){
+  const d = q.d, v = x => esc(x || '').toString();
+  const tick = on => on ? '☑' : '☐';
+  /* แถวข้อมูล หัวข้ออยู่ซ้าย ค่าอยู่บนเส้นไข่ปลา เหมือนหนังสือราชการ */
+  const f = (label, val, cls) => `<div class="fld${cls ? ' ' + cls : ''}"><b>${label}</b><span>${v(val)}</span></div>`;
+  const dt = x => x ? td(fmtD(Date.parse(x + 'T00:00:00'))) : '';
+  const arenas = d.arenas.map((a, i) => (a && (a.w || a.l || a.surf || a.use))
+    ? `<li>สนามที่ ${td(i + 1)} &nbsp;ขนาด ${v(a.w) || '—'} × ${v(a.l) || '—'} เมตร &nbsp;พื้นผิว ${v(a.surf) || '—'} &nbsp;ใช้สำหรับ ${v(a.use) || '—'}</li>` : '').join('');
+  const box = (n, label) => `<li>${label} รวมทั้งหมด ${v(d[n + 'Total']) || '—'} คอก &nbsp;·&nbsp; ขนาด ${v(getP(d, n + '.0.size')) || '—'} จำนวน ${v(getP(d, n + '.0.n')) || '—'} &nbsp;·&nbsp; ขนาด ${v(getP(d, n + '.1.size')) || '—'} จำนวน ${v(getP(d, n + '.1.n')) || '—'}</li>`;
+
+  return `<div class="bid-paper">
+    <img class="tef-seal" src="${TEF_LOGO}" alt="ตราสมาคมกีฬาขี่ม้าแห่งประเทศไทย ในพระบรมราชูปถัมภ์">
+    <h2>แบบแจ้งความประสงค์ขอเป็นผู้จัดการแข่งขันกีฬาขี่ม้า<br>ประเภทศิลปะบังคับม้า (Dressage)</h2>
+    <p class="c">ภายใต้การกำกับของสมาคมกีฬาขี่ม้าแห่งประเทศไทย ในพระบรมราชูปถัมภ์</p>
+
+    <div class="note">${esc(BID_FEE_NOTE)}
+      <div class="ack">${q.feeAck ? '☑' : '☐'} ข้าพเจ้าในฐานะผู้ขอจัดการแข่งขัน (OC) รับทราบและยอมรับเงื่อนไขข้างต้น${q.feeAck ? ` &nbsp;(${esc(q.feeAck.by)} · ${td(fmtD(q.feeAck.at))})` : ''}</div></div>
+
+    <h3>๑. รายละเอียดผู้ขอจัดการแข่งขัน</h3>
+    <div class="two">${f('ผู้ขอ', d.applicant)}${f('สังกัด ชมรม/สโมสร', d.club)}</div>
+    <div class="two">${f('โทรศัพท์', d.tel)}${f('Line', d.line)}</div>
+    ${f('อีเมล', d.email, 'mail')}
+    <div class="two">${f('ขอจัดการแข่งขันตั้งแต่วันที่', dt(d.from))}${f('ถึงวันที่', dt(d.to))}</div>
+    ${f('สถานที่จัดการแข่งขัน', d.venue)}
+    ${f('ที่อยู่', d.address)}
+    <div style="margin-top:4px">ผู้ขอเป็น &nbsp;${tick(d.owns !== 'no')} ผู้ถือกรรมสิทธิ์ของสถานที่ &nbsp;&nbsp;${tick(d.owns === 'no')} ไม่ใช่ผู้ถือกรรมสิทธิ์</div>
+    <p class="sm">หากผู้ขอไม่มีกรรมสิทธิ์ในสถานที่จัดการแข่งขัน กรุณาแนบหนังสือแสดงความยินยอมจากเจ้าของสถานที่มาพร้อมแบบแจ้งความประสงค์นี้</p>
+
+    <h3>๒. รายละเอียดสถานที่</h3>
+    <div><b>๒.๑ จำนวนสนามและขนาดของสนามทั้งหมด</b></div>
+    ${arenas ? `<ul class="pl">${arenas}</ul>` : '<p class="sm">ยังไม่ได้ระบุขนาดสนาม</p>'}
+    <div><b>๒.๒ จำนวนคอก</b></div>
+    <ul class="pl">${box('perm', 'คอกถาวร')}${box('temp', 'คอกชั่วคราว')}</ul>
+    <div><b>๒.๓ อาคารและสิ่งอำนวยความสะดวก</b></div>
+    <div class="ticks">${BID_FAC.map((x, i) => `<span>${tick(d.fac[i])} ${esc(x)}</span>`).join('')}</div>
+    <ul class="pl"><li>ที่จอดรถ ${v(d.park) || '—'} คัน &nbsp;·&nbsp; ที่จอดรถม้า ${v(d.parkHorse) || '—'} คัน</li>
+      ${v(d.facOther) ? `<li>อื่นๆ ${v(d.facOther)}</li>` : ''}</ul>
+    <div><b>๒.๔ อุปกรณ์ประกอบ</b></div>
+    <ul class="pl"><li>รั้วสนามแข่งและตัวอักษร สำหรับสนามขนาด ๒๐ × ๖๐ เมตร จำนวน ${v(d.fence) || '—'} ชุด</li>
+      <li>โต๊ะกรรมการตัดสิน พร้อมแท่นยกสูง ๕๐ เซนติเมตร จำนวน ${v(d.tables) || '—'} ชุด</li></ul>
+    ${v(d.more) ? `<div><b>๒.๕ รายละเอียดเพิ่มเติมอื่นๆ</b></div><p class="sm" style="text-indent:0">${v(d.more)}</p>` : ''}
+    ${q.pony ? '<p class="sm" style="text-indent:0"><b>หมายเหตุ</b> รายการนี้มีรุ่นโพนี (Pony) ต้องผ่านการอนุมัติจากประธานฝ่ายโพนีด้วย</p>' : ''}
+
+    <h3>๓. รับรองเอกสาร</h3>
+    <div class="bid-paper-signs">
+      <div><div class="ln">${sgp(q.sign.applicant)}</div>
+        <div class="nm">( ${esc((q.sign.applicant && q.sign.applicant.name) || d.applicant || '')} )</div>
+        <div class="ro">ผู้ขอจัดการแข่งขัน (OC)<br>ประธานชมรม/สโมสร หรือผู้จัดการ</div>
+        <div class="ro">วันที่ ${q.sign.applicant ? td(fmtD(q.sign.applicant.at)) : ''}</div></div>
+      <div><div class="ln">${q.stampImg ? `<img src="${q.stampImg}" alt="ตราประทับชมรม/สโมสร">` : ''}</div>
+        <div class="nm">( ตราประทับชมรม/สโมสร )</div>
+        <div class="ro">${q.stampNone ? '☑ ชมรม/สโมสรไม่มีตราประทับ' : (q.stamp ? 'แนบตราประทับแล้ว' : '☐ ชมรม/สโมสรไม่มีตราประทับ')}</div></div>
+    </div>
+  </div>`;
+}
+/* หมุดคอมเมนต์ที่ปักไว้บนเอกสาร ตำแหน่งเก็บเป็นเปอร์เซ็นต์ จึงเลื่อนตามขนาดจอ */
+function bidPins(q){
+  const cs = q.cmts || [];
+  if (!cs.length) return '';
+  return `<div class="cmt-pins">${cs.map((c, i) => `<button type="button" class="cmt-pin${c.done ? ' done' : ''}"
+    style="left:${c.x}%;top:${c.y}%" data-do="bid-cmt-open" data-arg="${q.id}:${i}"
+    title="${esc(c.text)}">${td(i + 1)}</button>`).join('')}</div>`;
+}
+function bidCmtList(q, u){
+  if (!q.cmts.length) return '';
+  const can = canCmt(q, u);
+  return `<div class="cmt-list"><b>คอมเมนต์ในเอกสาร (${td(q.cmts.length)})</b>
+    <ol>${q.cmts.map((c, i) => `<li class="${c.done ? 'done' : ''}"><span class="no">${td(i + 1)}</span>
+      <div><p>${esc(c.text)}</p><small>${esc(c.by)} · ${fmtTs(c.at)}${c.done ? ' · แก้แล้ว' : ''}</small></div>
+      ${can ? `<button type="button" class="add" data-do="bid-cmt-done" data-arg="${q.id}:${i}">${c.done ? 'เปิดใหม่' : 'ทำเสร็จ'}</button><button type="button" class="add warn" data-do="bid-cmt-del" data-arg="${q.id}:${i}">ลบ</button>` : ''}</li>`).join('')}</ol></div>`;
+}
+/* ปุ่มที่แต่ละฝ่ายกดได้ ขึ้นกับบทบาทและขั้นของคำขอ */
+function bidActs(q, u){
+  const b = (act, label, cls) => `<button type="button" class="btn${cls ? ' ' + cls : ''}" data-do="${act}" data-arg="${q.id}">${label}</button>`;
+  const out = [b('bid-print', 'พิมพ์แบบฟอร์ม')];
+  let pony = '';
+  if (q.status === 'announced') { if (u.role !== 'organizer') out.push(b('bid-del', 'ลบคำขอ', 'danger')); }
+  else if (u.role === 'admin') out.push(b('bid-del', 'ลบคำขอ', 'danger'));
+  else if (u.role === 'reviewer') {
+    if (['draft', 'returned', 'check'].includes(q.status)) {
+      out.push(b('bid-pass', 'เอกสารครบ เสนอผู้อนุมัติ', 'primary'));
+      pony = q.ponyAsked
+        ? '<label class="bid-ck" style="margin-right:auto"><input type="checkbox" checked disabled> ผู้ขอติ๊กขอจัดรุ่นโพนี (ปลดไม่ได้ ถ้าติ๊กผิดให้ส่งกลับแก้)</label>'
+        : `<label class="bid-ck" style="margin-right:auto"><input type="checkbox" data-do="bid-pony" data-arg="${q.id}"${q.ponyStaff ? ' checked' : ''}> รายการนี้มีรุ่นโพนี ต้องผ่านผู้อนุมัติรุ่นโพนีด้วย</label>`;
+    }
+    if (q.status === 'final') out.push(b('bid-final', 'กด Final ให้เป็นผู้จัดการแข่งขัน', 'primary'));
+    out.push(b('bid-back', 'ส่งกลับให้ชมรมแก้'));
+    out.push(b('bid-del', 'ลบคำขอ', 'danger'));
+  } else if (q.status === 'approve' && (u.role === 'approver' || (u.role === 'approver_pony' && q.pony))) {
+    if (!q.approvals[u.role]) out.push(b('bid-ok', 'อนุมัติ', 'primary'));
+    out.push(b('bid-cmt-mode', CMT_ON === q.id ? 'ปิดโหมดคอมเมนต์' : 'คอมเมนต์ในเอกสาร'));
+    out.push(b('bid-to-reviewer', 'ส่งกลับให้เลขานุการฝ่าย'));
+    out.push(b('bid-back', 'ส่ง OC แก้ไข'));
+    out.push(b('bid-del', 'ลบคำขอ', 'danger'));
+  }
+  return `<div class="row-acts" style="margin-top:10px">${pony}${out.join('')}</div>`;
+}
+function bidStatusCard(q){
+  const line = needApprovers(q).map(r => `${esc(roleName(r))} ${q.approvals[r] ? `<span class="okc">✓ อนุมัติ ${fmtD(q.approvals[r])}</span>` : '<span class="muted">รอ</span>'}`).join(' · ');
+  const steps = [['ยื่นแบบ', q.submittedAt], ['ตรวจเอกสาร', q.checkedAt], ['อนุมัติ', q.approvedAt], ['Final ให้เป็นผู้จัด', q.finalAt]];
+  return `<div class="panel"><div class="head-row"><div><div class="eyebrow">สถานะคำขอ · เลขอ้างอิง ${q.id}</div><h3 style="margin:2px 0 0">${esc(BID_ST[q.status])}</h3></div>
+      <div class="row-acts"><span class="pill s-${bidPill(q.status)}">${esc(BID_ST[q.status])}</span><button type="button" class="btn" data-do="refresh">โหลดสถานะล่าสุด</button></div></div>
+    <div class="bid-track">${steps.map(([t, at]) => `<span class="st ${at ? 'done' : ''}"><i>${at ? '✓' : '·'}</i>${t}${at ? `<small>${fmtD(at)}</small>` : ''}</span>`).join('')}</div>
+    ${['approve', 'final', 'announced'].includes(q.status) ? `<p class="hint" style="margin:8px 0 0">ผู้อนุมัติ: ${line}</p>` : ''}
+    ${q.why && q.status === 'returned' ? `<div class="flash" style="margin-top:8px"><b>ส่งกลับแก้ไข:</b> ${esc(q.why)}</div>` : ''}
+    ${q.dueAt && q.status === 'returned' ? `<p class="bid-due"><b>กำหนดส่งกลับมาตรวจใหม่ภายใน ${fmtD(q.dueAt)}</b></p>` : ''}
+    ${q.hist.length ? `<details class="more" data-k="h:${q.id}"${OPEN.has('h:' + q.id) ? ' open' : ''} style="margin-top:8px"><summary>บันทึกการดำเนินการ (${td(q.hist.length)})</summary>
+      <ul class="hist">${q.hist.map(h => `<li>${esc(h.t)} <time>${esc(h.by)} · ${fmtTs(h.at)}</time></li>`).join('')}</ul></details>` : ''}</div>`;
+}
+const modePicker = title => `<div class="panel"><h3 style="margin:0 0 8px">${title}</h3>
+  <div class="bid-modes">
+    <button type="button" class="rcard" data-do="bid-new" data-arg="e"><b>แบบที่ 1 ลงนามอิเล็กทรอนิกส์</b><small>กรอกในเว็บแล้วลงนามในจอ แนบรูปตราประทับหรือติ๊กว่าไม่มี ส่งได้ทันที</small></button>
+    <button type="button" class="rcard" data-do="bid-new" data-arg="print"><b>แบบที่ 2 พิมพ์ไปเซ็นด้วยปากกา</b><small>กรอกในเว็บ พิมพ์แบบฟอร์มที่กรอกแล้ว เซ็นและประทับตรา แล้วอัปโหลดกลับ</small></button>
+  </div></div>`;
+const paperBox = (q, label) => `<details class="more" data-k="p:${q.id}"${OPEN.has('p:' + q.id) ? ' open' : ''} style="margin-top:10px"><summary>${label}</summary>${bidPaper(q)}</details>`;
+const DONE_NOTE = 'คณะอนุกรรมการฯ จะประสานให้ Admin เปิดสิทธิ์สร้างคู่มือการแข่งขันให้ และแจ้งกลับอีกครั้ง · โปรดชำระค่าธรรมเนียมลงตารางแข่งขันภายใน 7 วัน';
+function oldBids(list){
+  if (!list.length) return '';
+  return `<div><h2>คำขอที่จบแล้ว (${td(list.length)})</h2>${list.map(r => { const q = view(r); return `<div class="panel bid-old">
+      <div class="head-row"><div><div class="eyebrow">เลขอ้างอิง ${q.id}</div><h3 style="margin:2px 0 0">${esc(q.d.venue || '—')}</h3>
+        <p class="hint" style="margin:3px 0 0">ห้วงวันที่ ${fmtIso(q.d.from)} – ${fmtIso(q.d.to)}${q.finalAt ? ' · ผ่านการพิจารณา ' + fmtD(q.finalAt) : ''}</p></div>
+        <span class="pill s-approved">${esc(BID_ST[q.status])}</span></div>
+      ${paperBox(q, 'ดูแบบฟอร์ม')}${bidAttach(q)}
+      <div class="row-acts" style="margin-top:10px"><button type="button" class="btn" data-do="bid-print" data-arg="${q.id}">พิมพ์แบบฟอร์ม</button></div></div>`; }).join('')}</div>`;
+}
+function renderBid(){
+  const u = me(), el = document.getElementById('bid');
+  if (u.role === 'organizer') {
+    const raw = myBid(), done = S.bids.filter(q => q.owner === u.id && q.status === BID_DONE);
+    if (!raw) {
+      el.innerHTML = `<div><div class="eyebrow">ขอเป็นผู้จัดการแข่งขัน</div><h1>แบบแจ้งความประสงค์ขอเป็นผู้จัดการแข่งขัน</h1>
+          <p class="lead">ชมรม/สโมสรยื่นแบบนี้ เลขานุการฝ่ายตรวจเอกสาร แล้วเสนอผู้อนุมัติ ถ้ารายการมีรุ่นโพนีต้องผ่านผู้อนุมัติรุ่นโพนีด้วย ผลการพิจารณาแจ้งทางอีเมล</p></div>
+        ${done.length ? `<div class="banner ok"><b>คำขอล่าสุดผ่านการพิจารณาแล้ว</b>${DONE_NOTE}</div>` : ''}
+        ${modePicker(done.length ? 'ยื่นคำขอใหม่ · เลือกวิธียื่น' : 'เลือกวิธียื่น')}
+        ${oldBids(done)}`;
+      return;
+    }
+    const q = view(raw), open = editable(q), errs = q.showErr && open ? bidProblems(q) : [];
+    el.innerHTML = `<div class="head-row"><div><div class="eyebrow">${q.mode === 'e' ? 'แบบที่ 1 ลงนามอิเล็กทรอนิกส์' : 'แบบที่ 2 พิมพ์ไปเซ็นด้วยปากกา'}</div>
+        <h1>แบบแจ้งความประสงค์ขอเป็นผู้จัดการแข่งขัน</h1></div>
+        ${open ? `<button type="button" class="btn" data-do="bid-mode">สลับเป็น${q.mode === 'e' ? 'แบบพิมพ์ไปเซ็น' : 'แบบลงนามอิเล็กทรอนิกส์'}</button>` : ''}</div>
+      ${bidStatusCard(q)}
+      ${q.status === 'final' ? '<div class="banner"><b>ผู้อนุมัติอนุมัติแล้ว</b>รอเลขานุการฝ่ายยืนยันขั้นสุดท้าย แล้วจะแจ้งผลทางอีเมล</div>' : ''}
+      ${bidCmtList(q, u)}
+      <div>${bidForm(q)}
+      ${q.mode === 'e' ? bidSignBlock(q) : bidUpBlock(q)}
+      ${open ? '' : bidAttach(q)}
+      ${errs.length ? `<div class="err"><b>ยังส่งไม่ได้ ${td(errs.length)} เรื่อง</b><ul>${errs.map(e => `<li>${esc(e)}</li>`).join('')}</ul></div>` : ''}</div>
+      ${open ? '<div class="ap-bar"><span class="hint" id="save-st" role="status"></span><button type="button" class="btn primary" data-do="bid-submit">ยื่นให้ TEF ตรวจ</button></div>' : ''}
+      <div>${paperBox(q, 'ดูแบบฟอร์มที่กรอกแล้ว (หน้าตาตอนพิมพ์)')}
+      <div class="row-acts" style="margin-top:8px"><button type="button" class="btn" data-do="bid-print" data-arg="${q.id}">พิมพ์แบบฟอร์ม</button></div></div>
+      ${oldBids(done)}`;
+    paintSave();
+    return;
+  }
+  /* ฝั่ง TEF */
+  const all = S.bids.map(view), mine = all.filter(q => bidMine(q, u)), rest = all.filter(q => !bidMine(q, u));
+  const card = q => `<div class="panel bid-old"><div class="head-row"><div><div class="eyebrow">${esc(bidOwner(q).name)} · ${esc(q.d.club || '—')} · ${q.id}</div>
+          <h3 style="margin:2px 0 0">${esc(q.d.venue || 'ยังไม่ระบุสถานที่')}</h3>
+          <p class="hint" style="margin:3px 0 0">ห้วงวันที่ ${fmtIso(q.d.from)} – ${fmtIso(q.d.to)} · ยื่นเมื่อ ${q.submittedAt ? fmtTs(q.submittedAt) : '—'}${q.pony ? ' · <b>มีรุ่นโพนี</b>' : ''} · ${q.mode === 'e' ? 'ลงนามอิเล็กทรอนิกส์' : 'เซ็นด้วยปากกาแล้วอัปโหลด'}</p></div>
+          <span class="pill s-${bidPill(q.status)}">${esc(BID_ST[q.status])}</span></div>
+        <details class="more" data-k="p:${q.id}"${CMT_ON === q.id || OPEN.has('p:' + q.id) ? ' open' : ''} style="margin-top:8px"><summary>ดูแบบฟอร์มทั้งใบ</summary>
+          ${CMT_ON === q.id ? '<p class="cmt-tip">โหมดคอมเมนต์เปิดอยู่ · แตะหรือคลิกตรงจุดไหนก็ได้บนเอกสารเพื่อเขียนคอมเมนต์</p>' : ''}
+          <div class="cmt-wrap${CMT_ON === q.id ? ' on' : ''}" data-cmt="${q.id}">${bidPaper(q)}${bidPins(q)}</div></details>
+        ${bidAttach(q)}
+        ${q.why && q.status === 'returned' ? `<div class="flash" style="margin-top:8px"><b>ส่งกลับแก้ไข:</b> ${esc(q.why)}</div>` : ''}
+        ${bidCmtList(q, u)}
+        ${bidActs(q, u)}</div>`;
+  el.innerHTML = `<div class="head-row"><div><div class="eyebrow">${esc(ROLES[u.role])}</div><h1>คำขอจัดการแข่งขัน</h1>
+        <p class="lead">ชมรมยื่นแบบฟอร์ม → เลขานุการฝ่ายตรวจเอกสาร → เสนอผู้อนุมัติ (มีรุ่นโพนีต้องผ่านผู้อนุมัติรุ่นโพนีด้วย) → เลขานุการฝ่ายกด Final → ระบบแจ้งผลผู้ขอทางอีเมล</p></div>
+        <button type="button" class="btn" data-do="refresh">โหลดข้อมูลล่าสุด</button></div>
+      ${u.role === 'admin' ? '' : `<div><h2>รอคุณดำเนินการ (${td(mine.length)})</h2>${mine.length ? mine.map(card).join('') : '<div class="panel empty">ไม่มีคำขอที่รอคุณ</div>'}</div>`}
+      ${u.role === 'admin' || rest.length ? `<div><h2>ทั้งหมด (${td(rest.length)})</h2>${rest.length ? rest.map(card).join('') : '<div class="panel empty">ยังไม่มีคำขอ</div>'}</div>` : ''}`;
+}
+
+/* ---------- การกระทำ ---------- */
+function printBid(q){
+  const box = document.getElementById('print');
+  box.innerHTML = bidPaper(view(q));
+  document.body.classList.add('printing');
+  setTimeout(() => window.print(), 50);
+}
+window.addEventListener('afterprint', () => { document.body.classList.remove('printing'); document.getElementById('print').innerHTML = ''; });
+function openFile(arg){
+  const [id, k] = String(arg).split('|'), raw = S.bids.find(x => x.id === id);
+  if (!raw) return;
+  const q = view(raw), path = k === 'consent' ? q.d.consentPath : (q.files[+k] || {}).path;
+  if (!path || !path.startsWith(id + '/') || path.includes('..')) { warn('ไม่พบไฟล์นี้'); return; }
+  const w = window.open('', '_blank');   /* เปิดแท็บก่อนรอลิงก์ ไม่ให้มือถือบล็อก */
+  if (w) w.opener = null;
+  sb.storage.from(BUCKET).createSignedUrl(path, 300).then(({data, error}) => {
+    if (error) { if (w) w.close(); warn('เปิดไฟล์ไม่สำเร็จ: ' + error.message); return; }
+    if (w) { w.location.replace(data.signedUrl); return; }
+    const f = document.getElementById('dlg-form');
+    f.innerHTML = `<h3>เปิดไฟล์</h3><p><a href="${esc(data.signedUrl)}" target="_blank" rel="noopener">แตะที่นี่เพื่อเปิดไฟล์</a> (ลิงก์ใช้ได้ 5 นาที)</p><div class="dlg-acts"><button type="submit" class="btn">ปิด</button></div>`;
+    f.onsubmit = null; dlg.showModal();
+  });
+}
+const MIME = {pdf:'application/pdf', jpg:'image/jpeg', jpeg:'image/jpeg', png:'image/png', webp:'image/webp', heic:'image/heic', heif:'image/heic'};
+const EXT = {'application/pdf':'pdf', 'image/jpeg':'jpg', 'image/png':'png', 'image/webp':'webp', 'image/heic':'heic'};
+const dropFile = async path => { if (!path) return; const {error} = await sb.storage.from(BUCKET).remove([path]); if (error) console.warn(error); };
+function uploadFile(q, f, kind){
+  const mime = MIME[(f.name.split('.').pop() || '').toLowerCase()] || (EXT[f.type] ? f.type : '');
+  if (!mime) { warn('แนบได้เฉพาะไฟล์ PDF, JPG, PNG, WEBP หรือ HEIC'); return; }
+  if (f.size > 10 * 1024 * 1024) { warn('ไฟล์ใหญ่เกิน 10 MB กรุณาย่อหรือสแกนใหม่'); return; }
+  busy(async () => {
+    flash('กำลังอัปโหลด ' + f.name + '…');
+    if (!(await saveBid(q)).ok) return;      /* ต้องมีแถวคำขอก่อนจึงอัปโหลดได้ */
+    const path = `${q.id}/${Date.now().toString(36)}${Math.random().toString(36).slice(2, 10)}.${EXT[mime]}`;
+    const {error} = await sb.storage.from(BUCKET).upload(path, new Blob([f], {type:mime}), {contentType:mime, upsert:false});
+    if (error) { warn('อัปโหลดไฟล์ไม่สำเร็จ: ' + error.message); return; }
+    const before = clone(q);
+    let old = '';
+    if (kind === 'consent') { old = q.d.consentPath || ''; q.d.consent = f.name; q.d.consentPath = path; }
+    else { q.files = arr(q.files); q.files.push({name:f.name, path, at:now()}); }
+    const r = await saveBid(q);
+    if (!r.ok) { if (!r.reload) { swap(q, before); DIRTY.delete(q.id); } await dropFile(path); return; }
+    flash('อัปโหลดแล้ว'); await dropFile(old);
+  });
+}
+/* ย่อรูปตราประทับ/ลายเซ็นก่อนเก็บในคำขอ */
+function shrinkImg(file){
+  return new Promise((ok, bad) => {
+    const url = URL.createObjectURL(file), im = new Image();
+    const fail = () => { URL.revokeObjectURL(url); bad(new Error('เปิดรูปนี้ไม่ได้ กรุณาใช้ไฟล์ PNG หรือ JPG')); };
+    im.onerror = fail;
+    im.onload = () => {
+      const k = Math.min(1, 600 / Math.max(im.width || 600, im.height || 600));
+      const cv = document.createElement('canvas');
+      cv.width = Math.max(1, Math.round((im.width || 600) * k)); cv.height = Math.max(1, Math.round((im.height || 600) * k));
+      const ctx = cv.getContext('2d');
+      ctx.drawImage(im, 0, 0, cv.width, cv.height);
+      let out = cv.toDataURL('image/png');
+      if (out.length > 300000) { ctx.globalCompositeOperation = 'destination-over'; ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height); out = cv.toDataURL('image/jpeg', .85); }
+      URL.revokeObjectURL(url);
+      ok(out);
+    };
+    im.src = url;
+  });
+}
+const fileEl = document.getElementById('bid-file');
+fileEl.addEventListener('change', async () => {
+  const f = fileEl.files[0], q = myBid();
+  if (!f || !q || !editable(q)) return;
+  if (BID_UP === 'file' || BID_UP === 'consent') { uploadFile(q, f, BID_UP); return; }
+  try {
+    const img = await shrinkImg(f);
+    if (BID_UP === 'stamp') { q.stamp = f.name; q.stampImg = img; q.stampNone = false; }
+    else bidSetSign(q, BID_UP.slice(4), img, f.name);
+    touch(q); renderAll();
+  } catch (e) { warn(e.message || String(e)); }
+});
+/* บันทึกลายเซ็นลงคำขอ ทั้งแบบวาดบนจอและแบบแนบไฟล์ */
+function bidSetSign(q, k, img, fileName){
+  const u = me();
+  q.sign = obj(q.sign);
+  q.sign[k] = {name:(q.d.applicant || u.name), at:now(), by:u.email, img:img || '',
+    src:fileName ? 'ไฟล์ ' + fileName : 'เซ็นบนหน้าจอ'};
+}
+/* กระดานเซ็นลายเซ็น วาดด้วยเมาส์ ปากกา หรือนิ้ว */
+function dlgSignPad(q, k){
+  const who = k === 'applicant' ? 'ผู้ขอเป็นผู้จัดการแข่งขัน' : 'ประธานชมรม/สโมสร หรือผู้จัดการ';
+  const f = document.getElementById('dlg-form');
+  f.innerHTML = `<h3>ลงลายมือชื่อ — ${who}</h3>
+    <p class="hint" style="margin:0">วาดลายเซ็นในกรอบด้วยเมาส์ ปากกา หรือนิ้ว</p>
+    <div class="sigpad-wrap"><canvas id="sigpad"></canvas></div>
+    <p class="late" id="q-err" hidden>ยังไม่ได้วาดลายเซ็น</p>
+    <div class="dlg-acts"><button type="button" class="btn" id="q-clear">ล้าง</button>
+      <button type="button" class="btn" id="q-cancel">ยกเลิก</button>
+      <button type="submit" class="btn primary">บันทึกลายเซ็น</button></div>`;
+  const cv = document.getElementById('sigpad'), ctx = cv.getContext('2d');
+  let drawn = false, drawing = false, last = null;
+  const fit = () => {
+    const r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+    cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.lineWidth = 2.4; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#111827';
+  };
+  const pos = e => { const r = cv.getBoundingClientRect(); return {x:e.clientX - r.left, y:e.clientY - r.top}; };
+  cv.addEventListener('pointerdown', e => { e.preventDefault(); cv.setPointerCapture(e.pointerId); drawing = true; last = pos(e); });
+  cv.addEventListener('pointermove', e => {
+    if (!drawing) return;
+    e.preventDefault();
+    const pt = pos(e);
+    ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(pt.x, pt.y); ctx.stroke();
+    last = pt; drawn = true;
+    document.getElementById('q-err').hidden = true;
+  });
+  const stop = () => { drawing = false; };
+  cv.addEventListener('pointerup', stop); cv.addEventListener('pointercancel', stop); cv.addEventListener('pointerleave', stop);
+  document.getElementById('q-clear').onclick = () => { ctx.clearRect(0, 0, cv.width, cv.height); drawn = false; };
+  document.getElementById('q-cancel').onclick = () => dlg.close();
+  f.onsubmit = e => {
+    e.preventDefault();
+    if (!drawn) { document.getElementById('q-err').hidden = false; return; }
+    bidSetSign(q, k, trimSig(cv), '');
+    dlg.close(); touch(q); renderAll();
+  };
+  dlg.showModal();
+  fit();
+}
+/* ตัดขอบว่างรอบลายเซ็น แล้วคืนค่าเป็น PNG พื้นหลังโปร่งใส */
+function trimSig(cv){
+  const w = cv.width, h = cv.height, px = cv.getContext('2d').getImageData(0, 0, w, h).data;
+  let x0 = w, y0 = h, x1 = 0, y1 = 0, found = false;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    if (px[(y * w + x) * 4 + 3] > 8) { found = true; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  }
+  if (!found) return cv.toDataURL('image/png');
+  const pad = 6;
+  x0 = Math.max(0, x0 - pad); y0 = Math.max(0, y0 - pad);
+  x1 = Math.min(w - 1, x1 + pad); y1 = Math.min(h - 1, y1 + pad);
+  const out = document.createElement('canvas');
+  out.width = x1 - x0 + 1; out.height = y1 - y0 + 1;
+  out.getContext('2d').drawImage(cv, x0, y0, out.width, out.height, 0, 0, out.width, out.height);
+  return out.toDataURL('image/png');
+}
+const OWN_ACTS = ['bid-mode', 'bid-nostamp', 'bid-feeack', 'bid-sign-draw', 'bid-sign-clear', 'bid-stamp-clear', 'bid-up', 'bid-rmfile', 'bid-submit'];
+function bidAct(d, arg){
+  const u = me();
+  if (d === 'bid-new') {
+    if (u.role !== 'organizer' || myBid()) return;
+    busy(async () => {
+      const q = bidNew(u); q.mode = arg === 'print' ? 'print' : 'e';
+      bidLog(q, 'เริ่มกรอกแบบแจ้งความประสงค์');
+      S.bids.unshift(q);
+      const r = await saveBid(q);
+      if (!r.ok) { S.bids = S.bids.filter(x => x !== q); DIRTY.delete(q.id); }
+    });
+    return;
+  }
+  const own = OWN_ACTS.includes(d);
+  const q = own ? myBid() : S.bids.find(x => x.id === String(arg || '').split(':')[0]);
+  if (!q) return;
+  if (own) {
+    if (!editable(q)) return;
+    q.d = obj(q.d); q.sign = obj(q.sign); q.files = arr(q.files);
+    if (d === 'bid-mode') q.mode = q.mode === 'print' ? 'e' : 'print';
+    else if (d === 'bid-nostamp') q.stampNone = !q.stampNone;
+    else if (d === 'bid-feeack') { if (q.feeAck) delete q.feeAck; else q.feeAck = {at:now(), by:u.name, email:u.email}; }
+    else if (d === 'bid-sign-draw') { dlgSignPad(q, arg); return; }
+    else if (d === 'bid-sign-clear') delete q.sign[arg];
+    else if (d === 'bid-stamp-clear') { q.stamp = ''; q.stampImg = ''; }
+    else if (d === 'bid-up') {
+      BID_UP = arg; fileEl.value = '';
+      fileEl.accept = (arg === 'file' || arg === 'consent') ? '.pdf,.jpg,.jpeg,.png,.webp,.heic,.heif' : 'image/*';
+      fileEl.click(); return;
+    }
+    else if (d === 'bid-rmfile') {
+      busy(async () => {
+        const before = clone(q), gone = q.files.splice(+arg, 1)[0];
+        const r = await saveBid(q);
+        if (!r.ok) { if (!r.reload) { swap(q, before); DIRTY.delete(q.id); } return; }
+        if (gone) await dropFile(gone.path);
+      });
+      return;
+    }
+    else if (d === 'bid-submit') {
+      if (bidProblems(view(q)).length) { q.showErr = true; touch(q); renderAll(); document.querySelector('.err').scrollIntoView({block:'center'}); return; }
+      commit(q, q => {
+        q.showErr = false; q.status = 'check'; q.submittedAt = now(); q.why = ''; q.pony = isPony({ponyAsked:q.ponyAsked, ponyStaff:q.ponyStaff});
+        bidLog(q, 'ยื่นแบบแจ้งความประสงค์ให้ TEF ตรวจ');
+      }, 'ยื่นให้ TEF ตรวจแล้ว');
+      return;
+    }
+    touch(q); renderAll(); return;
+  }
+  const i = +String(arg).split(':')[1];
+  if (d === 'bid-print') printBid(q);
+  else if (d === 'bid-del') dlgBidDel(q);
+  else if (d === 'bid-back') dlgBidBack(q);
+  else if (d === 'bid-cmt-mode') { CMT_ON = CMT_ON === q.id ? '' : q.id; renderAll(); }
+  else if (d === 'bid-cmt-open') dlgCmt(q, null, i);
+  else if (d === 'bid-cmt-done') commit(q, q => { if (q.cmts && q.cmts[i]) q.cmts[i].done = !q.cmts[i].done; });
+  else if (d === 'bid-cmt-del') commit(q, q => { if (q.cmts) q.cmts.splice(i, 1); });
+  else if (d === 'bid-pony') commit(q, q => {
+    q.ponyStaff = !q.ponyStaff; q.pony = !!(q.ponyAsked || q.ponyStaff);
+    bidLog(q, q.ponyStaff ? 'ระบุว่ามีรุ่นโพนี' : 'ยกเลิกรุ่นโพนี');
+  });
+  else if (d === 'bid-to-reviewer') commit(q, q => {
+    q.status = 'check'; q.approvals = {};
+    bidLog(q, 'ผู้อนุมัติส่งกลับให้เลขานุการฝ่ายตรวจทานอีกครั้ง');
+  }, 'ส่งกลับให้เลขานุการฝ่ายแล้ว');
+  else if (d === 'bid-final') {
+    if (!confirm('ยืนยัน Final ให้เป็นผู้จัดการแข่งขัน ระบบจะแจ้งผู้ขอทางอีเมล และย้อนกลับไม่ได้')) return;
+    commit(q, q => {
+      q.status = 'announced'; q.finalAt = now(); q.announcedAt = now();
+      bidLog(q, 'เลขานุการฝ่ายกด Final ให้เป็นผู้จัดการแข่งขัน');
+    }, 'บันทึก Final แล้ว');
+  }
+  else if (d === 'bid-pass') commit(q, q => {
+    q.status = 'approve'; q.checkedAt = now(); q.approvals = {}; q.why = '';
+    bidLog(q, 'ตรวจเอกสารครบ เสนอผู้อนุมัติ');
+  }, 'เสนอผู้อนุมัติแล้ว');
+  else if (d === 'bid-ok') {
+    if (!needApprovers(q).includes(u.role) || (q.approvals || {})[u.role]) return;
+    commit(q, q => {
+      q.approvals = Object.assign({}, q.approvals, {[u.role]:now()});
+      bidLog(q, 'อนุมัติ');
+      if (needApprovers(q).every(r => q.approvals[r])) { q.status = 'final'; q.approvedAt = now(); }
+    }, 'บันทึกการอนุมัติแล้ว');
+  }
+}
+function dlgBidBack(q){
+  const f = document.getElementById('dlg-form');
+  const t = new Date(now() + 14 * DAY);
+  const d14 = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
+  const cs = view(q).cmts.filter(c => !c.done);
+  f.innerHTML = `<h3>ส่งกลับให้ ${esc(bidOwner(q).name)} แก้</h3>
+    <p class="hint" style="margin:0">ชมรมจะกลับมาแก้แบบแจ้งความประสงค์ได้อีกครั้ง และยื่นใหม่ได้ทันที</p>
+    ${cs.length ? `<p class="hint" style="margin:0">มีคอมเมนต์ในเอกสารที่ยังไม่ได้แก้ ${td(cs.length)} จุด จะแนบไปกับอีเมลให้ด้วย</p>` : ''}
+    <label class="bid-l">สิ่งที่ต้องแก้<textarea class="inp" name="why" rows="3" placeholder="เช่น ขนาดสนามไม่ครบ หรือยังไม่แนบหนังสือยินยอมจากเจ้าของสถานที่"></textarea></label>
+    <label class="bid-l">กำหนดส่งกลับมาตรวจใหม่ภายใน<input class="inp" type="date" name="due" value="${d14}"></label>
+    <p class="late" id="q-err" hidden>ใส่สิ่งที่ต้องแก้ก่อน</p>
+    <div class="dlg-acts"><button type="button" class="btn" id="q-cancel">ยกเลิก</button><button type="submit" class="btn primary">ส่งกลับให้แก้</button></div>`;
+  document.getElementById('q-cancel').onclick = () => dlg.close();
+  f.onsubmit = e => {
+    e.preventDefault();
+    const note = f.elements.why.value.trim(), due = f.elements.due.value;
+    if (!note) { document.getElementById('q-err').hidden = false; return; }
+    dlg.close(); CMT_ON = '';
+    const again = q.status === 'returned';    /* สถานะไม่เปลี่ยน ฐานข้อมูลจึงไม่สร้างอีเมลซ้ำ */
+    commit(q, q => {
+      q.status = 'returned'; q.why = note; q.approvals = {};
+      q.dueAt = due ? Date.parse(due + 'T23:59:59') : null;
+      bidLog(q, 'ส่งกลับให้แก้: ' + note + (due ? ' · ภายใน ' + fmtD(q.dueAt) : ''));
+    }, again ? 'บันทึกแล้ว · คำขอถูกส่งกลับอยู่ก่อนแล้ว ระบบจึงไม่ส่งอีเมลซ้ำ' : 'ส่งกลับให้แก้แล้ว');
+  };
+  dlg.showModal();
+}
+/* ลบคำขอถาวร ต้องพิมพ์ยืนยันก่อน เพราะย้อนกลับไม่ได้ */
+function dlgBidDel(q){
+  const f = document.getElementById('dlg-form');
+  f.innerHTML = `<h3>ลบคำขอของ ${esc(bidOwner(q).name)}</h3>
+    <p class="hint" style="margin:0">คำขอนี้จะถูกลบออกจากระบบถาวร รวมทั้งลายเซ็น ตราประทับ ไฟล์แนบ และคอมเมนต์ทั้งหมด ย้อนกลับไม่ได้</p>
+    <label class="bid-l">เหตุผล (แจ้งผู้ขอทางอีเมล ไม่บังคับ)<textarea class="inp" name="why" rows="2" maxlength="1000"></textarea></label>
+    <label class="bid-l">พิมพ์ <b>ลบ</b> เพื่อยืนยัน<input class="inp" name="ok" placeholder="ลบ" autocomplete="off"></label>
+    <p class="late" id="q-err" hidden>พิมพ์คำว่า ลบ ให้ตรงก่อน</p>
+    <div class="dlg-acts"><button type="button" class="btn" id="q-cancel">ยกเลิก</button><button type="submit" class="btn danger">ลบถาวร</button></div>`;
+  document.getElementById('q-cancel').onclick = () => dlg.close();
+  f.onsubmit = e => {
+    e.preventDefault();
+    if (f.elements.ok.value.trim() !== 'ลบ') { document.getElementById('q-err').hidden = false; return; }
+    const note = f.elements.why.value.trim();
+    dlg.close();
+    busy(async () => {
+      await CHAIN;
+      const {data, error} = await sb.rpc('delete_bid', {p_id:q.id, p_why:note});
+      if (error || !data) { await reload(); warn('ลบไม่สำเร็จ: ' + (error ? error.message : 'ระบบไม่อนุญาตให้ลบคำขอนี้')); return; }
+      S.bids = S.bids.filter(x => x.id !== q.id);
+      delete REV[q.id]; delete SNAP[q.id]; DIRTY.delete(q.id);
+      deliverMail();
+      /* ไฟล์แนบ: ฐานข้อมูลให้ TEF ลบได้หลังคำขอถูกลบแล้วเท่านั้น */
+      const box = sb.storage.from(BUCKET), ls = await box.list(q.id, {limit:100});
+      const gone = ls.error || !ls.data.length ? ls : await box.remove(ls.data.map(o => q.id + '/' + o.name));
+      if (gone.error) warn('ลบคำขอแล้ว แต่ลบไฟล์แนบไม่สำเร็จ กรุณาแจ้ง TEF Admin (เลขอ้างอิง ' + q.id + ')');
+      else flash('ลบคำขอแล้ว');
+    });
+  };
+  dlg.showModal();
+}
+/* คลิกบนเอกสารตอนเปิดโหมดคอมเมนต์ เพื่อปักหมุดตรงจุดที่คลิก */
+document.addEventListener('click', e => {
+  if (!CMT_ON || BUSY) return;
+  const wrap = e.target.closest('.cmt-wrap.on');
+  if (!wrap || wrap.dataset.cmt !== CMT_ON || e.target.closest('.cmt-pin')) return;
+  const q = S.bids.find(x => x.id === CMT_ON);
+  if (!q) return;
+  const r = wrap.getBoundingClientRect();
+  const x = ((e.clientX - r.left) / r.width) * 100, y = ((e.clientY - r.top) / r.height) * 100;
+  if (x < 0 || x > 100 || y < 0 || y > 100) return;
+  e.preventDefault();
+  dlgCmt(q, {x:+x.toFixed(2), y:+y.toFixed(2)});
+});
+/* กล่องเขียนคอมเมนต์ ใช้ทั้งตอนปักใหม่และตอนเปิดอ่านหมุดเดิม */
+function dlgCmt(q, pos, idx){
+  const cur = idx == null ? null : view(q).cmts[idx], can = canCmt(view(q), me());
+  if (idx != null && !cur) return;
+  const f = document.getElementById('dlg-form');
+  f.innerHTML = `<h3>${cur ? 'คอมเมนต์ที่ ' + td(idx + 1) : 'เขียนคอมเมนต์ตรงจุดนี้'}</h3>
+    ${cur ? `<p class="hint" style="margin:0">${esc(cur.by)} · ${fmtTs(cur.at)}</p>` : ''}
+    <label class="bid-l">ข้อความ<textarea class="inp" name="t" rows="3"${can ? '' : ' readonly'} placeholder="เช่น ขนาดสนามไม่ตรงกับที่แจ้ง หรือขอเอกสารยินยอมเพิ่ม">${cur ? esc(cur.text) : ''}</textarea></label>
+    <p class="late" id="q-err" hidden>พิมพ์ข้อความก่อน</p>
+    <div class="dlg-acts">${cur && can ? '<button type="button" class="btn danger" id="q-del">ลบคอมเมนต์</button>' : ''}
+      <button type="button" class="btn" id="q-cancel">${can ? 'ยกเลิก' : 'ปิด'}</button>${can ? '<button type="submit" class="btn primary">บันทึก</button>' : ''}</div>`;
+  document.getElementById('q-cancel').onclick = () => dlg.close();
+  const del = document.getElementById('q-del');
+  if (del) del.onclick = () => { dlg.close(); commit(q, q => { q.cmts.splice(idx, 1); }); };
+  f.onsubmit = e => {
+    e.preventDefault();
+    if (!can) return;
+    const t = f.elements.t.value.trim();
+    if (!t) { document.getElementById('q-err').hidden = false; return; }
+    dlg.close();
+    commit(q, q => {
+      if (cur) { q.cmts[idx].text = t; return; }
+      q.cmts = arr(q.cmts);
+      q.cmts.push({x:pos.x, y:pos.y, text:t, by:me().name, at:now(), done:false});
+      bidLog(q, 'เพิ่มคอมเมนต์ในเอกสาร');
+    });
+  };
+  dlg.showModal();
+}
+/* เก็บทุกช่องลงคำขอตั้งแต่ตอนพิมพ์ */
+function onField(e){
+  const el = e.target.closest('[data-b]'); if (!el) return;
+  const q = myBid(); if (!q || !editable(q) || me().role !== 'organizer') return;
+  const path = el.dataset.b, box = el.type === 'checkbox', radio = el.type === 'radio';
+  if (e.type === 'change' && !box && !radio) return;
+  if (e.type === 'input' && (box || radio)) return;
+  q.d = obj(q.d);
+  if (path === 'ponyAsked') { q.ponyAsked = el.checked; q.pony = !!(q.ponyAsked || q.ponyStaff); }
+  else setP(q.d, path, box ? el.checked : el.value);
+  /* ชื่อใต้ลายเซ็นตามช่อง "ผู้ขอ" แบบทันที */
+  if (path === 'applicant') {
+    const nm = document.querySelector('.bid-sign-nm');
+    if (nm) nm.innerHTML = '( ' + (el.value.trim() ? esc(el.value.trim()) : '<span class="muted">กรอกชื่อ-นามสกุลในช่อง “ผู้ขอ” ด้านบน</span>') + ' )';
+  }
+  touch(q);
+  if (box || radio) renderBid();
+}
+document.addEventListener('input', onField);
+document.addEventListener('change', onField);
+
+/* ---------- หัวเว็บและการเปลี่ยนหน้า ---------- */
+const VIEWS = {login:'v-login', pending:'v-pending', bid:'v-bid', users:'v-users', mail:'v-mail'};
+function renderHeader(v){
+  const u = me(), nav = document.getElementById('nav'), who = document.getElementById('who');
+  if (!u || !ACTIVE_ROLES.includes(u.role)) { nav.innerHTML = ''; who.innerHTML = ''; return; }
+  const wait = u.role === 'organizer' ? 0 : S.bids.filter(q => bidMine(q, u)).length;
+  const tabs = [['bid', (u.role === 'organizer' ? 'แจ้งความประสงค์' : 'คำขอจัดการแข่งขัน') + (wait ? `<span class="badge">${td(wait)}</span>` : '')]];
+  if (u.role === 'admin') tabs.push(['users', 'ผู้ใช้']);
+  tabs.push(['mail', 'อีเมล']);
+  nav.innerHTML = tabs.map(([k, t]) => `<a href="#" data-go="${k}"${v === k ? ' aria-current="page"' : ''}>${t}</a>`).join('');
+  who.innerHTML = `<div class="av" aria-hidden="true">${esc(u.name.replace(/^คุณ/, '').trim().charAt(0))}</div><div class="who-t"><b>${esc(u.name)}</b><small>${esc(ROLES[u.role])}</small></div><button type="button" class="btn" data-do="logout">ออกจากระบบ</button>`;
+}
+function renderAll(){
+  const u = me();
+  let v = !u ? 'login' : !ACTIVE_ROLES.includes(u.role) ? 'pending' : S.view;
+  if (v === 'users' && u.role !== 'admin') v = 'bid';
+  if (!VIEWS[v]) v = 'bid';
+  Object.entries(VIEWS).forEach(([k, id]) => { document.getElementById(id).hidden = k !== v; });
+  renderHeader(v); paintStrip();
+  if (v === 'login') renderLogin();
+  else if (v === 'pending') renderPending();
+  else if (v === 'users') renderUsers();
+  else if (v === 'mail') renderMail();
+  else renderBid();
+}
+const dlg = document.getElementById('dlg');
+const refresh = () => busy(async () => { await flushDirty(); if (await reload()) { if (!DIRTY.size) warn(''); } });
+function go(v){ S.view = v; CMT_ON = ''; remember(); renderAll(); window.scrollTo(0, 0); }
+document.addEventListener('toggle', e => { const k = e.target.dataset && e.target.dataset.k; if (k) { if (e.target.open) OPEN.add(k); else OPEN.delete(k); } }, true);
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-go],[data-do],[data-sys]'); if (!t) return;
+  if (t.dataset.sys === 'close') { warn(''); return; }
+  if (t.dataset.sys === 'retry') { flushDirty().then(() => { if (!DIRTY.size) { warn(''); flash('บันทึกแล้ว'); } }); return; }
+  if (t.dataset.go) { e.preventDefault(); go(t.dataset.go); return; }
+  const d = t.dataset.do;
+  if (BUSY) { e.preventDefault(); return; }
+  if (d === 'logout') logout();
+  else if (d === 'refresh') refresh();
+  else if (d === 'file-open') openFile(t.dataset.arg);
+  else if (d.startsWith('bid-') && me()) bidAct(d, t.dataset.arg);
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset.role) setRole(t.dataset.role, t.value);
+  else if (t.dataset.do === 'mine') { S.mineOnly = t.checked; remember(); renderAll(); }
+});
+window.addEventListener('beforeunload', e => { if (DIRTY.size || SAVING) { flushDirty(); e.preventDefault(); e.returnValue = ''; } });
+window.addEventListener('online', () => flushDirty());
+document.getElementById('clubs').innerHTML = CLUBS.map(([n, a]) => `<option value="${esc(n)}"${a ? ` label="${esc(a)}"` : ''}></option>`).join('');
+
+renderAll();
+if (sb) {
+  (async () => {
+    try {
+      const {data} = await sb.from('app_config').select('value').eq('key', 'google_client_id').maybeSingle();
+      CLIENT_ID = (data && data.value) || '';
+    } catch (e) { console.error(e); }
+    await afterLogin();
+  })().catch(e => { console.error(e); BOOTED = true; renderAll(); warn('เปิดระบบไม่สำเร็จ: ' + (e.message || e)); });
+  sb.auth.onAuthStateChange((ev, session) => {
+    if (ev === 'SIGNED_OUT' && S.me) signedOut();
+    else if (session && S.me && session.user.id !== S.me) location.reload();   /* สลับบัญชีจากอีกแท็บ */
+  });
+}
+})();
+</script>
+</body>
+</html>
