@@ -281,6 +281,7 @@ td .inp{min-width:180px}
 .hq-search{width:100%;max-width:420px}
 a.btn.hq-link{text-decoration:none}
 .hq-fee{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:8px}
+.hq-fee .btn{padding:3px 11px;font-size:12px}
 .bid-due{margin-top:8px;font-size:13.5px;color:var(--warn)}
 .bid-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media (max-width:720px){.bid-modes{grid-template-columns:minmax(0,1fr)}}
@@ -465,10 +466,10 @@ async function pull(){
     sb.from('bids').select('id,rev,status,pony,data').order('created_at', {ascending:false}),
     sb.from('mail_log').select('id,recipients,data,send_state,send_note,at').order('at', {ascending:false}).limit(300),
     sb.from('bid_handbook').select('bid_id,opened_at'),
-    sb.from('bid_fee').select('bid_id,paid_at')     /* ฐานข้อมูลให้แอดมินเห็นเท่านั้น คนอื่นได้ว่าง */
+    sb.from('bid_fee').select('bid_id,paid_on')     /* ฐานข้อมูลให้แอดมินเห็นเท่านั้น คนอื่นได้ว่าง */
   ]);
   for (const r of [prof, bd, ml, hb, fee]) if (r.error) throw r.error;
-  S.fee = Object.fromEntries((fee.data || []).map(x => [x.bid_id, Date.parse(x.paid_at)]));
+  S.fee = Object.fromEntries((fee.data || []).map(x => [x.bid_id, String(x.paid_on || '')]));   /* วันที่ชำระ YYYY-MM-DD ที่แอดมินกรอกเอง */
   S.hb = Object.fromEntries((hb.data || []).map(x => [x.bid_id, Date.parse(x.opened_at)]));
   S.users = (prof.data || []).map(x => ({id:x.id, name:x.name || x.email, email:x.email, role:x.role, at:Date.parse(x.requested_at)}));
   const keep = new Map(S.bids.filter(q => DIRTY.has(q.id)).map(q => [q.id, q]));
@@ -1086,14 +1087,46 @@ const hbPassedAt = q => Number(q.finalAt || q.announcedAt) || 0;
 const BID_FEE_DAYS = 7;   /* ตามอีเมลแจ้งผล: ชำระภายใน 7 วัน */
 function setFee(id, paid){
   const u = me(), raw = S.bids.find(x => x.id === id);
-  if (!u || u.role !== 'admin' || !raw || (!paid && !confirm(`เอาเครื่องหมายชำระแล้วของ “${view(raw).d.club || id}” ออก ใช่ไหม`))) { renderAll(); return; }
+  if (!u || u.role !== 'admin' || !raw) { renderAll(); return; }
+  if (paid) { dlgFee(id, ''); return; }   /* ติ๊กแล้วต้องระบุวันที่ชำระเอง ระบบไม่ใส่ให้ */
+  if (!confirm(`เอาเครื่องหมายชำระแล้วของ “${view(raw).d.club || id}” ออก ใช่ไหม (วันที่ที่กรอกไว้จะหาย)`)) { renderAll(); return; }
   busy(async () => {
-    const t = sb.from('bid_fee');
-    const {error} = paid ? await t.insert({bid_id:id}) : await t.delete().eq('bid_id', id);
-    if (error && error.code !== '23505') warn(why(error).msg);
+    const {error} = await sb.from('bid_fee').delete().eq('bid_id', id);
+    if (error) warn(why(error).msg);
     await reload();
-    if (!error) flash(paid ? 'บันทึกว่าชำระแล้ว' : 'เอาเครื่องหมายออกแล้ว');
+    if (!error) flash('เอาเครื่องหมายออกแล้ว');
   });
+}
+/* กล่องระบุวันที่ชำระค่าธรรมเนียม: แอดมินเลือกเองตามหลักฐาน ช่องเริ่มต้นว่าง ไม่ใส่วันนี้ให้ */
+function dlgFee(id, cur){
+  const raw = S.bids.find(x => x.id === id);
+  if (!raw || me().role !== 'admin') { renderAll(); return; }
+  const t = new Date(), max = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`, min = '2020-01-01';
+  const f = document.getElementById('dlg-form');
+  let saved = false;
+  f.innerHTML = `<h3>${cur ? 'แก้วันที่ชำระค่าธรรมเนียม' : 'วันที่ชำระค่าธรรมเนียม'}</h3>
+    <p class="hint" style="margin:0">${esc(view(raw).d.club || id)} · เลือกวันที่ผู้ขอชำระจริงตามหลักฐาน</p>
+    <label class="bid-l">วันที่ชำระ<input class="inp" type="date" name="d" min="${min}" max="${max}" value="${esc(cur || '')}" required></label>
+    <p class="late" id="q-err" hidden>เลือกวันที่ชำระ (ห้ามเป็นวันในอนาคต)</p>
+    <div class="dlg-acts"><button type="button" class="btn" id="q-cancel">ยกเลิก</button><button type="submit" class="btn primary">บันทึก</button></div>`;
+  const back = () => { if (!saved) renderAll(); };   /* ยกเลิก/กด Esc: ช่องติ๊กกลับเป็นเดิม */
+  document.getElementById('q-cancel').onclick = () => { dlg.close(); back(); };
+  dlg.addEventListener('close', back, {once:true});
+  f.onsubmit = e => {
+    e.preventDefault();
+    const v = f.elements.d.value;
+    if (!ISO_D.test(v) || v > max || v < min) { document.getElementById('q-err').hidden = false; return; }
+    saved = true; dlg.close();
+    busy(async () => {
+      const t = sb.from('bid_fee');
+      const {data, error} = cur ? await t.update({paid_on:v}).eq('bid_id', id).select('bid_id') : await t.insert({bid_id:id, paid_on:v}).select('bid_id');
+      if (error && error.code !== '23505') warn(why(error).msg);
+      else if (!error && !data.length) warn('บันทึกวันที่ไม่สำเร็จ: ระบบไม่อนุญาต');
+      await reload();
+      if (!error) flash('บันทึกวันที่ชำระแล้ว');
+    });
+  };
+  dlg.showModal();
 }
 function hqRow(raw, open){
   const q = view(raw), owner = S.users.find(x => x.id === q.owner), at = hbPassedAt(q);
@@ -1107,7 +1140,7 @@ function hqRow(raw, open){
       <p class="hint">${esc(q.d.applicant || '—')} · บัญชี ${esc(owner ? owner.email : '—')} · <span style="white-space:nowrap">${q.id}</span></p>
       <p class="hint"><b>${when}</b></p>
       <div class="hq-fee"><label class="sw"><input type="checkbox" data-do="fee" data-arg="${q.id}"${paid ? ' checked' : ''}> ชำระค่าธรรมเนียมแล้ว</label>
-        ${paid ? `<span class="hint">บันทึกเมื่อ ${fmtD(paid)}</span>` : late ? `<span class="pill s-returned">เกินกำหนด ${td(BID_FEE_DAYS)} วัน</span>` : ''}</div></div>
+        ${paid ? `<span class="hint">ชำระเมื่อ <b>${fmtIso(paid)}</b></span><button type="button" class="btn" data-do="bid-fee-edit" data-arg="${q.id}">แก้วันที่</button>` : late ? `<span class="pill s-returned">เกินกำหนด ${td(BID_FEE_DAYS)} วัน</span>` : ''}</div></div>
     <div class="row-acts">${owner ? `<button type="button" class="btn" data-do="bid-hb-copy" data-arg="${q.id}">คัดลอกอีเมล</button>` : ''}
       <button type="button" class="btn${open ? '' : ' primary'}" data-do="bid-hb-${open ? 'close' : 'open'}" data-arg="${q.id}">${open ? 'ปิดสิทธิ์' : 'เปิดสิทธิ์'}</button></div></div>`;
 }
@@ -1301,6 +1334,7 @@ const OWN_ACTS = ['bid-mode', 'bid-nostamp', 'bid-feeack', 'bid-sign-draw', 'bid
 function bidAct(d, arg){
   const u = me();
   if (d === 'bid-hb-view') { setHb(String(arg)); renderAll(); window.scrollTo(0, 0); return; }
+  if (d === 'bid-fee-edit') { if (u.role === 'admin') dlgFee(String(arg), S.fee[arg] || ''); return; }
   if (d === 'bid-hb-copy') {
     const q = S.bids.find(x => x.id === arg), owner = q && S.users.find(x => x.id === q.owner);
     if (!owner) return;
