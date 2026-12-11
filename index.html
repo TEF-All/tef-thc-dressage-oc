@@ -273,6 +273,13 @@ td .inp{min-width:180px}
 .cmt-list li>div{flex:1 1 auto;min-width:0}
 .btn.danger{color:#fff;background:#B42318}
 .hb-go{display:block;text-align:center;text-decoration:none;padding:13px 16px;font-size:15px;margin-top:10px}
+.hq-row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-top:10px}
+.hq-row[hidden],.hq-none[hidden]{display:none}
+.hq-info{flex:1 1 260px;min-width:0;overflow-wrap:anywhere}
+.hq-info h3{margin:0 0 2px}
+.hq-info p{margin:2px 0 0}
+.hq-search{width:100%;max-width:420px}
+a.btn.hq-link{text-decoration:none}
 .bid-due{margin-top:8px;font-size:13.5px;color:var(--warn)}
 .bid-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media (max-width:720px){.bid-modes{grid-template-columns:minmax(0,1fr)}}
@@ -369,6 +376,7 @@ body.busy [data-do],body.busy .ap-bar .btn{pointer-events:none;opacity:.55}
 <section id="v-pending" hidden><div class="login-wrap" id="pending"></div></section>
 <section id="v-bid" hidden><div class="read" id="bid"></div><input type="file" id="bid-file" hidden></section>
 <section id="v-hb" hidden><div class="read" id="hbp"></div></section>
+<section id="v-queue" hidden><div class="read" id="queue"></div></section>
 <section id="v-users" hidden><div class="read" id="users"></div></section>
 <section id="v-mail" hidden><div class="read" id="mail"></div></section>
 </main>
@@ -416,7 +424,7 @@ const clone = o => JSON.parse(JSON.stringify(o));
 /* ---------- state ---------- */
 const fresh = () => ({me:null, view:'bid', mineOnly:false, users:[], bids:[], mail:[], hb:{}});
 let S = fresh();
-try { const p = JSON.parse(localStorage.getItem(KEY)) || {}; if (['bid','users','mail'].includes(p.view)) S.view = p.view; S.mineOnly = !!p.mineOnly; } catch (e) {}
+try { const p = JSON.parse(localStorage.getItem(KEY)) || {}; if (['bid','queue','users','mail'].includes(p.view)) S.view = p.view; S.mineOnly = !!p.mineOnly; } catch (e) {}
 const remember = () => { try { localStorage.setItem(KEY, JSON.stringify({view:S.view, mineOnly:S.mineOnly})); } catch (e) {} };
 let CLIENT_ID = '', BOOTED = false, LOADED = false, NETMSG = '', BUSY = false, CMT_ON = '', BID_UP = 'file';
 let REV = {}, SNAP = {}, CHAIN = Promise.resolve(), SAVE_T = 0, SAVING = 0;
@@ -1068,6 +1076,46 @@ function renderBid(){
 const hbAdminBtn = (q, u) => u.role !== 'admin' || q.status !== BID_DONE ? '' : S.hb[q.id]
   ? `<button type="button" class="btn" data-do="bid-hb-close" data-arg="${q.id}">ยกเลิกอนุมัติ Handbook</button>`
   : `<button type="button" class="btn primary" data-do="bid-hb-open" data-arg="${q.id}">อนุมัติให้สร้าง Technical Handbook</button>`;
+/* คิวเปิดสิทธิ์ของแอดมิน: คำขอที่ผ่านแล้ว แยกรอเปิด (รอนานสุดอยู่บน) กับเปิดแล้ว */
+let HQ_Q = '';
+const hbDone = () => S.bids.filter(q => q.status === BID_DONE);
+const hbPassedAt = q => Number(q.finalAt || q.announcedAt) || 0;
+function hqRow(raw, open){
+  const q = view(raw), owner = S.users.find(x => x.id === q.owner), at = hbPassedAt(q);
+  const days = at ? Math.max(0, Math.floor((Date.now() - at) / 864e5)) : 0;
+  const when = open ? 'เปิดเมื่อ ' + fmtTs(S.hb[q.id])
+    : at ? `ผ่านการพิจารณา ${fmtD(at)} · ${days ? 'รอมาแล้ว ' + td(days) + ' วัน' : 'ผ่านวันนี้'}` : '';
+  const find = [q.d.club, q.d.venue, q.d.applicant, owner && owner.email, q.id].join(' ').toLowerCase();
+  return `<div class="panel hq-row" data-find="${esc(find)}"><div class="hq-info"><h3>${esc(q.d.club || '—')}</h3>
+      <p class="hint">${esc(q.d.venue || '—')} · แข่ง ${fmtIso(q.d.from)} – ${fmtIso(q.d.to)}</p>
+      <p class="hint">${esc(q.d.applicant || '—')} · บัญชี ${esc(owner ? owner.email : '—')} · <span style="white-space:nowrap">${q.id}</span></p>
+      <p class="hint"><b>${when}</b></p></div>
+    <div class="row-acts">${owner ? `<button type="button" class="btn" data-do="bid-hb-copy" data-arg="${q.id}">คัดลอกอีเมล</button>` : ''}
+      <button type="button" class="btn${open ? '' : ' primary'}" data-do="bid-hb-${open ? 'close' : 'open'}" data-arg="${q.id}">${open ? 'ปิดสิทธิ์' : 'เปิดสิทธิ์'}</button></div></div>`;
+}
+function filterQueue(){
+  const word = HQ_Q.trim().toLowerCase();
+  document.querySelectorAll('#queue [data-list]').forEach(box => {
+    let shown = 0;
+    box.querySelectorAll('.hq-row').forEach(row => { row.hidden = !row.dataset.find.includes(word); if (!row.hidden) shown++; });
+    const none = box.querySelector('.hq-none');
+    if (none) none.hidden = !box.querySelector('.hq-row') || shown > 0;
+  });
+}
+function renderQueue(){
+  const wait = hbDone().filter(q => !S.hb[q.id]).sort((a, b) => hbPassedAt(a) - hbPassedAt(b));
+  const done = hbDone().filter(q => S.hb[q.id]).sort((a, b) => S.hb[b.id] - S.hb[a.id]);
+  const list = (title, rows, open, empty) => `<div data-list><h2>${title} (${td(rows.length)})</h2>${rows.length
+    ? rows.map(q => hqRow(q, open)).join('') + '<div class="panel empty hq-none" hidden>ไม่พบชื่อที่ค้นหา</div>'
+    : `<div class="panel empty">${empty}</div>`}</div>`;
+  document.getElementById('queue').innerHTML = `<div class="head-row"><div><div class="eyebrow">TEF Admin</div><h1>เปิดสิทธิ์ Handbook</h1>
+        <p class="lead">กด “เปิดสิทธิ์” แล้วผู้ขอจะเห็นปุ่มสร้าง Technical Handbook · จากนั้นอนุมัติบัญชีเดียวกันในเว็บสร้างคู่มืออีกครั้ง</p></div>
+      <div class="row-acts">${HB_URL ? `<a class="btn hq-link" href="${esc(HB_URL)}" target="_blank" rel="noopener">เปิดเว็บสร้างคู่มือ ↗</a>` : ''}<button type="button" class="btn" data-do="refresh">โหลดข้อมูลล่าสุด</button></div></div>
+    <input type="search" class="inp hq-search" id="hq-q" placeholder="ค้นหาชมรม สนาม ชื่อผู้ขอ หรือเลขอ้างอิง" aria-label="ค้นหาในคิว" value="${esc(HQ_Q)}">
+    ${list('รอเปิดสิทธิ์', wait, false, 'ไม่มีรายการรอ')}
+    ${list('เปิดแล้ว', done, true, 'ยังไม่มีรายการ')}`;
+  filterQueue();
+}
 function renderHb(){
   const u = me(), el = document.getElementById('hbp'), raw = S.bids.find(x => x.id === HB);
   const head = '<div><div class="eyebrow">สถานะล่าสุด</div><h1>สร้าง Technical Handbook</h1></div>';
@@ -1086,7 +1134,7 @@ function renderHb(){
   el.innerHTML = `${head}<div class="panel"><div class="eyebrow">เลขอ้างอิง ${q.id}</div><h3 style="margin:2px 0 0">${esc(q.d.club || '—')}</h3>
     <p class="hint" style="margin:3px 0 12px">${esc(q.d.venue || '—')} · ${fmtIso(q.d.from)} – ${fmtIso(q.d.to)}</p>
     ${state}
-    <div class="row-acts" style="margin-top:12px">${hbAdminBtn(q, u)}${acts}</div></div>`;
+    <div class="row-acts" style="margin-top:12px">${hbAdminBtn(q, u)}${u.role === 'admin' ? '<button type="button" class="btn" data-go="queue">คิวเปิดสิทธิ์</button>' : ''}${acts}</div></div>`;
 }
 
 /* ---------- การกระทำ ---------- */
@@ -1235,16 +1283,28 @@ const OWN_ACTS = ['bid-mode', 'bid-nostamp', 'bid-feeack', 'bid-sign-draw', 'bid
 function bidAct(d, arg){
   const u = me();
   if (d === 'bid-hb-view') { setHb(String(arg)); renderAll(); window.scrollTo(0, 0); return; }
+  if (d === 'bid-hb-copy') {
+    const q = S.bids.find(x => x.id === arg), owner = q && S.users.find(x => x.id === q.owner);
+    if (!owner) return;
+    const fail = () => warn('คัดลอกไม่ได้ กรุณาเลือกอีเมลแล้วคัดลอกเอง');
+    if (!navigator.clipboard) { fail(); return; }
+    navigator.clipboard.writeText(owner.email).then(() => flash('คัดลอกอีเมลแล้ว'), fail);
+    return;
+  }
   if (d === 'bid-hb-open' || d === 'bid-hb-close') {
     if (u.role !== 'admin') return;
     const open = d === 'bid-hb-open';
-    if (!confirm(open ? 'อนุมัติให้ผู้ขอรายนี้สร้าง Technical Handbook ใช่ไหม' : 'ยกเลิกการอนุมัติ กลับเป็นรอแอดมินอนุมัติ ใช่ไหม')) return;
+    const raw = S.bids.find(x => x.id === arg);
+    if (!raw) return;
+    const club = view(raw).d.club || arg;
+    if (!confirm(open ? `เปิดสิทธิ์สร้าง Technical Handbook ให้ “${club}” ใช่ไหม\n\nอย่าลืมอนุมัติบัญชีนี้ในเว็บสร้างคู่มือด้วย`
+      : `ปิดสิทธิ์ของ “${club}” กลับเป็นรอแอดมินอนุมัติ ใช่ไหม`)) return;
     busy(async () => {
       const t = sb.from('bid_handbook');
       const {error} = open ? await t.insert({bid_id:arg}) : await t.delete().eq('bid_id', arg);
       if (error && error.code !== '23505') warn(why(error).msg);
       await reload();
-      if (!error) flash(open ? 'อนุมัติแล้ว' : 'ยกเลิกการอนุมัติแล้ว');
+      if (!error) flash(open ? 'เปิดสิทธิ์แล้ว' : 'ปิดสิทธิ์แล้ว');
     });
     return;
   }
@@ -1450,16 +1510,20 @@ function onField(e){
   if (box || radio) renderBid();
 }
 document.addEventListener('input', onField);
+document.addEventListener('input', e => { if (e.target.id === 'hq-q') { HQ_Q = e.target.value; filterQueue(); } });
 document.addEventListener('change', onField);
 
 /* ---------- หัวเว็บและการเปลี่ยนหน้า ---------- */
-const VIEWS = {login:'v-login', pending:'v-pending', bid:'v-bid', hb:'v-hb', users:'v-users', mail:'v-mail'};
+const VIEWS = {login:'v-login', pending:'v-pending', bid:'v-bid', hb:'v-hb', queue:'v-queue', users:'v-users', mail:'v-mail'};
 function renderHeader(v){
   const u = me(), nav = document.getElementById('nav'), who = document.getElementById('who');
   if (!u || !ACTIVE_ROLES.includes(u.role)) { nav.innerHTML = ''; who.innerHTML = ''; return; }
   const wait = u.role === 'organizer' ? 0 : S.bids.filter(q => bidMine(q, u)).length;
   const tabs = [['bid', (u.role === 'organizer' ? 'แจ้งความประสงค์' : 'คำขอจัดการแข่งขัน') + (wait ? `<span class="badge">${td(wait)}</span>` : '')]];
-  if (u.role === 'admin') tabs.push(['users', 'ผู้ใช้']);
+  if (u.role === 'admin') {
+    const hw = hbDone().filter(q => !S.hb[q.id]).length;
+    tabs.push(['queue', 'เปิดสิทธิ์ Handbook' + (hw ? `<span class="badge">${td(hw)}</span>` : '')], ['users', 'ผู้ใช้']);
+  }
   tabs.push(['mail', 'อีเมล']);
   nav.innerHTML = tabs.map(([k, t]) => `<a href="#" data-go="${k}"${v === k ? ' aria-current="page"' : ''}>${t}</a>`).join('');
   who.innerHTML = `<div class="av" aria-hidden="true">${esc(u.name.replace(/^คุณ/, '').trim().charAt(0))}</div><div class="who-t"><b>${esc(u.name)}</b><small>${esc(ROLES[u.role])}</small></div><button type="button" class="btn" data-do="logout">ออกจากระบบ</button>`;
@@ -1468,13 +1532,14 @@ function renderAll(){
   const u = me();
   let v = !u ? 'login' : !ACTIVE_ROLES.includes(u.role) ? 'pending' : S.view;
   if (HB && u && ACTIVE_ROLES.includes(u.role)) v = 'hb';
-  if (v === 'users' && u.role !== 'admin') v = 'bid';
+  if ((v === 'users' || v === 'queue') && u.role !== 'admin') v = 'bid';
   if (!VIEWS[v]) v = 'bid';
   Object.entries(VIEWS).forEach(([k, id]) => { document.getElementById(id).hidden = k !== v; });
   renderHeader(v); paintStrip();
   if (v === 'login') renderLogin();
   else if (v === 'pending') renderPending();
   else if (v === 'hb') renderHb();
+  else if (v === 'queue') renderQueue();
   else if (v === 'users') renderUsers();
   else if (v === 'mail') renderMail();
   else renderBid();
