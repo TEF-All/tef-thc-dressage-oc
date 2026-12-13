@@ -946,15 +946,6 @@ function view(q){
 
 /* ---- form pieces ---- */
 const bidIn = (q, path, ph, extra) => `<input class="inp" data-b="${path}" value="${esc(getP(q.d, path) || '')}" placeholder="${esc(ph || '')}"${extra || ''}>`;
-/* คำนวณให้เองว่าวันที่ขอจัดอยู่ใน period 45 วันก่อนวันแข่งหรือไม่ (แจ้งเตือนเฉยๆ ไม่บล็อกกรอก) */
-function period45Note(from){
-  if (!from) return '';
-  const s = new Date(from + 'T00:00:00').getTime();
-  if (isNaN(s)) return '';
-  const days = Math.round((s - now()) / DAY);
-  if (days < 45) return `<p class="hint" style="margin:4px 0 0;color:#9a3412">⚠ เหลือ ${td(days)} วันก่อนวันแข่ง (ต้องยื่นล่วงหน้าอย่างน้อย 45 วัน) ระบบยังให้ยื่นต่อได้ แต่ TEF อาจพิจารณาเป็นกรณีเร่งด่วน</p>`;
-  return `<p class="hint" style="margin:4px 0 0">อยู่ใน period 45 วันก่อนวันแข่ง (เหลือ ${td(days)} วัน)</p>`;
-}
 function bidForm(q, adm){
   const d = q.d, dis = adm || ['draft', 'returned'].includes(q.status) ? '' : ' disabled';
   const row = (l, inner) => `<label class="bid-l">${l}${inner}</label>`;
@@ -972,7 +963,7 @@ function bidForm(q, adm){
         ${row('เบอร์โทรติดต่อ', bidIn(q, 'tel', '08x-xxx-xxxx', dis))}
         ${row('Line', bidIn(q, 'line', '', dis))}
         ${row('Email address', bidIn(q, 'email', '', dis))}
-        ${row('ขอจัดการแข่งขันห้วงวันที่', `<span class="bid-2"><input class="inp" type="date" data-b="from" value="${esc(d.from || '')}"${dis}><input class="inp" type="date" data-b="to" value="${esc(d.to || '')}"${dis}></span>${period45Note(d.from)}`)}
+        ${row('ขอจัดการแข่งขันห้วงวันที่', `<span class="bid-2"><input class="inp" type="date" data-b="from" value="${esc(d.from || '')}"${dis}><input class="inp" type="date" data-b="to" value="${esc(d.to || '')}"${dis}></span>`)}
         ${row('สถานที่จัดการแข่งขัน', bidIn(q, 'venue', '', dis))}
       </div>
       <label class="bid-l" style="margin-top:8px">ที่อยู่<textarea class="inp" rows="2" data-b="address"${dis}>${esc(d.address || '')}</textarea></label>
