@@ -945,8 +945,8 @@ function view(q){
 
 /* ---- form pieces ---- */
 const bidIn = (q, path, ph, extra) => `<input class="inp" data-b="${path}" value="${esc(getP(q.d, path) || '')}" placeholder="${esc(ph || '')}"${extra || ''}>`;
-function bidForm(q){
-  const d = q.d, dis = ['draft', 'returned'].includes(q.status) ? '' : ' disabled';
+function bidForm(q, adm){
+  const d = q.d, dis = adm || ['draft', 'returned'].includes(q.status) ? '' : ' disabled';
   const row = (l, inner) => `<label class="bid-l">${l}${inner}</label>`;
   const arenas = d.arenas.map((a, i) => `<tr><td>สนาม ${td(i + 1)}</td>
     <td>${bidIn(q, 'arenas.' + i + '.w', 'กว้าง', dis)}</td><td>${bidIn(q, 'arenas.' + i + '.l', 'ยาว', dis)}</td>
@@ -971,8 +971,8 @@ function bidForm(q){
         <label class="bid-ck"><input type="radio" name="owns" data-b="owns" value="no"${d.owns === 'no' ? ' checked' : ''}${dis}> ไม่ใช่ผู้ถือกรรมสิทธิ์</label></div>
       ${d.owns === 'no' ? `<div class="banner warn" style="margin-top:6px"><b>ต้องแนบหนังสือแสดงความยินยอมจากเจ้าของสถานที่</b>
         ${q.d.consent ? `<span class="okc">แนบแล้ว: ${esc(q.d.consent)}</span>` : '<span class="muted">ยังไม่แนบ</span>'}
-        ${dis ? '' : ' <button type="button" class="add" data-do="bid-up" data-arg="consent">แนบไฟล์</button>'}
-        ${!dis && q.d.consentPath ? ' ' + openBtn(q, 'consent') : ''}</div>` : ''}
+        ${dis || adm ? '' : ' <button type="button" class="add" data-do="bid-up" data-arg="consent">แนบไฟล์</button>'}
+        ${!dis && !adm && q.d.consentPath ? ' ' + openBtn(q, 'consent') : ''}</div>` : ''}
     </fieldset>
 
     <fieldset class="bid-fs"${dis}><legend>รายละเอียดสถานที่ · จำนวนสนามและขนาด</legend>
@@ -993,7 +993,7 @@ function bidForm(q){
       <p class="hint" style="margin:4px 0 0">อนุโลมให้ดัดแปลงได้ แต่ต้องมีพื้นที่ทำงานและวิสัยทัศน์เสมือนใช้แท่นยกสูง</p>
       <label class="bid-l" style="margin-top:10px">รายละเอียดเพิ่มเติมอื่นๆ (ถ้ามี)<textarea class="inp" rows="3" data-b="more"${dis}>${esc(d.more || '')}</textarea></label>
       <div class="bid-fee"><p>${esc(BID_FEE_NOTE)}</p>
-        <label class="bid-ck fee-ck"><input type="checkbox" data-do="bid-feeack"${q.feeAck ? ' checked' : ''}${dis}> <b>ข้าพเจ้าในฐานะผู้ขอจัดการแข่งขัน (OC) รับทราบและยอมรับเงื่อนไขข้างต้น</b></label>
+        <label class="bid-ck fee-ck"><input type="checkbox" data-do="bid-feeack"${q.feeAck ? ' checked' : ''}${adm ? ' disabled' : dis}> <b>ข้าพเจ้าในฐานะผู้ขอจัดการแข่งขัน (OC) รับทราบและยอมรับเงื่อนไขข้างต้น</b></label>
         ${q.feeAck ? `<p class="fee-at">รับทราบเมื่อ ${fmtTs(q.feeAck.at)} โดย ${esc(q.feeAck.by)}</p>` : ''}</div>
       <label class="bid-ck" style="margin-top:10px"><input type="checkbox" data-b="ponyAsked"${q.ponyAsked ? ' checked' : ''}${dis}> ขอจัดรุ่นโพนี (Pony) ต้องให้ผู้อนุมัติรุ่นโพนีอนุมัติด้วย</label>
       ${q.ponyStaff && !q.ponyAsked ? '<p class="hint" style="margin:4px 0 0">เลขานุการฝ่ายระบุว่ารายการนี้มีรุ่นโพนี</p>' : ''}
@@ -1130,6 +1130,7 @@ function bidActs(q, u){
   const b = (act, label, cls) => `<button type="button" class="btn${cls ? ' ' + cls : ''}" data-do="${act}" data-arg="${q.id}">${label}</button>`;
   const out = [b('bid-print', 'พิมพ์แบบฟอร์ม')];
   let pony = '';
+  if (u.role === 'admin' && !previewing()) out.push(b('adm-dates', 'แก้ไขวันที่'), b('adm-edit', 'แก้ไขข้อมูลคำขอ'));
   if (q.status === 'announced') {
     pony = `<span class="hint" style="margin-right:auto">Technical Handbook: ${S.hb[q.id] ? 'แอดมินอนุมัติแล้ว' : 'รอแอดมินอนุมัติ'}</span>`;
     out.push(hbAdminBtn(q, u));
@@ -1225,7 +1226,7 @@ function renderBid(){
         ${bidAttach(q)}
         ${q.why && q.status === 'returned' ? `<div class="flash" style="margin-top:8px"><b>ส่งกลับแก้ไข:</b> ${esc(q.why)}</div>` : ''}
         ${bidCmtList(q, u)}
-        ${bidActs(q, u)}</div>`;
+        ${ADM && ADM.id === q.id ? admEditor() : bidActs(q, u)}</div>`;
   el.innerHTML = `<div class="head-row"><div><div class="eyebrow">${esc(ROLES[u.role])}</div><h1>คำขอจัดการแข่งขัน</h1>
         <p class="lead">ชมรมยื่นแบบฟอร์ม → เลขานุการฝ่ายตรวจเอกสาร → เสนอผู้อนุมัติ (มีรุ่นโพนีต้องผ่านผู้อนุมัติรุ่นโพนีด้วย) → เลขานุการฝ่ายกด Final → ระบบแจ้งผลผู้ขอทางอีเมล</p></div>
         <button type="button" class="btn" data-do="refresh">โหลดข้อมูลล่าสุด</button></div>
@@ -1343,6 +1344,53 @@ function renderHb(){
     <p class="hint" style="margin:3px 0 12px">${esc(q.d.venue || '—')} · ${fmtIso(q.d.from)} – ${fmtIso(q.d.to)}</p>
     ${state}
     <div class="row-acts" style="margin-top:12px">${hbAdminBtn(q, u)}${u.role === 'admin' ? '<button type="button" class="btn" data-go="queue">คิวเปิดสิทธิ์</button>' : ''}${acts}</div></div>`;
+}
+
+/* ---------- TEF Admin แก้ไขคำขอ ---------- */
+let ADM = null;   /* ร่างที่กำลังแก้ {id, d, ponyAsked} บันทึกเมื่อกดปุ่มเท่านั้น */
+function admOpen(id){
+  const raw = S.bids.find(x => x.id === id); if (!raw) return null;
+  const q = view(raw);
+  return {id, d:clone(q.d), ponyAsked:q.ponyAsked};
+}
+function admEditor(){
+  const q = view(S.bids.find(x => x.id === ADM.id));
+  return `<div class="adm-edit" style="margin-top:12px">${bidForm(Object.assign({}, q, {d:ADM.d, ponyAsked:ADM.ponyAsked}), true)}
+    <div class="row-acts" style="margin-top:10px"><button type="button" class="btn" data-do="adm-cancel">ยกเลิก</button><button type="button" class="btn primary" data-do="adm-save">บันทึกการแก้ไข</button></div></div>`;
+}
+/* คืน false เมื่อข้อมูลไม่ผ่าน จึงยังไม่บันทึก */
+function admApply(draft){
+  const raw = S.bids.find(x => x.id === draft.id); if (!raw) return false;
+  const {from, to} = draft.d;
+  if (!ISO_D.test(from) || !ISO_D.test(to) || to < from) { warn('ตรวจวันที่: ต้องกรอกครบ และวันสิ้นสุดต้องไม่ก่อนวันเริ่ม'); return false; }
+  busy(async () => {
+    const before = clone(raw);
+    raw.d = Object.assign({}, obj(raw.d), draft.d);
+    raw.ponyAsked = !!draft.ponyAsked;
+    bidLog(raw, `TEF Admin แก้ไขข้อมูลคำขอ (ห้วงวันที่ ${fmtIso(from)} – ${fmtIso(to)})`);
+    const r = await saveBid(raw);
+    if (!r.ok) { if (!r.reload) { swap(raw, before); DIRTY.delete(raw.id); } return; }
+    ADM = null; warn(''); flash('บันทึกการแก้ไขแล้ว');
+  });
+  return true;
+}
+function dlgAdmDates(id){
+  const draft = admOpen(id); if (!draft) return;
+  const f = document.getElementById('dlg-form');
+  f.innerHTML = `<h3>แก้ไขวันที่ขอจัดการแข่งขัน</h3>
+    <p class="hint" style="margin:0">${esc(draft.d.club || id)}</p>
+    <label class="bid-l">วันเริ่ม<input class="inp" type="date" name="a" value="${esc(draft.d.from)}" required></label>
+    <label class="bid-l">วันสิ้นสุด<input class="inp" type="date" name="z" value="${esc(draft.d.to)}" required></label>
+    <p class="late" id="q-err" hidden>วันสิ้นสุดต้องไม่ก่อนวันเริ่ม</p>
+    <div class="dlg-acts"><button type="button" class="btn" id="q-cancel">ยกเลิก</button><button type="submit" class="btn primary">บันทึก</button></div>`;
+  document.getElementById('q-cancel').onclick = () => dlg.close();
+  f.onsubmit = e => {
+    e.preventDefault();
+    draft.d.from = f.elements.a.value; draft.d.to = f.elements.z.value;
+    if (draft.d.to < draft.d.from) { document.getElementById('q-err').hidden = false; return; }
+    dlg.close(); admApply(draft);
+  };
+  dlg.showModal();
 }
 
 /* ---------- การกระทำ ---------- */
@@ -1704,6 +1752,11 @@ function dlgCmt(q, pos, idx){
 /* เก็บทุกช่องลงคำขอตั้งแต่ตอนพิมพ์ */
 function onField(e){
   const el = e.target.closest('[data-b]'); if (!el) return;
+  if (ADM && el.closest('.adm-edit')) {
+    const v = el.type === 'checkbox' ? el.checked : el.value;
+    if (el.dataset.b === 'ponyAsked') ADM.ponyAsked = v; else setP(ADM.d, el.dataset.b, v);
+    return;
+  }
   const q = myBid(); if (!q || !editable(q) || me().role !== 'organizer') return;
   const path = el.dataset.b, box = el.type === 'checkbox', radio = el.type === 'radio';
   if (e.type === 'change' && !box && !radio) return;
@@ -1781,6 +1834,13 @@ document.addEventListener('click', e => {
   if (previewing() && d !== 'logout' && d !== 'refresh') { e.preventDefault(); flash('โหมดดู UI อ่านอย่างเดียว'); return; }
   if (BUSY) { e.preventDefault(); return; }
   if (d === 'logout') logout();
+  else if (d.startsWith('adm-')) {
+    if (me()?.role !== 'admin') return;
+    if (d === 'adm-dates') dlgAdmDates(t.dataset.arg);
+    else if (d === 'adm-edit') { ADM = admOpen(t.dataset.arg); renderAll(); }
+    else if (d === 'adm-cancel') { ADM = null; renderAll(); }
+    else if (d === 'adm-save' && ADM) admApply(ADM);
+  }
   else if (d === 'mail-send') { if (me()?.role === 'admin') { flash('กำลังส่ง…'); deliverMail().then(() => flash('สั่งส่งแล้ว ดูสถานะที่แต่ละฉบับ')); } }
   else if (d === 'refresh') refresh();
   else if (d === 'file-open') openFile(t.dataset.arg);
