@@ -863,7 +863,7 @@ function renderMail(){
 
 /* ---------- แบบแจ้งความประสงค์ขอเป็นผู้จัดการแข่งขัน ---------- */
 const BID_ST = {draft:'ร่าง', returned:'ส่งกลับแก้ไข', check:'รอเลขานุการฝ่ายตรวจเอกสาร', approve:'รอผู้อนุมัติ',
-  final:'อนุมัติแล้ว รอเลขานุการฝ่ายกด Final', announced:'ให้เป็นผู้จัดแล้ว'};
+  final:'อนุมัติแล้ว รอเลขานุการฝ่ายกด Final', announced:'ให้เป็นผู้จัดแล้ว', rejected:'ไม่ผ่านการพิจารณา'};
 const BID_DONE = 'announced';
 const BID_FEE_NOTE = 'รายการนี้เป็นสนามรับรองโดยสมาคมกีฬาขี่ม้าแห่งประเทศไทย ในพระบรมราชูปถัมภ์ ดังนั้นหากทาง OC ได้รับการพิจารณาอนุมัติการจัดการแข่งขันแล้ว โปรดชำระค่าธรรมเนียมลงตารางแข่งขันภายใน 7 วัน ติดต่อเจ้าหน้าที่ประสานงานของสมาคม (ช่องทางตามหนังสือแจ้งอนุมัติ) หลังฝ่ายส่งหนังสือแจ้งอนุมัติ ทางสมาคมฯ ประกาศถึงสมาชิก หากไม่ชำระค่าธรรมเนียมตามที่กำหนด สมาคมขอสงวนสิทธิ์ในการรับรองผลการแข่งขัน';
 const BID_FAC = ['ห้องอำนวยการ', 'ห้องพักกรรมการ', 'สถานที่รับรองนักกีฬาและผู้เข้าชม', 'ห้องน้ำ', 'ร้านอาหาร / เครื่องดื่ม', 'ร้านค้า'];
@@ -871,7 +871,7 @@ const BID_TXT = [['applicant', 'ผู้ขอ', 1], ['club', 'สังกั�
   ['line', 'Line', 0], ['email', 'Email address', 1], ['venue', 'สถานที่จัดการแข่งขัน', 1]];
 function bidNew(u){ return {id:rid('q'), owner:u.id, created:now(), status:'draft', mode:'e', pony:false, ponyAsked:false,
   approvals:{}, hist:[], sign:{}, files:[], d:{applicant:u.name, email:u.email, arenas:[{}, {}, {}, {}, {}], perm:[{}, {}], temp:[{}, {}], fac:{}, owns:'yes'}}; }
-const myBid = () => S.bids.find(q => q.owner === S.me && q.status !== BID_DONE);
+const myBid = () => S.bids.find(q => q.owner === S.me && q.status !== BID_DONE && q.status !== 'rejected');
 const bidOwner = q => S.users.find(x => x.id === q.owner) || {name:(q.d && q.d.applicant) || '—', email:''};
 const isPony = q => !!(q.pony || q.ponyAsked || q.ponyStaff);
 const needApprovers = q => isPony(q) ? ['approver', 'approver_pony'] : ['approver'];
@@ -883,7 +883,7 @@ function bidMine(q, u){
   return false;
 }
 const canCmt = (q, u) => u.role === 'admin' || (q.status === 'approve' && (u.role === 'approver' || (u.role === 'approver_pony' && isPony(q))));
-const bidPill = st => st === 'announced' ? 'approved' : st === 'returned' ? 'returned' : 'review';
+const bidPill = st => st === 'announced' ? 'approved' : st === 'returned' || st === 'rejected' ? 'returned' : 'review';
 function bidLog(q, t){ q.hist = Array.isArray(q.hist) ? q.hist : []; q.hist.unshift({t, by:me().name, at:now()}); }
 const getP = (o, path) => path.split('.').reduce((t, k) => (t == null ? undefined : t[k]), o);
 function setP(o, path, v){
@@ -1152,6 +1152,7 @@ function bidActs(q, u){
     out.push(b('bid-cmt-mode', CMT_ON === q.id ? 'ปิดโหมดคอมเมนต์' : 'คอมเมนต์ในเอกสาร'));
     out.push(b('bid-to-reviewer', 'ส่งกลับให้เลขานุการฝ่าย'));
     out.push(b('bid-back', 'ส่ง OC แก้ไข'));
+    out.push(b('bid-reject', 'ไม่อนุมัติ', 'danger'));
     out.push(b('bid-del', 'ลบคำขอ', 'danger'));
   }
   return `<div class="row-acts" style="margin-top:10px">${pony}${out.join('')}</div>`;
@@ -1174,7 +1175,7 @@ const modePicker = title => `<div class="panel"><h3 style="margin:0 0 8px">${tit
     <button type="button" class="rcard" data-do="bid-new" data-arg="print"><b>แบบที่ 2 พิมพ์ไปเซ็นด้วยปากกา</b><small>กรอกในเว็บ พิมพ์แบบฟอร์มที่กรอกแล้ว เซ็นและประทับตรา แล้วอัปโหลดกลับ</small></button>
   </div></div>`;
 const paperBox = (q, label) => `<details class="more" data-k="p:${q.id}"${OPEN.has('p:' + q.id) ? ' open' : ''} style="margin-top:10px"><summary>${label}</summary>${bidPaper(q)}</details>`;
-const DONE_NOTE = 'คณะอนุกรรมการฯ จะประสานให้ Admin เปิดสิทธิ์สร้างคู่มือการแข่งขันให้ และแจ้งกลับอีกครั้ง · โปรดชำระค่าธรรมเนียมลงตารางแข่งขันภายใน 7 วัน';
+const DONE_NOTE = 'สร้าง Technical Handbook ได้เลย · โปรดชำระค่าธรรมเนียมลงตารางแข่งขันภายใน 7 วัน';
 function oldBids(list){
   if (!list.length) return '';
   return `<div><h2>คำขอที่จบแล้ว (${td(list.length)})</h2>${list.map(r => { const q = view(r); return `<div class="panel bid-old">
@@ -1191,7 +1192,8 @@ function renderBid(){
     if (!raw) {
       el.innerHTML = `<div><div class="eyebrow">ขอเป็นผู้จัดการแข่งขัน</div><h1>แบบแจ้งความประสงค์ขอเป็นผู้จัดการแข่งขัน</h1>
           <p class="lead">ชมรม/สโมสรยื่นแบบนี้ เลขานุการฝ่ายตรวจเอกสาร แล้วเสนอผู้อนุมัติ ถ้ารายการมีรุ่นโพนีต้องผ่านผู้อนุมัติรุ่นโพนีด้วย ผลการพิจารณาแจ้งทางอีเมล</p></div>
-        ${done.length ? `<div class="banner ok"><b>คำขอล่าสุดผ่านการพิจารณาแล้ว</b>${DONE_NOTE}</div>` : ''}
+        ${done.length ? `<div class="banner ok"><b>คำขอล่าสุดผ่านการพิจารณาแล้ว</b>${DONE_NOTE}${HB_URL ? ` <a class="btn primary hb-go" href="${esc(HB_URL)}">สร้าง Technical Handbook →</a>` : ''}</div>` : ''}
+        ${S.bids.filter(q => q.owner === u.id && q.status === 'rejected').map(q => `<div class="banner warn"><b>คำขอ ${esc(q.id)} ไม่ผ่านการพิจารณา</b>${q.why ? esc(q.why) : ''}</div>`).join('')}
         ${modePicker(done.length ? 'ยื่นคำขอใหม่ · เลือกวิธียื่น' : 'เลือกวิธียื่น')}
         ${oldBids(done)}`;
       return;
@@ -1228,7 +1230,7 @@ function renderBid(){
         ${bidCmtList(q, u)}
         ${ADM && ADM.id === q.id ? admEditor() : bidActs(q, u)}</div>`;
   el.innerHTML = `<div class="head-row"><div><div class="eyebrow">${esc(ROLES[u.role])}</div><h1>คำขอจัดการแข่งขัน</h1>
-        <p class="lead">ชมรมยื่นแบบฟอร์ม → เลขานุการฝ่ายตรวจเอกสาร → เสนอผู้อนุมัติ (มีรุ่นโพนีต้องผ่านผู้อนุมัติรุ่นโพนีด้วย) → เลขานุการฝ่ายกด Final → ระบบแจ้งผลผู้ขอทางอีเมล</p></div>
+        <p class="lead">ชมรมยื่นแบบฟอร์ม → เลขานุการฝ่ายตรวจเอกสาร → เสนอผู้อนุมัติ (มีรุ่นโพนีต้องผ่านผู้อนุมัติรุ่นโพนีด้วย) → ผู้อนุมัติอนุมัติหรือไม่อนุมัติ → ระบบแจ้งผลผู้ขอทางอีเมล</p></div>
         <button type="button" class="btn" data-do="refresh">โหลดข้อมูลล่าสุด</button></div>
       ${u.role === 'admin' ? '' : `<div><h2>รอคุณดำเนินการ (${td(mine.length)})</h2>${mine.length ? mine.map(card).join('') : '<div class="panel empty">ไม่มีคำขอที่รอคุณ</div>'}</div>`}
       ${u.role === 'admin' || rest.length ? `<div><h2>ทั้งหมด (${td(rest.length)})</h2>${rest.length ? rest.map(card).join('') : '<div class="panel empty">ยังไม่มีคำขอ</div>'}</div>` : ''}`;
@@ -1645,8 +1647,14 @@ function bidAct(d, arg){
     commit(q, q => {
       q.approvals = Object.assign({}, q.approvals, {[u.role]:now()});
       bidLog(q, 'อนุมัติ');
-      if (needApprovers(q).every(r => q.approvals[r])) { q.status = 'final'; q.approvedAt = now(); }
+      if (needApprovers(q).every(r => q.approvals[r])) { q.status = 'announced'; q.approvedAt = q.finalAt = q.announcedAt = now(); }
     }, 'บันทึกการอนุมัติแล้ว');
+  }
+  else if (d === 'bid-reject') {
+    if (!needApprovers(q).includes(u.role)) return;
+    const why = (prompt('ไม่อนุมัติคำขอนี้ ระบบจะแจ้งผู้ขอทางอีเมล\n\nระบุเหตุผล') || '').trim();
+    if (!why) return;
+    commit(q, q => { q.status = 'rejected'; q.why = why; bidLog(q, 'ไม่อนุมัติ: ' + why); }, 'บันทึกการไม่อนุมัติแล้ว');
   }
 }
 function dlgBidBack(q){
