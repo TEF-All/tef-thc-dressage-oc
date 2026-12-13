@@ -856,7 +856,7 @@ function renderMail(){
       <div class="mail-meta"><span>ถึง</span><span>${esc(join(m.to))}</span>${join(m.cc) ? `<span>สำเนา</span><span>${esc(join(m.cc))}</span>` : ''}<span>จาก</span><span>ระบบ THC Online</span>${admin && m.snote ? `<span>หมายเหตุ</span><span>${esc(m.snote)}</span>` : ''}</div>
       <pre class="mail-body">${esc(m.body)}</pre></details>`;
   };
-  document.getElementById('mail').innerHTML = `<div class="head-row"><div><div class="eyebrow">อีเมลจากระบบ</div><h1>${admin && !S.mineOnly ? 'อีเมลที่ระบบส่งทั้งหมด' : 'อีเมลถึงฉัน'}</h1></div>
+  document.getElementById('mail').innerHTML = `${admin && !previewing() && S.mail.some(m => !m.sst || m.sst === 'error') ? '<div class="row-acts" style="margin-bottom:10px"><button type="button" class="btn" data-do="mail-send">ส่งอีเมลที่ค้าง</button></div>' : ''}<div class="head-row"><div><div class="eyebrow">อีเมลจากระบบ</div><h1>${admin && !S.mineOnly ? 'อีเมลที่ระบบส่งทั้งหมด' : 'อีเมลถึงฉัน'}</h1></div>
       <div class="row-acts">${admin ? `<label class="sw"><input type="checkbox" data-do="mine"${S.mineOnly ? ' checked' : ''}> เฉพาะของฉัน</label>` : ''}<button type="button" class="btn" data-do="refresh">โหลดข้อมูลล่าสุด</button></div></div>
     ${list.length ? `<div class="mail-list">${list.map(card).join('')}</div>` : '<div class="panel empty">ยังไม่มีอีเมล</div>'}`;
 }
@@ -1780,6 +1780,7 @@ document.addEventListener('click', e => {
   if (previewing() && d !== 'logout' && d !== 'refresh') { e.preventDefault(); flash('โหมดดู UI อ่านอย่างเดียว'); return; }
   if (BUSY) { e.preventDefault(); return; }
   if (d === 'logout') logout();
+  else if (d === 'mail-send') { if (u.role === 'admin') deliverMail(); }
   else if (d === 'refresh') refresh();
   else if (d === 'file-open') openFile(t.dataset.arg);
   else if (d.startsWith('bid-') && me()) bidAct(d, t.dataset.arg);
