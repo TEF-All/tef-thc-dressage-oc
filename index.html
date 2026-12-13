@@ -1081,7 +1081,7 @@ function bidPaper(q){
     <div class="note">${esc(BID_FEE_NOTE)}
       <div class="ack">${q.feeAck ? '☑' : '☐'} ข้าพเจ้าในฐานะผู้ขอจัดการแข่งขัน (OC) รับทราบและยอมรับเงื่อนไขข้างต้น${q.feeAck ? ` &nbsp;(${esc(q.feeAck.by)} · ${td(fmtD(q.feeAck.at))})` : ''}</div></div>
 
-    <h3>๑. รายละเอียดผู้ขอจัดการแข่งขัน</h3>
+    <h3>1. รายละเอียดผู้ขอจัดการแข่งขัน</h3>
     <div class="two">${f('ผู้ขอ', d.applicant)}${f('สังกัด ชมรม/สโมสร', d.club)}</div>
     <div class="two">${f('โทรศัพท์', d.tel)}${f('Line', d.line)}</div>
     ${f('อีเมล', d.email, 'mail')}
@@ -1091,22 +1091,22 @@ function bidPaper(q){
     <div style="margin-top:4px">ผู้ขอเป็น &nbsp;${tick(d.owns !== 'no')} ผู้ถือกรรมสิทธิ์ของสถานที่ &nbsp;&nbsp;${tick(d.owns === 'no')} ไม่ใช่ผู้ถือกรรมสิทธิ์</div>
     <p class="sm">หากผู้ขอไม่มีกรรมสิทธิ์ในสถานที่จัดการแข่งขัน กรุณาแนบหนังสือแสดงความยินยอมจากเจ้าของสถานที่มาพร้อมแบบแจ้งความประสงค์นี้</p>
 
-    <h3>๒. รายละเอียดสถานที่</h3>
-    <div><b>๒.๑ จำนวนสนามและขนาดของสนามทั้งหมด</b></div>
+    <h3>2. รายละเอียดสถานที่</h3>
+    <div><b>2.1 จำนวนสนามและขนาดของสนามทั้งหมด</b></div>
     ${arenas ? `<ul class="pl">${arenas}</ul>` : '<p class="sm">ยังไม่ได้ระบุขนาดสนาม</p>'}
-    <div><b>๒.๒ จำนวนคอก</b></div>
+    <div><b>2.2 จำนวนคอก</b></div>
     <ul class="pl">${box('perm', 'คอกถาวร')}${box('temp', 'คอกชั่วคราว')}</ul>
-    <div><b>๒.๓ อาคารและสิ่งอำนวยความสะดวก</b></div>
+    <div><b>2.3 อาคารและสิ่งอำนวยความสะดวก</b></div>
     <div class="ticks">${BID_FAC.map((x, i) => `<span>${tick(d.fac[i])} ${esc(x)}</span>`).join('')}</div>
     <ul class="pl"><li>ที่จอดรถ ${v(d.park) || '—'} คัน &nbsp;·&nbsp; ที่จอดรถม้า ${v(d.parkHorse) || '—'} คัน</li>
       ${v(d.facOther) ? `<li>อื่นๆ ${v(d.facOther)}</li>` : ''}</ul>
-    <div><b>๒.๔ อุปกรณ์ประกอบ</b></div>
-    <ul class="pl"><li>รั้วสนามแข่งและตัวอักษร สำหรับสนามขนาด ๒๐ × ๖๐ เมตร จำนวน ${v(d.fence) || '—'} ชุด</li>
-      <li>โต๊ะกรรมการตัดสิน พร้อมแท่นยกสูง ๕๐ เซนติเมตร จำนวน ${v(d.tables) || '—'} ชุด</li></ul>
-    ${v(d.more) ? `<div><b>๒.๕ รายละเอียดเพิ่มเติมอื่นๆ</b></div><p class="sm" style="text-indent:0">${v(d.more)}</p>` : ''}
+    <div><b>2.4 อุปกรณ์ประกอบ</b></div>
+    <ul class="pl"><li>รั้วสนามแข่งและตัวอักษร สำหรับสนามขนาด 20 × 60 เมตร จำนวน ${v(d.fence) || '—'} ชุด</li>
+      <li>โต๊ะกรรมการตัดสิน พร้อมแท่นยกสูง 50 เซนติเมตร จำนวน ${v(d.tables) || '—'} ชุด</li></ul>
+    ${v(d.more) ? `<div><b>2.5 รายละเอียดเพิ่มเติมอื่นๆ</b></div><p class="sm" style="text-indent:0">${v(d.more)}</p>` : ''}
     ${q.pony ? '<p class="sm" style="text-indent:0"><b>หมายเหตุ</b> รายการนี้มีรุ่นโพนี (Pony) ต้องผ่านการอนุมัติจากประธานฝ่ายโพนีด้วย</p>' : ''}
 
-    <h3>๓. รับรองเอกสาร</h3>
+    <h3>3. รับรองเอกสาร</h3>
     <div class="bid-paper-signs">
       <div><div class="ln">${sgp(q.sign.applicant)}</div>
         <div class="nm">( ${esc((q.sign.applicant && q.sign.applicant.name) || d.applicant || '')} )</div>
