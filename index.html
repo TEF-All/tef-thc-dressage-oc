@@ -1781,7 +1781,7 @@ document.addEventListener('click', e => {
   if (previewing() && d !== 'logout' && d !== 'refresh') { e.preventDefault(); flash('โหมดดู UI อ่านอย่างเดียว'); return; }
   if (BUSY) { e.preventDefault(); return; }
   if (d === 'logout') logout();
-  else if (d === 'mail-send') { if (u.role === 'admin') deliverMail(); }
+  else if (d === 'mail-send') { if (me()?.role === 'admin') { flash('กำลังส่ง…'); deliverMail().then(() => flash('สั่งส่งแล้ว ดูสถานะที่แต่ละฉบับ')); } }
   else if (d === 'refresh') refresh();
   else if (d === 'file-open') openFile(t.dataset.arg);
   else if (d.startsWith('bid-') && me()) bidAct(d, t.dataset.arg);
