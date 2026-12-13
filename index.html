@@ -433,6 +433,11 @@ body.at-login main{width:100%;max-width:none;margin:0;padding:0}
   .auth-chip{margin-top:4px}
   .auth-pane{justify-content:flex-start;padding:0 16px 32px;margin-top:-48px;position:relative;gap:16px}
 }
+/* ตัวเลือกทำแทนบนแถบหัวสีเข้ม: ตัวอักษรเข้มบนพื้นขาวให้อ่านได้ */
+.top .who select.inp,.top .who select.inp option{color:#14213d;background-color:#fff;width:auto}
+.top .who label.act-as{display:flex;align-items:center;gap:6px;font-size:12px;color:#D3E3FA;white-space:nowrap}
+.who a.btn.other-site{text-decoration:none;white-space:nowrap}
+.who{flex-wrap:wrap;justify-content:flex-end}
 </style>
 </head>
 <body>
@@ -1702,7 +1707,7 @@ document.addEventListener('change', onField);
 const VIEWS = {login:'v-login', pending:'v-pending', bid:'v-bid', hb:'v-hb', queue:'v-queue', users:'v-users', mail:'v-mail'};
 function renderHeader(v){
   const u = me(), real = actualMe(), nav = document.getElementById('nav'), who = document.getElementById('who');
-  if (!u || !ACTIVE_ROLES.includes(u.role)) { nav.innerHTML = ''; who.innerHTML = ''; return; }
+  if (!u || !ACTIVE_ROLES.includes(u.role)) { nav.innerHTML = ''; who.innerHTML = u ? `<a class="btn other-site" href="https://tef-all.github.io/draft-thc-dressage/">ไป Technical Handbook ↗</a>` : ''; return; }
   const wait = u.role === 'organizer' ? 0 : S.bids.filter(q => bidMine(q, u)).length;
   const tabs = [['bid', (u.role === 'organizer' ? 'แจ้งความประสงค์' : 'คำขอจัดการแข่งขัน') + (wait ? `<span class="badge">${td(wait)}</span>` : '')]];
   if (u.role === 'admin') {
@@ -1711,7 +1716,7 @@ function renderHeader(v){
   }
   tabs.push(['mail', 'อีเมล']);
   nav.innerHTML = tabs.map(([k, t]) => `<a href="#" data-go="${k}"${v === k ? ' aria-current="page"' : ''}>${t}</a>`).join('');
-  who.innerHTML = `${real.role === 'admin' ? `<label class="preview-select">${CAN_ACT ? 'ดู/ทำแทน role' : 'ดู UI ตาม role'} <select class="inp" data-preview aria-label="เลือกบทบาทสำหรับดู UI"><option value="">TEF Admin (จริง)</option>${['reviewer','approver','approver_pony','organizer'].map(r => `<option value="${r}"${PREVIEW_ROLE === r ? ' selected' : ''}>${ROLES[r]}</option>`).join('')}</select></label>` : ''}<div class="av" aria-hidden="true">${esc(u.name.replace(/^คุณ/, '').trim().charAt(0))}</div><div class="who-t"><b>${esc(real.name)}</b><small>${previewing() ? 'ตัวอย่าง: ' : ''}${esc(ROLES[u.role])}</small></div><button type="button" class="btn" data-do="logout">ออกจากระบบ</button>`;
+  who.innerHTML = `<a class="btn other-site" href="https://tef-all.github.io/draft-thc-dressage/">ไป Technical Handbook ↗</a>${real.role === 'admin' ? `<label class="preview-select">${CAN_ACT ? 'ดู/ทำแทน role' : 'ดู UI ตาม role'} <select class="inp" data-preview aria-label="เลือกบทบาทสำหรับดู UI"><option value="">TEF Admin (จริง)</option>${['reviewer','approver','approver_pony','organizer'].map(r => `<option value="${r}"${PREVIEW_ROLE === r ? ' selected' : ''}>${ROLES[r]}</option>`).join('')}</select></label>` : ''}<div class="av" aria-hidden="true">${esc(u.name.replace(/^คุณ/, '').trim().charAt(0))}</div><div class="who-t"><b>${esc(real.name)}</b><small>${previewing() ? 'ตัวอย่าง: ' : ''}${esc(ROLES[u.role])}</small></div><button type="button" class="btn" data-do="logout">ออกจากระบบ</button>`;
 }
 function lockPreview(){
   const old = document.getElementById('preview-note'); if (old) old.remove();
