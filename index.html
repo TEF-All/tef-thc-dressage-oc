@@ -364,7 +364,8 @@ body.busy [data-do],body.busy .ap-bar .btn{pointer-events:none;opacity:.55}
   body.printing>#print{display:block!important}
   body.printing .bid-paper{box-shadow:none;border-radius:0;padding:0;margin:0;max-width:none;font-size:15px}
   .bid-paper h3,.bid-paper-signs{break-inside:avoid}
-  @page{size:A4;margin:1.8cm 2cm}
+  /* ล็อกมาร์จิ้นตามที่ผู้จัดกำหนด: บน/ล่าง 0.46" ซ้าย/ขวา 0.39" (ขนาด A4 คงที่) */
+  @page{size:A4;margin:0.46in 0.39in}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 /* ---------- ปรับตาม Figma (docs/ui-spec.md) ---------- */
