@@ -802,7 +802,7 @@ function passwordCard(){
 }
 function renderLogin(){
   const box = document.getElementById('login');
-  const head = '<h2>เข้าสู่ระบบ</h2><p>ใช้บัญชี Google เพื่อยื่นคำขอเป็นผู้จัด</p>';
+  const head = '<h2>เข้าสู่ระบบผู้จัด</h2><p>ใช้อีเมลชมรมที่แจ้งไว้กับสมาคมเพื่อเข้าใช้บริการผู้จัด</p>';
   if (!sb) { box.innerHTML = authShell(`${head}<p class="late">เชื่อมต่อระบบไม่ได้ ตรวจอินเทอร์เน็ตแล้วโหลดหน้าใหม่</p>`); return; }
   if (!BOOTED) { box.innerHTML = authShell(`${head}<p>กำลังเปิดระบบ…</p>`); return; }
   if (S.me && !me()) {
