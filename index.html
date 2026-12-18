@@ -544,10 +544,6 @@ const me = () => {
   const u = actualMe();
   if (u && acting()) return {...u, role:PREVIEW_ROLE, name:`${u.name} (ทำแทน${ROLES[PREVIEW_ROLE]})`};
   if (!u || !previewing()) return u;
-  if (PREVIEW_ROLE === 'organizer') {
-    const demo = S.users.find(x => x.role === 'organizer' && x.email.endsWith('.invalid'));
-    return demo || {...u, role:'organizer', name:'ผู้จัดการแข่งขัน (ตัวอย่าง)'};
-  }
   return {...u, role:PREVIEW_ROLE, name:ROLES[PREVIEW_ROLE] + ' (ตัวอย่าง)'};
 };
 const holders = role => S.users.filter(u => u.role === role);
