@@ -274,6 +274,7 @@ td .inp{min-width:180px}
 .cmt-list li>div{flex:1 1 auto;min-width:0}
 .btn.danger{color:#fff;background:#B42318}
 .hb-go{display:block;text-align:center;text-decoration:none;padding:13px 16px;font-size:15px;margin-top:10px}
+.hb-steps{margin:0;padding-left:22px;font-size:13.5px;color:var(--ink-2);line-height:1.7}
 .hq-row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-top:10px}
 .hq-row[hidden],.hq-none[hidden]{display:none}
 .hq-info{flex:1 1 260px;min-width:0;overflow-wrap:anywhere}
@@ -1174,7 +1175,13 @@ const modePicker = title => `<div class="panel"><h3 style="margin:0 0 8px">${tit
     <button type="button" class="rcard" data-do="bid-new" data-arg="print"><b>แบบที่ 2 พิมพ์ไปเซ็นด้วยปากกา</b><small>กรอกในเว็บ พิมพ์แบบฟอร์มที่กรอกแล้ว เซ็นและประทับตรา แล้วอัปโหลดกลับ</small></button>
   </div></div>`;
 const paperBox = (q, label) => `<details class="more" data-k="p:${q.id}"${OPEN.has('p:' + q.id) ? ' open' : ''} style="margin-top:10px"><summary>${label}</summary>${bidPaper(q)}</details>`;
-const DONE_NOTE = 'สร้าง Technical Handbook ได้เลย · โปรดชำระค่าธรรมเนียมลงตารางแข่งขันภายใน 7 วัน';
+const FEE_NOTE = 'โปรดชำระค่าธรรมเนียมลงตารางแข่งขันภายใน 7 วัน';
+/* ผ่านการพิจารณาแล้ว: ปุ่มสร้าง Technical Handbook ขึ้นต่อเมื่อ TEF Admin เปิดสิทธิ์ (มีแถวใน bid_handbook) · ก่อนนั้นบอกว่ากำลังประสาน Admin */
+function doneBanner(done){
+  if (!done.length) return '';
+  const open = !!S.hb[done[0].id];
+  return `<div class="banner ok"><b>คำขอล่าสุดผ่านการพิจารณาแล้ว</b>${open ? 'สร้าง Technical Handbook ได้เลย' : 'คณะอนุกรรมการฯ จะประสานให้ Admin เปิดสิทธิ์สร้างคู่มือการแข่งขันให้ และแจ้งกลับอีกครั้ง'} · ${FEE_NOTE}${open && HB_URL ? ` <a class="btn primary hb-go" href="${esc(HB_URL)}">สร้าง Technical Handbook →</a>` : ''}</div>`;
+}
 function oldBids(list){
   if (!list.length) return '';
   return `<div><h2>คำขอที่จบแล้ว (${td(list.length)})</h2>${list.map(r => { const q = view(r); return `<div class="panel bid-old">
@@ -1191,7 +1198,7 @@ function renderBid(){
     if (!raw) {
       el.innerHTML = `<div><div class="eyebrow">ขอเป็นผู้จัดการแข่งขัน</div><h1>แบบแจ้งความประสงค์ขอเป็นผู้จัดการแข่งขัน</h1>
           <p class="lead">ชมรม/สโมสรยื่นแบบแจ้งความประสงค์นี้เพื่อขอเป็นผู้จัดการแข่งขัน ผลการพิจารณาจะแจ้งกลับทางอีเมล</p></div>
-        ${done.length ? `<div class="banner ok"><b>คำขอล่าสุดผ่านการพิจารณาแล้ว</b>${DONE_NOTE}${HB_URL ? ` <a class="btn primary hb-go" href="${esc(HB_URL)}">สร้าง Technical Handbook →</a>` : ''}</div>` : ''}
+        ${doneBanner(done)}
         ${S.bids.filter(q => q.owner === u.id && q.status === 'rejected').map(q => `<div class="banner warn"><b>คำขอ ${esc(q.id)} ไม่ผ่านการพิจารณา</b>${q.why ? esc(q.why) : ''}</div>`).join('')}
         ${modePicker(done.length ? 'ยื่นคำขอใหม่ · เลือกวิธียื่น' : 'เลือกวิธียื่น')}
         ${oldBids(done)}`;
@@ -1340,7 +1347,10 @@ function renderHb(){
   const state = q.status !== BID_DONE ? `<div class="banner warn"><b>คำขอยังไม่ผ่านการพิจารณา</b>สถานะตอนนี้: ${esc(BID_ST[q.status])}</div>`
     : at ? `<div class="banner ok"><b>✅ แอดมินอนุมัติแล้ว</b>อนุมัติเมื่อ ${fmtTs(at)}</div>
       ${HB_URL ? `<a class="btn primary hb-go" href="${esc(HB_URL)}">สร้าง Technical Handbook →</a>` : '<p class="hint">ยังไม่ได้ตั้งที่อยู่เว็บสร้าง Technical Handbook แจ้ง TEF Admin</p>'}`
-    : '<div class="banner info"><b>⏳ รอแอดมินอนุมัติให้สร้าง Technical Handbook</b>เมื่ออนุมัติแล้ว ปุ่มเข้าสร้าง Technical Handbook จะขึ้นที่หน้านี้</div>';
+    : `<div class="banner info"><b>⏳ รอแอดมินอนุมัติให้สร้าง Technical Handbook</b>เมื่ออนุมัติแล้ว ปุ่มเข้าสร้าง Technical Handbook จะขึ้นที่หน้านี้</div>
+      <div class="banner warn" style="margin-top:10px"><b>ตอนนี้ยังไม่ต้องยื่นคำขอใหม่</b>เมื่อ TEF Admin แจ้งว่าเปิดสิทธิ์แล้ว ให้กลับมาที่หน้าคำขอเพื่อเริ่มสร้างคู่มือ</div>
+      <p class="hint" style="margin:12px 0 2px"><b>ขั้นตอนถัดไป</b></p>
+      <ol class="hb-steps"><li>TEF Admin เปิดสิทธิ์ใน THC Online</li><li>TEF Admin อนุมัติบัญชีเดิมในเว็บคู่มือ</li></ol>`;
   el.innerHTML = `${head}<div class="panel"><div class="eyebrow">เลขอ้างอิง ${q.id}</div><h3 style="margin:2px 0 0">${esc(q.d.club || '—')}</h3>
     <p class="hint" style="margin:3px 0 12px">${esc(q.d.venue || '—')} · ${fmtIso(q.d.from)} – ${fmtIso(q.d.to)}</p>
     ${state}
