@@ -439,6 +439,99 @@ main .btn:not(.bid-paper *){font-size:14px;font-weight:600}
   .top .who .other-site{order:4;flex:1 1 170px;white-space:normal;text-align:center}
   .top .who .btn{min-height:46px;display:inline-flex;align-items:center;justify-content:center}
 }
+
+@media screen {
+  .top .top-in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 12px;min-height:72px;padding-block:0}
+  .top .brand{grid-area:1/1;min-width:0;margin:0;padding-block:10px}
+  .top .tabs{grid-area:2/1/3/3;width:100%;margin:0;display:flex;gap:4px 12px;flex-wrap:wrap;border-top:1px solid #e4ecf6;padding:0}
+  .top .tabs:empty,.top .who:empty{display:none}
+  .top .tabs a{padding:11px 8px;font-size:14px;color:#465e79;text-decoration:none;border-bottom:3px solid transparent;border-radius:0}
+  .top .tabs a[aria-current]{color:#124e94;border-color:currentColor}
+  .top .account-toggle{grid-area:1/2;display:flex;align-items:center;gap:10px;min-height:44px;padding:5px 10px;background:#f1f6fc;border:1px solid #d7e4f4;border-radius:12px;color:#102e53;font:600 14px var(--font-ui,sans-serif);cursor:pointer}
+  .top .account-toggle span{max-width:32vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .top .account-toggle::after{content:'⌄';font-size:18px;line-height:1}
+  .top .top-in .who:not(:empty){position:absolute;right:0;top:65px;width:min(340px,100%);display:none;z-index:12;align-items:stretch;flex-direction:column;gap:10px;background:white;border:1px solid #d6e2ef;border-radius:16px;padding:16px;box-shadow:0 14px 36px #102e5326;max-height:calc(100dvh - 90px);overflow:auto;flex-wrap:nowrap}
+  .top .top-in.is-open .who:not(:empty){display:flex}
+  .top .who .av{display:none}
+  .top .top-in .who > *{flex:none;order:0;margin:0}
+  .top .top-in .who > .who-t{order:-1}
+  .top .top-in .who > [data-do="logout"]{order:5;margin:0}
+  .top .top-in .who select.inp{width:100%}
+  .top .account-toggle:focus-visible{outline:2px solid #195594;outline-offset:-3px}
+  .top .account-toggle[hidden]{display:none}
+  .top .who .who-t{order:-1;display:flex;flex-direction:column;overflow-wrap:anywhere}
+  .top .who .who-t small{font-size:13px}
+  .top .who label:is(.act-as,.preview-select){display:grid;gap:5px;font-size:13px;white-space:normal}
+  .top .who :is(.btn,select.inp){min-height:44px;height:auto;justify-content:center;white-space:normal;font-size:14px;line-height:1.4}
+  .top:has(.is-open){z-index:40}
+}
+@media screen and (max-width:800px){
+  .top .top-in{min-height:68px;gap:0 6px}
+  .top .brand b{font-size:14px;line-height:1.3;white-space:normal}
+  .top .brand small{font-size:12px}
+  .top .brand img.seal{height:38px;width:auto}
+  .top .account-toggle span,.top .top-in:not(.is-open) .tabs{display:none}
+  .top .account-toggle::after{content:'☰';font-size:21px}
+  .top .is-open .account-toggle::after{content:'×'}
+  .top .top-in.is-open{max-height:85dvh;overflow:auto;overscroll-behavior:contain}
+  .top .top-in.is-open .tabs:not(:empty){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}
+  .top .tabs a{white-space:normal;overflow-wrap:anywhere;line-height:1.5}
+  .top .top-in.is-open .who:not(:empty){position:static;grid-area:3/1/4/3;width:100%;box-shadow:none;margin:6px 0 12px;max-height:none}
+}
+/* Shared screen-only instructions. Status is supplied by the application. */
+@media screen {
+  .tef-banner,.guide[open].tef-banner{
+    background:linear-gradient(155deg,#f2f7fc,#d5e6f7);
+    border:1px solid #d4e4f6;border-radius:18px;padding:24px 28px;
+    position:relative;isolation:isolate;color:#102c51;
+  }
+  .tef-banner::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjUwIDQzMCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CjxkZWZzPgogPGxpbmVhckdyYWRpZW50IGlkPSJtaXN0IiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiM4YWE5YzkiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNjZGRjZWEiLz48L2xpbmVhckdyYWRpZW50PgogPGxpbmVhckdyYWRpZW50IGlkPSJtZWFkb3ciIHgyPSIwIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzg3YThjNiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2M2ZDhlYSIvPjwvbGluZWFyR3JhZGllbnQ+CiA8cGF0dGVybiBpZD0iZmVuY2UiIHdpZHRoPSI3OSIgaGVpZ2h0PSI1MiIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTTQgNTJWMG0tNCA5aDc5TTAgMzFoNzkiIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iNiIvPjwvcGF0dGVybj4KIDxnIGlkPSJwb3BsYXIiIGZpbGw9ImN1cnJlbnRDb2xvciI+PHBhdGggZD0iTTAgMHEtMy0yMC0xLTMyaDNsMiAzMnoiLz48cGF0aCBkPSJNMC0xMVEtMTItMTUtMTAtMzNsLTItNCAzLTI5IDMtM1EtMy05OCAwLTEwNXE1IDE5IDYgMzZsMyA0cTYgNDYtMiA1MHoiLz48L2c+CiA8ZyBpZD0id29vZCI+PHVzZSBocmVmPSIjcG9wbGFyIiB0cmFuc2Zvcm09InNjYWxlKC42NSkiLz48dXNlIGhyZWY9IiNwb3BsYXIiIHg9IjIwIi8+PHVzZSBocmVmPSIjcG9wbGFyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzOCAxKXNjYWxlKC43OCkiLz48dXNlIGhyZWY9IiNwb3BsYXIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDUyIDApc2NhbGUoLjUyKSIvPjwvZz4KPC9kZWZzPgo8cGF0aCBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNTUiIGQ9Ik04MTAgMTE1cTg4LTE5IDE3MC0xNCAyNi0yMyA3OS0yNCA4MC0xIDk0IDE4IDY5IDIgMTE3IDIwem01MTcgMjZxNDgtMTYgMTAyLTEzIDMzLTIyIDc4LTE4IDMzLTI3IDg5LTI1IDM5LTEgNjQgMTB2NDZ6Ii8+CjxwYXRoIGZpbGw9IiNiNGNjZGYiIGQ9Ik0yMTAgMzI2bDI3MS00NCA3Ni0xNiAxMzAtNDAgNDQgNSA3MS0xOSAxMDQgNDMgOTQgNSAxNjItODQgMzQgNiA2NC0zNyAxMjggNTQgMzAtNCA1MS0xMiA1NCAyMSAxMzAtNDl2Mjc1SDIxMHoiLz4KPHBhdGggZmlsbD0idXJsKCNtaXN0KSIgZD0iTTI4MCAzNDhsMjc2LTYzIDU5LTQgNjgtMzEgNjAgMTQgMTExLTI3IDEzNSAyOCAxMjEtNDAgNDItMjIgMjQgNCAyMC04IDEzMSA1MiA5My0zNSAzOSA2IDExOS01NCA4NyAxMXYyNTVIMjgweiIvPgo8cGF0aCBmaWxsPSIjOTRiMmNkIiBkPSJNMCAzNTlxMzU1LTMgNjE1LTU1dDU3NS0xN3E1OS0yIDEzNC0yMHQxMTktMTRxMTIzLTQyIDIyMS0xOXYxOTZIMHoiLz4KPGcgY29sb3I9IiM2YjkxYjEiIG9wYWNpdHk9Ii43OCI+PHVzZSBocmVmPSIjd29vZCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzI1IDMwNilzY2FsZSguNjIpIi8+PHVzZSBocmVmPSIjd29vZCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzg5IDMwOSlzY2FsZSguNDEpIi8+PHVzZSBocmVmPSIjd29vZCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTQ4NSAyOTYpc2NhbGUoLjcpIi8+PHVzZSBocmVmPSIjd29vZCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTU3MCAyODgpc2NhbGUoMS4wNSkiLz48dXNlIGhyZWY9IiN3b29kIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNjU0IDI4NClzY2FsZSgxLjQpIi8+PC9nPgo8cGF0aCBmaWxsPSJ1cmwoI21lYWRvdykiIGQ9Ik0wIDM1NFE1NDUgMjgyIDk5MCAzMDlUMTY1MCAyNjNWNDMzSDBaIi8+CjxwYXRoIGQ9Ik01NjAgMzg3IFE4NjcgMzMzIDEyODYgMzUwVDE2NTAgMzA3VjQzMEg1NjB6IiBmaWxsPSIjYWNjNWRjIi8+CjxnIGZpbGw9InVybCgjZmVuY2UpIiBvcGFjaXR5PSIuNyI+PHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoLjc5IC4wNDUgMCAuNzEgNDAgMjkzKSIgZD0iTTQwMCAwaDExODB2NTJINDAweiIvPjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEuMTUgLS4xMSAwIC45MyAxMzE2IDM1MSkiIGQ9Ik0tNjAgMGgzODB2NTJILTYweiIvPjwvZz4KPHBhdGggZD0iTTAgNDIwUTMwOSAzNzcgNjc1IDM4OVQxMzA1IDM5NFQxNjgwIDM1NFY0MzBIMHoiIGZpbGw9IiNkNWU0ZjAiLz4KPC9zdmc+Cg==") right bottom/78% 80% no-repeat;opacity:.3}
+  .tef-banner h1{margin:4px 0 0;color:#102c51}
+  .tef-banner .head-row{margin:0}
+  .tef-banner .eyebrow{color:#124e94}
+  ol.tef-path{
+    list-style:none;counter-reset:phase;display:flex;flex-wrap:wrap;align-items:stretch;
+    gap:12px 32px;margin:16px 0 0;padding:0;container-type:inline-size;width:100%;min-width:0;
+  }
+  ol.tef-path>li{
+    counter-increment:phase;position:relative;display:flex;flex-direction:column;justify-content:center;
+    padding:8px 13px 8px 43px;background:#fffffff0;border:1px solid #cfe0f2;border-radius:11px;
+    color:#102e53;font-size:14px;line-height:1.4;min-height:50px;min-width:0;
+    box-shadow:0 3px 9px #17365909;overflow-wrap:anywhere;
+  }
+  ol.tef-path>li::before{
+    content:counter(phase);display:grid;place-items:center;position:absolute;left:12px;top:50%;
+    transform:translateY(-50%);width:23px;height:23px;border-radius:50%;background:#124e94;
+    color:white;font:700 13px/1 system-ui;
+  }
+  ol.tef-path>li+li::after{content:"";position:absolute;width:16px;height:2px;background:#9db9d6;left:-25px;top:50%}
+  ol.tef-path>li>b{font-weight:700;color:inherit;font-size:14px;line-height:1.4}
+  ol.tef-path>li>small{font-size:13px;color:#506782;font-weight:400;line-height:1.45}
+  ol.tef-path>li[aria-current]{border-color:#155ba7;box-shadow:0 0 0 1px #155ba7;background:#f4f9ff}
+  ol.tef-path>li.complete::before{content:"✓";background:#106b54}
+  ol.tef-path>li.returned{border-color:#b56216;box-shadow:0 0 0 1px #b56216}
+  ol.tef-path>li.returned::before{background:#a24e0e}
+  ol.tef-path.instructions>li{flex:1 1 0;justify-content:flex-start;padding-block:13px}
+  ol.tef-path.instructions>li::before{top:24px}
+  ol.tef-path.instructions small{margin-top:5px;line-height:1.65}
+  #status .tef-path{margin:0}
+  .tef-path .phase-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  @container (max-width:960px){
+    ol.tef-path>li{flex:1 1 calc(50% - 16px)}
+    ol.tef-path>li+li::after{display:none}
+  }
+  @container (max-width:680px){
+    ol.tef-path.instructions>li{flex:1 1 100%}
+  }
+}
+@media screen and (max-width:960px){
+  ol.tef-path{gap:9px}
+  ol.tef-path>li{padding:9px 7px 9px 35px}
+  ol.tef-path>li::before{width:21px;height:21px;left:7px}
+  ol.tef-path>li>b{font-size:13px}
+  .tef-banner,.guide[open].tef-banner{padding:16px 13px}
+}
+
 </style>
 </head>
 <body>
@@ -888,7 +981,7 @@ function bidProblems(q){
   if (q.mode === 'e') {
     if (!q.sign.applicant) out.push('ผู้ขอจัดการแข่งขัน (OC) ยังไม่ลงนาม');
     if (!String(d.applicant || '').trim()) out.push('ยังไม่กรอกชื่อ-นามสกุลผู้ขอ ชื่อนี้จะไปอยู่ใต้ลายเซ็น');
-    if (!q.stampNone && !q.stamp) out.push('ยังไม่แนบตราประทับ ถ้าไม่มีให้ติ๊ก “ไม่มีตราประทับ”');
+    if (!q.stampNone && !q.stamp) out.push('ยังไม่แนบตราประทับ ถ้าไม่มีโปรดเลือก “ไม่มีตราประทับ”');
   } else if (!q.files.length) out.push('ยังไม่อัปโหลดแบบฟอร์มที่เซ็นแล้ว');
   return out;
 }
@@ -1017,15 +1110,13 @@ function bidSignBlock(q){
     <p class="hint" style="margin:8px 0 0">เซ็นบนหน้าจอด้วยเมาส์หรือนิ้ว หรือแนบไฟล์รูปลายเซ็นก็ได้ ระบบบันทึกชื่อผู้ลงนาม เวลา และบัญชีที่ใช้ไว้เป็นหลักฐาน · ผู้ลงนามต้องเป็นประธานชมรม/สโมสร หรือผู้จัดการเท่านั้น</p>
     <div class="bid-ck-row" style="margin-top:10px">
       <label class="bid-ck"><input type="checkbox" data-do="bid-nostamp"${q.stampNone ? ' checked' : ''}${dis ? '' : ' disabled'}> ไม่มีตราประทับ</label></div>
-    <p class="hint" style="margin:6px 0 0">รูปตราประทับและลายเซ็นใช้ไฟล์ภาพ PNG, JPG หรือ WEBP ระบบย่อรูปให้เอง ถ้าชมรมไม่มีตรา ให้ติ๊ก “ไม่มีตราประทับ” แล้วส่งตรวจได้เลย</p></fieldset>`;
+    <p class="hint" style="margin:6px 0 0">รูปตราประทับและลายเซ็นใช้ไฟล์ภาพ PNG, JPG หรือ WEBP ระบบจะปรับขนาดภาพโดยอัตโนมัติ ถ้าชมรมไม่มีตรา โปรดเลือก “ไม่มีตราประทับ” แล้วส่งตรวจได้เลย</p></fieldset>`;
 }
 const openBtn = (q, k) => `<button type="button" class="add" data-do="file-open" data-arg="${q.id}|${k}">เปิดดู</button>`;
 function bidUpBlock(q){
   const open = editable(q);
   return `<fieldset class="bid-fs"><legend>พิมพ์ไปลงนามด้วยปากกา แล้วอัปโหลดกลับ</legend>
-    <ol class="bid-steps"><li>กด <b>พิมพ์แบบฟอร์มที่กรอกแล้ว</b> ระบบพิมพ์หน้าเดียวกับไฟล์ของสมาคม พร้อมข้อมูลที่กรอกไว้</li>
-      <li>ให้ผู้ขอและประธานชมรม/สโมสร (หรือผู้จัดการ) ลงนามด้วยปากกา และประทับตรา ถ้าไม่มีตราให้ติ๊กช่อง “ไม่มี” ในแบบฟอร์ม</li>
-      <li>สแกนหรือถ่ายรูป แล้วอัปโหลดกลับมาที่นี่ (PDF, JPG, PNG, WEBP หรือ HEIC ไม่เกิน 10 MB ต่อไฟล์)</li></ol>
+    <ol class="tef-path instructions" aria-label="การยื่นแบบลงนามด้วยปากกา"><li><b>พิมพ์แบบฟอร์ม</b><small>เลือก “พิมพ์แบบฟอร์มที่กรอกแล้ว” และตรวจข้อมูล</small></li><li><b>ลงนามและประทับตรา</b><small>ผู้ขอและประธานชมรมหรือผู้จัดการลงนาม หากไม่มีตราให้เลือก “ไม่มี” ในแบบฟอร์ม</small></li><li><b>อัปโหลดเอกสาร</b><small>สแกนหรือถ่ายภาพแบบฟอร์มที่ลงนามแล้ว รองรับ PDF, JPG, PNG, WEBP และ HEIC ไม่เกิน 10 MB ต่อไฟล์</small></li></ol>
     <div class="row-acts" style="margin-top:8px"><button type="button" class="btn" data-do="bid-print" data-arg="${q.id}">พิมพ์แบบฟอร์มที่กรอกแล้ว</button>
       ${open ? '<button type="button" class="btn primary" data-do="bid-up" data-arg="file">อัปโหลดไฟล์ที่เซ็นแล้ว</button>' : ''}</div>
     ${q.files.length ? `<ul class="bid-files">${q.files.map((f, i) => `<li class="file-row"><span class="okc">${esc(f.name)}</span> <small class="muted">${fmtTs(f.at)}</small>${f.path ? openBtn(q, i) : ''}${open ? ` <button type="button" class="rm" data-do="bid-rmfile" data-arg="${i}" aria-label="ลบไฟล์ ${esc(f.name)}">×</button>` : ''}</li>`).join('')}</ul>` : '<p class="hint" style="margin:8px 0 0">ยังไม่มีไฟล์</p>'}</fieldset>`;
@@ -1117,7 +1208,7 @@ function bidActs(q, u){
   let pony = '';
   if (u.role === 'admin' && !previewing()) out.push(b('adm-dates', 'แก้ไขวันที่'), b('adm-edit', 'แก้ไขข้อมูลคำขอ'));
   if (q.status === 'announced') {
-    pony = `<span class="hint" style="margin-right:auto">Technical Handbook: ${S.hb[q.id] ? 'แอดมินอนุมัติแล้ว' : 'รอแอดมินอนุมัติ'}</span>`;
+    pony = `<span class="hint" style="margin-right:auto">Technical Handbook: ${S.hb[q.id] ? 'ผู้ดูแลระบบอนุมัติแล้ว' : 'รอผู้ดูแลระบบอนุมัติ'}</span>`;
     out.push(hbAdminBtn(q, u));
     if (u.role !== 'organizer') out.push(b('bid-del', 'ลบคำขอ', 'danger'));
   }
@@ -1148,6 +1239,10 @@ const ORG_ST = {draft:'ร่าง', returned:'ส่งกลับแก้�
 function bidStatusCard(q){
   return `<div class="panel"><div class="head-row"><div><div class="eyebrow">สถานะคำขอ · เลขอ้างอิง ${q.id}</div><h3 style="margin:2px 0 0">${esc(ORG_ST[q.status])}</h3></div>
       <div class="row-acts"><span class="pill s-${bidPill(q.status)}">${esc(ORG_ST[q.status])}</span><button type="button" class="btn primary" data-do="refresh">โหลดสถานะล่าสุด</button></div></div>
+    <ol class="tef-path" aria-label="ติดตามคำขอ">${[['จัดเตรียมเอกสาร',q.status==='returned'?'แก้ไขตามข้อคิดเห็น':'กรอกข้อมูลและลงนาม'],['ยื่นคำขอ','รอผลการพิจารณา'],['ผลการพิจารณา','ตรวจสอบอีเมล']].map(([title,desc],i)=>{
+        const step=['draft','returned'].includes(q.status)?0:['announced','rejected'].includes(q.status)?2:1;
+        return `<li class="${i<step?'complete':''}"${i===step?' aria-current="step"':''}><b>${title}</b><small>${desc}</small></li>`;
+      }).join('')}</ol>
     ${q.why && q.status === 'returned' ? `<div class="flash" style="margin-top:8px"><b>ส่งกลับแก้ไข:</b> ${esc(q.why)}</div>` : ''}
     ${q.dueAt && q.status === 'returned' ? `<p class="bid-due"><b>กำหนดส่งกลับมาตรวจใหม่ภายใน ${fmtD(q.dueAt)}</b></p>` : ''}</div>`;
 }
@@ -1162,7 +1257,7 @@ const FEE_NOTE = 'โปรดชำระค่าธรรมเนียม�
 function doneBanner(done){
   if (!done.length) return '';
   const open = !!S.hb[done[0].id];
-  return `<div class="banner ok"><b>คำขอล่าสุดผ่านการพิจารณาแล้ว</b>${open ? 'สร้าง Technical Handbook ได้เลย' : 'คณะอนุกรรมการฯ จะประสานให้ Admin เปิดสิทธิ์สร้างคู่มือการแข่งขันให้ และแจ้งกลับอีกครั้ง'} · ${FEE_NOTE}${open && HB_URL ? ` <a class="btn primary hb-go" href="${esc(HB_URL)}">สร้าง Technical Handbook →</a>` : ''}</div>`;
+  return `<div class="banner ok"><b>คำขอล่าสุดผ่านการพิจารณาแล้ว</b>${open ? 'สามารถจัดทำคู่มือการแข่งขันได้แล้ว' : 'คณะอนุกรรมการฯ จะประสานให้ Admin เปิดสิทธิ์สร้างคู่มือการแข่งขันให้ และแจ้งกลับอีกครั้ง'} · ${FEE_NOTE}${open && HB_URL ? ` <a class="btn primary hb-go" href="${esc(HB_URL)}">สร้าง Technical Handbook →</a>` : ''}</div>`;
 }
 function oldBids(list){
   if (!list.length) return '';
@@ -1178,8 +1273,8 @@ function renderBid(){
   if (u.role === 'organizer') {
     const raw = myBid(), done = S.bids.filter(q => q.owner === u.id && q.status === BID_DONE);
     if (!raw) {
-      el.innerHTML = `<div><div class="eyebrow">ขอเป็นผู้จัดการแข่งขัน</div><h1>แบบแจ้งความประสงค์ขอเป็นผู้จัดการแข่งขัน</h1>
-          <p class="lead">ชมรม/สโมสรยื่นแบบแจ้งความประสงค์นี้เพื่อขอเป็นผู้จัดการแข่งขัน ผลการพิจารณาจะแจ้งกลับทางอีเมล</p></div>
+      el.innerHTML = `<div class="tef-banner"><div class="eyebrow">ขอเป็นผู้จัดการแข่งขัน</div><h1>แบบแจ้งความประสงค์ขอเป็นผู้จัดการแข่งขัน</h1>
+          <ol class="tef-path" aria-label="วิธียื่นคำขอ"><li><b>เลือกวิธียื่น</b><small>ออนไลน์หรือพิมพ์แบบฟอร์ม</small></li><li><b>กรอกข้อมูล</b><small>ระบุวันและสถานที่</small></li><li><b>ลงนาม</b><small>แนบเอกสารและยื่นคำขอ</small></li><li><b>ติดตามผล</b><small>ตรวจสถานะและอีเมล</small></li></ol></div>
         ${doneBanner(done)}
         ${S.bids.filter(q => q.owner === u.id && q.status === 'rejected').map(q => `<div class="banner warn"><b>คำขอ ${esc(q.id)} ไม่ผ่านการพิจารณา</b>${q.why ? esc(q.why) : ''}</div>`).join('')}
         ${modePicker(done.length ? 'ยื่นคำขอใหม่ · เลือกวิธียื่น' : 'เลือกวิธียื่น')}
@@ -1217,9 +1312,7 @@ function renderBid(){
         ${q.why && q.status === 'returned' ? `<div class="flash" style="margin-top:8px"><b>ส่งกลับแก้ไข:</b> ${esc(q.why)}</div>` : ''}
         ${bidCmtList(q, u)}
         ${ADM && ADM.id === q.id ? admEditor() : bidActs(q, u)}</div>`;
-  el.innerHTML = `<div class="head-row"><div><div class="eyebrow">${esc(ROLES[u.role])}</div><h1>คำขอจัดการแข่งขัน</h1>
-        <p class="lead">ชมรมยื่นแบบฟอร์ม → เลขานุการฝ่ายตรวจเอกสาร → เสนอผู้อนุมัติ (มีรุ่นโพนีต้องผ่านผู้อนุมัติรุ่นโพนีด้วย) → ผู้อนุมัติอนุมัติหรือไม่อนุมัติ → ระบบแจ้งผลผู้ขอทางอีเมล</p></div>
-        <button type="button" class="btn" data-do="refresh">โหลดข้อมูลล่าสุด</button></div>
+  el.innerHTML = `<div class="tef-banner"><div class="head-row"><div><div class="eyebrow">${esc(ROLES[u.role])}</div><h1>คำขอจัดการแข่งขัน</h1></div><button type="button" class="btn" data-do="refresh">โหลดข้อมูลล่าสุด</button></div><ol class="tef-path" aria-label="การพิจารณาคำขอ"><li><b>ชมรมหรือสโมสร</b><small>ยื่นคำขอ</small></li><li><b>เลขานุการฝ่าย</b><small>ตรวจเอกสาร</small></li><li><b>ผู้อนุมัติ</b><small>พิจารณา รวมรุ่นโพนีถ้ามี</small></li><li><b>เลขานุการฝ่าย</b><small>ยืนยันและแจ้งผล</small></li></ol></div>
       ${u.role === 'admin' ? '' : `<div><h2>รอคุณดำเนินการ (${td(mine.length)})</h2>${mine.length ? mine.map(card).join('') : '<div class="panel empty">ไม่มีคำขอที่รอคุณ</div>'}</div>`}
       ${u.role === 'admin' || rest.length ? `<div><h2>ทั้งหมด (${td(rest.length)})</h2>${rest.length ? rest.map(card).join('') : '<div class="panel empty">ยังไม่มีคำขอ</div>'}</div>` : ''}`;
 }
@@ -1314,9 +1407,10 @@ function renderQueue(){
     <div class="st-stat is-wait"><small>รอเปิดสิทธิ์ Handbook</small><b>${td(wait.length)}</b></div>
     <div class="st-stat is-ok"><small>เปิดสิทธิ์แล้ว</small><b>${td(done.length)}</b></div>
   </div>`;
-  document.getElementById('queue').innerHTML = `<div class="head-row"><div><div class="eyebrow">TEF Admin</div><h1>เปิดสิทธิ์ Handbook</h1>
-        <p class="lead">กด “เปิดสิทธิ์” แล้วผู้ขอจะเห็นปุ่มสร้าง Technical Handbook · จากนั้นอนุมัติบัญชีเดียวกันในเว็บสร้างคู่มืออีกครั้ง</p></div>
+  document.getElementById('queue').innerHTML = `<div class="tef-banner"><div class="head-row"><div><div class="eyebrow">TEF Admin</div><h1>เปิดสิทธิ์ Handbook</h1>
+        </div>
       <div class="row-acts">${HB_URL ? `<a class="btn hq-link" href="${esc(HB_URL)}" target="_blank" rel="noopener">เปิดเว็บสร้างคู่มือ ↗</a>` : ''}<button type="button" class="btn" data-do="refresh">โหลดข้อมูลล่าสุด</button></div></div>
+    <ol class="tef-path" aria-label="การเปิดสิทธิ์จัดทำคู่มือ"><li><b>ตรวจผลคำขอ</b><small>เลือกรายการที่ผ่านแล้ว</small></li><li><b>TEF Admin</b><small>เปิดสิทธิ์จัดทำคู่มือ</small></li><li><b>ผู้จัดการแข่งขัน</b><small>เข้าสู่ระบบด้วยบัญชี Google เดิม</small></li></ol></div>
     ${kpi}
     <input type="search" class="inp hq-search" id="hq-q" placeholder="ค้นหาชมรม สนาม ชื่อผู้ขอ หรือเลขอ้างอิง" aria-label="ค้นหาในคิว" value="${esc(HQ_Q)}">
     ${list('รอเปิดสิทธิ์', wait, false, 'ไม่มีรายการรอ')}
@@ -1335,12 +1429,12 @@ function renderHb(){
   }
   const q = view(raw), at = S.hb[q.id];
   const state = q.status !== BID_DONE ? `<div class="banner warn"><b>คำขอยังไม่ผ่านการพิจารณา</b>สถานะตอนนี้: ${esc(BID_ST[q.status])}</div>`
-    : at ? `<div class="banner ok"><b>✅ แอดมินอนุมัติแล้ว</b>อนุมัติเมื่อ ${fmtTs(at)}</div>
+    : at ? `<div class="banner ok"><b>✅ ผู้ดูแลระบบอนุมัติแล้ว</b>อนุมัติเมื่อ ${fmtTs(at)}</div>
       ${HB_URL ? `<a class="btn primary hb-go" href="${esc(HB_URL)}">สร้าง Technical Handbook →</a>` : '<p class="hint">ยังไม่ได้ตั้งที่อยู่เว็บสร้าง Technical Handbook แจ้ง TEF Admin</p>'}`
-    : `<div class="banner info"><b>⏳ รอแอดมินอนุมัติให้สร้าง Technical Handbook</b>เมื่ออนุมัติแล้ว ปุ่มเข้าสร้าง Technical Handbook จะขึ้นที่หน้านี้</div>
+    : `<div class="banner info"><b>⏳ รอผู้ดูแลระบบอนุมัติให้สร้าง Technical Handbook</b>เมื่ออนุมัติแล้ว ปุ่มเข้าสร้าง Technical Handbook จะขึ้นที่หน้านี้</div>
       <div class="banner warn" style="margin-top:10px"><b>ตอนนี้ยังไม่ต้องยื่นคำขอใหม่</b>เมื่อ TEF Admin แจ้งว่าเปิดสิทธิ์แล้ว ให้กลับมาที่หน้าคำขอเพื่อเริ่มสร้างคู่มือ</div>
       <p class="hint" style="margin:12px 0 2px"><b>ขั้นตอนถัดไป</b></p>
-      <ol class="hb-steps"><li>TEF Admin เปิดสิทธิ์ใน THC Online</li><li>TEF Admin อนุมัติบัญชีเดิมในเว็บคู่มือ</li></ol>`;
+      <ol class="tef-path" aria-label="ขั้นตอนถัดไป"><li><b>TEF Admin</b><small>เปิดสิทธิ์จัดทำคู่มือ</small></li><li><b>ผู้จัดการแข่งขัน</b><small>ใช้บัญชี Google เดิมเข้าสู่ระบบคู่มือ</small></li></ol>`;
   el.innerHTML = `${head}<div class="panel"><div class="eyebrow">เลขอ้างอิง ${q.id}</div><h3 style="margin:2px 0 0">${esc(q.d.club || '—')}</h3>
     <p class="hint" style="margin:3px 0 12px">${esc(q.d.venue || '—')} · ${fmtIso(q.d.from)} – ${fmtIso(q.d.to)}</p>
     ${state}
@@ -1556,7 +1650,7 @@ function bidAct(d, arg){
     if (!raw) return;
     const club = view(raw).d.club || arg;
     if (!confirm(open ? `เปิดสิทธิ์สร้าง Technical Handbook ให้ “${club}” ใช่ไหม\n\n${S.fee[arg] ? '' : '⚠️ ยังไม่ได้ติ๊กว่าชำระค่าธรรมเนียม\n'}ผู้จัดใช้บัญชี Google เดิมเข้าเว็บคู่มือเพื่อรับสิทธิ์อัตโนมัติ`
-      : `ปิดสิทธิ์ของ “${club}” กลับเป็นรอแอดมินอนุมัติ ใช่ไหม`)) return;
+      : `ปิดสิทธิ์ของ “${club}” กลับเป็นรอผู้ดูแลระบบอนุมัติ ใช่ไหม`)) return;
     busy(async () => {
       const t = sb.from('bid_handbook');
       const {error} = open ? await t.insert({bid_id:arg}) : await t.delete().eq('bid_id', arg);
@@ -1785,7 +1879,34 @@ document.addEventListener('change', onField);
 
 /* ---------- หัวเว็บและการเปลี่ยนหน้า ---------- */
 const VIEWS = {login:'v-login', pending:'v-pending', bid:'v-bid', hb:'v-hb', queue:'v-queue', users:'v-users', mail:'v-mail'};
+
+const headerRoot = document.querySelector('.top .top-in');
+const menuButton = document.createElement('button');
+menuButton.type = 'button';
+menuButton.className = 'account-toggle';
+menuButton.setAttribute('aria-label','เมนูและบัญชีผู้ใช้');
+menuButton.setAttribute('aria-controls','nav who');
+menuButton.append(document.createElement('span'));
+headerRoot.insertBefore(menuButton,document.getElementById('nav'));
+function menuOpen(open){
+  headerRoot.classList.toggle('is-open',open);
+  menuButton.setAttribute('aria-expanded',String(open));
+}
+menuButton.onclick = () => menuOpen(!headerRoot.classList.contains('is-open'));
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape' && headerRoot.classList.contains('is-open')){menuOpen(false);menuButton.focus();}
+});
+document.addEventListener('click',e=>{
+  if(!headerRoot.contains(e.target) || e.target.closest('#nav a,#who button,#who a')) menuOpen(false);
+},true);
 function renderHeader(v){
+  drawHeader(v);
+  const u=me();
+  menuButton.hidden=!u;
+  menuButton.firstChild.textContent=u ? u.name : '';
+  menuOpen(false);
+}
+function drawHeader(v){
   const u = me(), real = actualMe(), nav = document.getElementById('nav'), who = document.getElementById('who');
   if (!u || !ACTIVE_ROLES.includes(u.role)) { nav.innerHTML = ''; who.innerHTML = u ? otherSite() : ''; return; }
   const wait = u.role === 'organizer' ? 0 : S.bids.filter(q => bidMine(q, u)).length;
@@ -1796,7 +1917,7 @@ function renderHeader(v){
   }
   tabs.push(['mail', 'อีเมล']);
   nav.innerHTML = `<a href="https://tef-all.github.io/draft-thc-main/">หน้าแรก</a>` + tabs.map(([k, t]) => `<a href="#" data-go="${k}"${v === k ? ' aria-current="page"' : ''}>${t}</a>`).join('');
-  who.innerHTML = `${otherSite()}${real.role === 'admin' ? `<label class="preview-select">${CAN_ACT ? 'ดู/ทำแทน role' : 'ดู UI ตาม role'} <select class="inp" data-preview aria-label="เลือกบทบาทสำหรับดู UI"><option value="">TEF Admin (จริง)</option>${['reviewer','approver','approver_pony','organizer'].map(r => `<option value="${r}"${PREVIEW_ROLE === r ? ' selected' : ''}>${ROLES[r]}</option>`).join('')}</select></label>` : ''}<div class="av" aria-hidden="true">${esc(u.name.replace(/^คุณ/, '').trim().charAt(0))}</div><div class="who-t"><b>${esc(real.name)}</b><small>${previewing() ? 'ตัวอย่าง: ' : ''}${esc(ROLES[u.role])}</small></div><button type="button" class="btn" data-do="logout">ออกจากระบบ</button>`;
+  who.innerHTML = `${otherSite()}${real.role === 'admin' ? `<label class="preview-select">${CAN_ACT ? 'ปฏิบัติงานแทน' : 'แสดงหน้าจอตามบทบาท'} <select class="inp" data-preview aria-label="เลือกบทบาทสำหรับดู UI"><option value="">บัญชีผู้ดูแลระบบ</option>${['reviewer','approver','approver_pony','organizer'].map(r => `<option value="${r}"${PREVIEW_ROLE === r ? ' selected' : ''}>${ROLES[r]}</option>`).join('')}</select></label>` : ''}<div class="av" aria-hidden="true">${esc(u.name.replace(/^คุณ/, '').trim().charAt(0))}</div><div class="who-t"><b>${esc(real.name)}</b><small>${previewing() ? 'ตัวอย่าง: ' : ''}${esc(ROLES[u.role])}</small></div><button type="button" class="btn" data-do="logout">ออกจากระบบ</button>`;
 }
 function lockPreview(){
   const old = document.getElementById('preview-note'); if (old) old.remove();
