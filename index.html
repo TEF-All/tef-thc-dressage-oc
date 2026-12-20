@@ -1795,7 +1795,7 @@ function renderHeader(v){
     tabs.push(['queue', 'เปิดสิทธิ์ Handbook' + (hw ? `<span class="badge">${td(hw)}</span>` : '')], ['users', 'ผู้ใช้']);
   }
   tabs.push(['mail', 'อีเมล']);
-  nav.innerHTML = tabs.map(([k, t]) => `<a href="#" data-go="${k}"${v === k ? ' aria-current="page"' : ''}>${t}</a>`).join('');
+  nav.innerHTML = `<a href="https://tef-all.github.io/draft-thc-main/">หน้าแรก</a>` + tabs.map(([k, t]) => `<a href="#" data-go="${k}"${v === k ? ' aria-current="page"' : ''}>${t}</a>`).join('');
   who.innerHTML = `${otherSite()}${real.role === 'admin' ? `<label class="preview-select">${CAN_ACT ? 'ดู/ทำแทน role' : 'ดู UI ตาม role'} <select class="inp" data-preview aria-label="เลือกบทบาทสำหรับดู UI"><option value="">TEF Admin (จริง)</option>${['reviewer','approver','approver_pony','organizer'].map(r => `<option value="${r}"${PREVIEW_ROLE === r ? ' selected' : ''}>${ROLES[r]}</option>`).join('')}</select></label>` : ''}<div class="av" aria-hidden="true">${esc(u.name.replace(/^คุณ/, '').trim().charAt(0))}</div><div class="who-t"><b>${esc(real.name)}</b><small>${previewing() ? 'ตัวอย่าง: ' : ''}${esc(ROLES[u.role])}</small></div><button type="button" class="btn" data-do="logout">ออกจากระบบ</button>`;
 }
 function lockPreview(){
