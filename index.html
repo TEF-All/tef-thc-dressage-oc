@@ -401,6 +401,9 @@ main .btn:not(.bid-paper *){font-size:14px;font-weight:600}
 .auth .login-mock .btn{min-height:48px;font-size:16px}
 .auth-copy{font-size:12px;color:var(--ink-3)}
 .auth-f{display:flex;flex-direction:column;gap:14px}
+#work .tef-path>li.mine{border-color:#155ba7;box-shadow:0 0 0 1px #155ba7;background:#f4f9ff}
+#work .tef-path .pill{align-self:flex-start;margin-top:5px}
+#work a.btn,.auth a.btn{text-decoration:none}
 .auth-f label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500}
 
 .auth-f .inp.bad{border-color:var(--lock)}
@@ -546,6 +549,7 @@ main .btn:not(.bid-paper *){font-size:14px;font-weight:600}
 <main class="shell gut">
 <section id="v-login" hidden><div id="login"></div></section>
 <section id="v-pending" hidden><div class="login-wrap" id="pending"></div></section>
+<section id="v-work" hidden><div class="read" id="work"></div></section>
 <section id="v-bid" hidden><div class="read" id="bid"></div><input type="file" id="bid-file" hidden></section>
 <section id="v-hb" hidden><div class="read" id="hbp"></div></section>
 <section id="v-queue" hidden><div class="read" id="queue"></div></section>
@@ -602,16 +606,21 @@ const rid = p => p + '-' + Date.now().toString(36) + Math.random().toString(36).
 const clone = o => JSON.parse(JSON.stringify(o));
 
 /* ---------- state ---------- */
-const fresh = () => ({me:null, view:'bid', mineOnly:false, users:[], bids:[], mail:[], hb:{}, fee:{}});
+/* ?official = หน้า Login Official ของเจ้าหน้าที่ TEF บัญชีที่ไม่มีบทบาทใน TEAM เข้าไม่ได้ (สิทธิ์ข้อมูลจริงตัดสินที่ RLS) */
+const OFFICIAL = new URLSearchParams(location.search).has('official');
+const TEAM = ['admin', 'reviewer', 'approver', 'approver_pony'];
+let DENIED = '';   /* อีเมลที่เพิ่งถูกปฏิเสธจากหน้า Login Official */
+if (OFFICIAL) document.title = 'Login Official · THC Online Dressage';
+const fresh = () => ({me:null, view:OFFICIAL ? 'work' : 'bid', mineOnly:false, users:[], bids:[], mail:[], hb:{}, fee:{}});
 let S = fresh();
-try { const p = JSON.parse(localStorage.getItem(KEY)) || {}; if (['bid','queue','users','mail'].includes(p.view)) S.view = p.view; S.mineOnly = !!p.mineOnly; } catch (e) {}
+try { const p = JSON.parse(localStorage.getItem(KEY)) || {}; if (!OFFICIAL && ['work','bid','queue','users','mail'].includes(p.view)) S.view = p.view; S.mineOnly = !!p.mineOnly; } catch (e) {}
 const remember = () => { try { localStorage.setItem(KEY, JSON.stringify({view:S.view, mineOnly:S.mineOnly})); } catch (e) {} };
 let CLIENT_ID = '', BOOTED = false, LOADED = false, NETMSG = '', BUSY = false, CMT_ON = '', BID_UP = 'file';
 let REV = {}, SNAP = {}, CHAIN = Promise.resolve(), SAVE_T = 0, SAVING = 0;
 /* ลิงก์จากปุ่มในอีเมล: ?hb=<เลขอ้างอิงคำขอ> = หน้าสถานะ Technical Handbook ของคำขอนั้น */
 let HB = (() => { const v = new URLSearchParams(location.search).get('hb') || ''; return /^q-[a-z0-9]{6,40}$/.test(v) ? v : ''; })();
 let HB_URL = '';
-function setHb(id){ HB = id; history.replaceState(null, '', location.pathname + (id ? '?hb=' + id : '')); }
+function setHb(id){ HB = id; history.replaceState(null, '', location.pathname + (id ? '?hb=' + id : OFFICIAL ? '?official' : '')); }
 const DIRTY = new Set(), OPEN = new Set();
 const actualMe = () => S.users.find(u => u.id === S.me) || null;
 let PREVIEW_ROLE = '';
@@ -828,8 +837,10 @@ async function onGoogle(res){
     if (!r.ok) throw new Error(ERRS[d.error] || d.error || 'เข้าสู่ระบบไม่สำเร็จ');
     const {error} = await sb.auth.verifyOtp({type:'magiclink', token_hash:d.token_hash});
     if (error) throw error;
-    loginNote('');
+    loginNote(''); DENIED = '';
     await afterLogin();
+    const u = actualMe();
+    if (OFFICIAL && u && !TEAM.includes(u.role)) { DENIED = u.email; await sb.auth.signOut({scope:'local'}); signedOut(); }
   } catch (e) { loginNote(e.message || String(e)); }
 }
 function signedOut(){ S = fresh(); REV = {}; SNAP = {}; DIRTY.clear(); OPEN.clear(); CMT_ON = ''; LOADED = false; BOOTED = true; warn(''); document.getElementById('print').innerHTML = ''; renderAll(); }
@@ -841,19 +852,32 @@ async function logout(){
 }
 
 const seal = '<img class="seal" src="' + TEF_LOGO + '" alt="ตราสมาคมกีฬาขี่ม้าแห่งประเทศไทย ในพระบรมราชูปถัมภ์">';
+const AUTH = OFFICIAL ? {
+  chip:'Login Official', h1:'Login Official<br>ตรวจและอนุมัติการแข่งขัน',
+  lead:'ตรวจคำขอ อนุมัติ และติดตามงานตามบทบาท',
+  list:['ตรวจคำขอเป็นผู้จัดการแข่งขัน', 'ตรวจและอนุมัติ Technical Handbook', 'เห็นงานตามสิทธิ์ของแต่ละบทบาท'],
+  h2:'เข้าสู่ระบบผู้ดูแล', sub:'ใช้บัญชี Google ที่สมาคมกำหนดสิทธิ์ไว้เท่านั้น Gmail ทั่วไปเข้าสู่ระบบหน้านี้ไม่ได้',
+  note:'ใช้บัญชี Google ของคุณ ระบบไม่เห็นรหัสผ่าน'
+} : {
+  chip:'แจ้งความประสงค์ขอเป็นผู้จัด', h1:'แจ้งความประสงค์<br>ขอเป็นผู้จัดการแข่งขัน',
+  lead:'ส่งคำขอ ลงนามอิเล็กทรอนิกส์ และติดตามสถานะการอนุมัติได้ทันที',
+  list:['กรอกแบบแจ้งความประสงค์ออนไลน์', 'ลงนามอิเล็กทรอนิกส์ ไม่ต้องพิมพ์เอกสาร', 'ติดตามสถานะตรวจและอนุมัติ'],
+  h2:'เข้าสู่ระบบผู้จัด', sub:'ใช้อีเมลชมรมที่แจ้งไว้กับสมาคมเพื่อเข้าใช้บริการผู้จัด',
+  note:'ใช้บัญชี Google ของคุณ ระบบไม่เห็นรหัสผ่าน · อีเมลแจ้งผลจะส่งไปที่บัญชีนี้'
+};
 const SHOE = cls => `<svg class="shoe ${cls}" viewBox="0 0 100 110" aria-hidden="true"><path stroke-width="16" d="M24 98C4 72 6 12 50 12s46 60 26 86"/></svg>`;
 function authShell(card){
   return `<div class="auth"><div class="auth-side"><span class="orb a"></span><span class="orb b"></span>${SHOE('a')}${SHOE('b')}
       <div class="auth-brand"><img src="${TEF_LOGO}" alt="ตราสมาคมกีฬาขี่ม้าแห่งประเทศไทย ในพระบรมราชูปถัมภ์"><div><b>Thailand Dressage Championship 2027</b><small>สมาคมกีฬาขี่ม้าแห่งประเทศไทย ในพระบรมราชูปถัมภ์</small></div></div>
-      <div class="auth-chip">แจ้งความประสงค์ขอเป็นผู้จัด</div>
-      <h1>แจ้งความประสงค์<br>ขอเป็นผู้จัดการแข่งขัน</h1>
-      <p>ส่งคำขอ ลงนามอิเล็กทรอนิกส์ และติดตามสถานะการอนุมัติได้ทันที</p>
-      <ul><li>กรอกแบบแจ้งความประสงค์ออนไลน์</li><li>ลงนามอิเล็กทรอนิกส์ ไม่ต้องพิมพ์เอกสาร</li><li>ติดตามสถานะตรวจและอนุมัติ</li></ul>
+      <div class="auth-chip">${AUTH.chip}</div>
+      <h1>${AUTH.h1}</h1>
+      <p>${AUTH.lead}</p>
+      <ul>${AUTH.list.map(x => `<li>${x}</li>`).join('')}</ul>
       <span class="auth-foot">THC Online · Dressage 2570</span></div>
     <div class="auth-pane"><div class="login-mock">${card}</div><div class="auth-copy">© สมาคมกีฬาขี่ม้าแห่งประเทศไทย ในพระบรมราชูปถัมภ์</div></div></div>`;
 }
 const gBlock = () => `<div id="gbox" style="min-height:44px;width:100%;display:grid;place-items:center"></div>
-    <small>ใช้บัญชี Google ของคุณ ระบบไม่เห็นรหัสผ่าน · อีเมลแจ้งผลจะส่งไปที่บัญชีนี้</small>
+    <small>${AUTH.note}</small>
     ${HB ? '<small><b>เข้าสู่ระบบด้วยบัญชีที่ยื่นคำขอ เพื่อดูสถานะ Technical Handbook</b></small>' : ''}
     <span class="hint" id="g-note" role="status">${CLIENT_ID ? '' : 'ยังเปิดปุ่มเข้าสู่ระบบไม่ได้ โหลดหน้าใหม่ หรือแจ้ง TEF Admin'}</span>`;
 /* หน้าจอรหัสผ่าน (ใช้เมื่อ PASSWORD_AUTH) ยังไม่ส่งข้อมูลไปที่ใด */
@@ -878,7 +902,7 @@ function passwordCard(){
 }
 function renderLogin(){
   const box = document.getElementById('login');
-  const head = '<h2>เข้าสู่ระบบผู้จัด</h2><p>ใช้อีเมลชมรมที่แจ้งไว้กับสมาคมเพื่อเข้าใช้บริการผู้จัด</p>';
+  const head = `<h2>${AUTH.h2}</h2><p>${AUTH.sub}</p>`;
   if (!sb) { box.innerHTML = authShell(`${head}<p class="late">เชื่อมต่อระบบไม่ได้ ตรวจอินเทอร์เน็ตแล้วโหลดหน้าใหม่</p>`); return; }
   if (!BOOTED) { box.innerHTML = authShell(`${head}<p>กำลังเปิดระบบ…</p>`); return; }
   if (S.me && !me()) {
@@ -886,7 +910,14 @@ function renderLogin(){
       <button type="button" class="btn primary" data-do="refresh">ลองใหม่</button><button type="button" class="btn" data-do="logout">ออกจากระบบ</button>`);
     return;
   }
-  box.innerHTML = authShell(PASSWORD_AUTH ? passwordCard() : head + gBlock());
+  /* มาถึงตรงนี้ทั้งที่มีบัญชีอยู่ = หน้า Login Official ไม่รับบัญชีนั้น */
+  const no = DENIED || (OFFICIAL && actualMe() ? actualMe().email : '');
+  if (no) {
+    box.innerHTML = authShell(`${head}<div class="auth-err" role="alert">บัญชี ${esc(no)} ไม่มีสิทธิ์เจ้าหน้าที่ จึงเข้าสู่ระบบหน้านี้ไม่ได้<br>เลือกบัญชีอื่น หรือแจ้ง TEF Admin ให้กำหนดบทบาท</div>
+      ${gBlock()}<a class="btn" href="./">ไปหน้าเข้าสู่ระบบผู้จัด</a>`);
+    mountGoogle(); return;
+  }
+  box.innerHTML = authShell(PASSWORD_AUTH && !OFFICIAL ? passwordCard() : head + gBlock());
   mountGoogle();
 }
 document.addEventListener('click', e => { const t = e.target.closest('[data-auth]'); if (t) { AUTH_SCREEN = t.dataset.auth; renderLogin(); } });
@@ -900,6 +931,44 @@ function renderPending(){
   document.getElementById('pending').innerHTML = `<div class="login-mock">${seal}<h3>บัญชีนี้ถูกระงับสิทธิ์</h3><p>${esc(u.name)} · ${esc(u.email)}</p>
     <small>กรุณาติดต่อ TEF Admin หากต้องการใช้งานต่อ</small>
     <button type="button" class="btn" data-do="logout" style="margin-top:8px">ออกจากระบบ</button></div>`;
+}
+
+/* ---------- ขั้นตอนงาน: หน้าแรกของเจ้าหน้าที่หลัง Login Official ----------
+   ไล่ตั้งแต่ขอเป็นผู้จัดจนประกาศคู่มือ ขั้นของบทบาทที่ login อยู่ถูกเน้น · ขั้น 5-9 ทำที่เว็บคู่มือ (คนละฐานข้อมูล นับงานค้างจากที่นี่ไม่ได้) */
+const WORK = [
+  ['ขอเป็นผู้จัดการแข่งขัน', [
+    ['ยื่นคำขอ', 'ผู้จัดการแข่งขัน', []],
+    ['ตรวจเอกสาร', 'เลขานุการฝ่าย', ['reviewer']],
+    ['พิจารณาอนุมัติ', 'ผู้อนุมัติ และรุ่นโพนีถ้ามี', ['approver', 'approver_pony']],
+    ['เปิดสิทธิ์ทำคู่มือ', 'เปิดเองเมื่ออนุมัติ · TEF Admin ดูแล', ['admin']]]],
+  ['จัดทำ Technical Handbook', [
+    ['จัดทำและส่งคู่มือ', 'ผู้จัดการแข่งขัน', []],
+    ['ตรวจทานคู่มือ', 'เลขานุการฝ่าย', ['reviewer']],
+    ['อนุมัติคู่มือ', 'ผู้อนุมัติ และรุ่นโพนีถ้ามี', ['approver', 'approver_pony']],
+    ['ส่งเรื่องประกาศ', 'เลขานุการฝ่าย', ['reviewer']],
+    ['ประกาศคู่มือ', 'TEF Admin', ['admin']]]]
+];
+function renderWork(){
+  const u = me(), admin = u.role === 'admin';
+  const wait = admin ? hbDone().filter(q => !S.hb[q.id]).length : S.bids.filter(q => bidMine(q, u)).length;
+  const n = wait ? `<span class="badge">${td(wait)}</span>` : '';
+  const acts = [
+    admin ? `<a class="btn" href="#" data-go="bid">คำขอจัดการแข่งขัน</a><a class="btn primary" href="#" data-go="queue">เปิดสิทธิ์ Handbook${n}</a>`
+      : `<a class="btn primary" href="#" data-go="bid">คำขอจัดการแข่งขัน${n}</a>`,
+    `<a class="btn primary" href="${esc(HB_URL || 'https://tef-all.github.io/draft-thc-dressage/')}">ไป Technical Handbook ↗</a>`];
+  let from = 0;
+  const group = ([title, steps], i) => {
+    const html = `<div class="panel"><div class="head-row"><h2>${title}</h2><div class="row-acts">${acts[i]}</div></div>
+      <ol class="tef-path" start="${from + 1}">${steps.map(([t, who, roles], k) => {
+        const mine = roles.includes(u.role);
+        return `<li${mine ? ' class="mine"' : ''}${k ? '' : ` style="counter-reset:phase ${from}"`}><b>${t}</b><small>${who}</small>${mine ? '<span class="pill s-review">ขั้นของคุณ</span>' : ''}</li>`; }).join('')}</ol>
+      ${i ? '<p class="hint" style="margin:12px 0 0">เว็บคู่มืออาจให้เข้าสู่ระบบด้วย Google อีกครั้ง ให้ใช้บัญชีเดียวกัน</p>' : ''}</div>`;
+    from += steps.length;
+    return html;
+  };
+  document.getElementById('work').innerHTML = `<div class="tef-banner"><div class="head-row"><div><div class="eyebrow">${esc(ROLES[u.role])}</div><h1>ขั้นตอนงาน</h1>
+      <p class="hint" style="margin:4px 0 0">ตั้งแต่ขอเป็นผู้จัดจนประกาศคู่มือ</p></div><button type="button" class="btn" data-do="refresh">โหลดข้อมูลล่าสุด</button></div></div>
+    ${WORK.map(group).join('')}`;
 }
 
 /* ---------- หน้าผู้ใช้ (TEF Admin) ---------- */
@@ -1881,7 +1950,7 @@ document.addEventListener('input', e => { if (e.target.id === 'hq-q') { HQ_Q = e
 document.addEventListener('change', onField);
 
 /* ---------- หัวเว็บและการเปลี่ยนหน้า ---------- */
-const VIEWS = {login:'v-login', pending:'v-pending', bid:'v-bid', hb:'v-hb', queue:'v-queue', users:'v-users', mail:'v-mail'};
+const VIEWS = {login:'v-login', pending:'v-pending', work:'v-work', bid:'v-bid', hb:'v-hb', queue:'v-queue', users:'v-users', mail:'v-mail'};
 
 const headerRoot = document.querySelector('.top .top-in');
 const menuButton = document.createElement('button');
@@ -1914,6 +1983,7 @@ function drawHeader(v){
   if (!u || !ACTIVE_ROLES.includes(u.role)) { nav.innerHTML = ''; who.innerHTML = u ? otherSite() : ''; return; }
   const wait = u.role === 'organizer' ? 0 : S.bids.filter(q => bidMine(q, u)).length;
   const tabs = [['bid', (u.role === 'organizer' ? 'แจ้งความประสงค์' : 'คำขอจัดการแข่งขัน') + (wait ? `<span class="badge">${td(wait)}</span>` : '')]];
+  if (u.role !== 'organizer') tabs.unshift(['work', 'ขั้นตอนงาน']);
   if (u.role === 'admin') {
     const hw = hbDone().filter(q => !S.hb[q.id]).length;
     tabs.push(['queue', 'เปิดสิทธิ์ Handbook' + (hw ? `<span class="badge">${td(hw)}</span>` : '')], ['users', 'ผู้ใช้']);
@@ -1936,8 +2006,10 @@ function lockPreview(){
 }
 function renderAll(){
   const u = me();
-  let v = !u ? 'login' : !ACTIVE_ROLES.includes(u.role) ? 'pending' : S.view;
-  if (HB && u && ACTIVE_ROLES.includes(u.role)) v = 'hb';
+  const deny = OFFICIAL && !!u && !TEAM.includes(actualMe().role);
+  let v = !u || deny ? 'login' : !ACTIVE_ROLES.includes(u.role) ? 'pending' : S.view;
+  if (HB && u && !deny && ACTIVE_ROLES.includes(u.role)) v = 'hb';
+  if (v === 'work' && u.role === 'organizer') v = 'bid';
   if ((v === 'users' || v === 'queue') && u.role !== 'admin') v = 'bid';
   if (!VIEWS[v]) v = 'bid';
   Object.entries(VIEWS).forEach(([k, id]) => { document.getElementById(id).hidden = k !== v; });
@@ -1945,6 +2017,7 @@ function renderAll(){
   renderHeader(v); paintStrip();
   if (v === 'login') renderLogin();
   else if (v === 'pending') renderPending();
+  else if (v === 'work') renderWork();
   else if (v === 'hb') renderHb();
   else if (v === 'queue') renderQueue();
   else if (v === 'users') renderUsers();
